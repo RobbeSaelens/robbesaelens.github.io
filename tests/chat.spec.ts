@@ -17,7 +17,10 @@ const CORS = {
 }
 
 /** Fakes the AI worker; returns every request body it got. */
-async function fakeAi(page: Page, answer: (body: Sent, n: number) => { status: number; json: unknown } = defaultAnswer) {
+async function fakeAi(
+  page: Page,
+  answer: (body: Sent, n: number) => { status: number; json: unknown } = defaultAnswer,
+) {
   const sent: Sent[] = []
   await page.route('https://chat.invalid/chat', async (route) => {
     if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers: CORS })
@@ -31,7 +34,10 @@ async function fakeAi(page: Page, answer: (body: Sent, n: number) => { status: n
 
 function defaultAnswer(body: Sent, n: number) {
   const q = body.messages.at(-1)!.content
-  return { status: 200, json: { reply: `Answer ${n} to ${q}`, suggestions: [`Follow-up ${n}a`, `Follow-up ${n}b`] } }
+  return {
+    status: 200,
+    json: { reply: `Answer ${n} to ${q}`, suggestions: [`Follow-up ${n}a`, `Follow-up ${n}b`] },
+  }
 }
 
 async function setup(page: Page) {
@@ -98,12 +104,17 @@ for (const [path, lang, label, asked] of [
   ['/', 'en', 'Suggested questions', 'What does he build?'],
   ['/nl', 'nl', 'Voorgestelde vragen', 'Wat bouwt hij?'],
 ] as const) {
-  test(`follow-ups: a labelled group under the answer, out of the log, sent by click or keyboard (${path})`, async ({ page }) => {
+  test(`follow-ups: a labelled group under the answer, out of the log, sent by click or keyboard (${path})`, async ({
+    page,
+  }) => {
     await setup(page)
     const word = lang === 'nl' ? 'Vraag' : 'Question'
     const sent = await fakeAi(page, (_body, n) => ({
       status: 200,
-      json: { reply: `Answer ${n}`, suggestions: [`${word} ${n}a?`, `${word} ${n}b?`, `${word} ${n}c?`] },
+      json: {
+        reply: `Answer ${n}`,
+        suggestions: [`${word} ${n}a?`, `${word} ${n}b?`, `${word} ${n}c?`],
+      },
     }))
     await openChat(page, path)
     await page.locator('#chat-input').fill(asked)
@@ -112,7 +123,11 @@ for (const [path, lang, label, asked] of [
 
     // Three chips, in the page's language, as a labelled group after the conversation
     const group = page.getByRole('group', { name: label })
-    await expect(group.getByRole('button')).toHaveText([`${word} 1a?`, `${word} 1b?`, `${word} 1c?`])
+    await expect(group.getByRole('button')).toHaveText([
+      `${word} 1a?`,
+      `${word} 1b?`,
+      `${word} 1c?`,
+    ])
     const log = page.getByRole('log')
     await expect(log.locator('.msg--bot').last()).toContainText('Answer 1')
     await expect(log.locator('.chat-chip')).toHaveCount(0)
@@ -124,7 +139,11 @@ for (const [path, lang, label, asked] of [
     await waitForAnswer(page, 3)
     expect(sent[1]!.messages.at(-1)).toEqual({ role: 'user', content: `${word} 1b?` })
     expect(sent[1]!.lang).toBe(lang)
-    await expect(group.getByRole('button')).toHaveText([`${word} 2a?`, `${word} 2b?`, `${word} 2c?`])
+    await expect(group.getByRole('button')).toHaveText([
+      `${word} 2a?`,
+      `${word} 2b?`,
+      `${word} 2c?`,
+    ])
 
     // From the keyboard: Shift+Tab from the input reaches the last chip, Enter sends it
     await page.locator('#chat-input').focus()
@@ -146,11 +165,16 @@ for (const [path, lang, label, asked] of [
   })
 }
 
-test('follow-ups leave out what was asked, each once, and make way while the visitor types', async ({ page }) => {
+test('follow-ups leave out what was asked, each once, and make way while the visitor types', async ({
+  page,
+}) => {
   await setup(page)
   await fakeAi(page, () => ({
     status: 200,
-    json: { reply: 'Exulta, Scan2Talk and more.', suggestions: ['Which projects?', 'What is Sift?', 'what is  sift', 'which projects'] },
+    json: {
+      reply: 'Exulta, Scan2Talk and more.',
+      suggestions: ['Which projects?', 'What is Sift?', 'what is  sift', 'which projects'],
+    },
   }))
   await openChat(page)
   await page.locator('#chat-input').fill('Which projects?')
@@ -181,7 +205,9 @@ for (const [path, starter, offered, next, answer] of [
     'Robbe bouwde onder meer deze 4 projecten',
   ],
 ] as const) {
-  test(`without the AI, built-in answers offer their own follow-ups (${path})`, async ({ page }) => {
+  test(`without the AI, built-in answers offer their own follow-ups (${path})`, async ({
+    page,
+  }) => {
     await setup(page)
     await page.route('https://chat.invalid/chat', (r) => r.abort())
     await openChat(page, path)
@@ -198,22 +224,32 @@ for (const [path, starter, offered, next, answer] of [
 }
 
 for (const lang of ['en', 'nl'] as const) {
-  test(`without the AI, every built-in follow-up question finds its own answer (${lang})`, async ({ page }) => {
-    const { chat } = JSON.parse(readFileSync(new URL(`../src/locales/${lang}.json`, import.meta.url), 'utf8'))
+  test(`without the AI, every built-in follow-up question finds its own answer (${lang})`, async ({
+    page,
+  }) => {
+    const { chat } = JSON.parse(
+      readFileSync(new URL(`../src/locales/${lang}.json`, import.meta.url), 'utf8'),
+    )
     await setup(page)
     await page.route('https://chat.invalid/chat', (r) => r.abort())
     await openChat(page, lang === 'nl' ? '/nl' : '/')
     // chat.ask.<topic> is answered by chat.<topic>: by the keywords, not the fallback
-    for (const [i, [topic, question]] of (Object.entries(chat.ask) as [string, string][]).entries()) {
+    for (const [i, [topic, question]] of (
+      Object.entries(chat.ask) as [string, string][]
+    ).entries()) {
       await page.locator('#chat-input').fill(question)
       await page.locator('#chat-input').press('Enter')
       await waitForAnswer(page, i + 2)
-      await expect(page.locator('.msg--bot').last(), question).toContainText((chat[topic] as string).slice(0, 30))
+      await expect(page.locator('.msg--bot').last(), question).toContainText(
+        (chat[topic] as string).slice(0, 30),
+      )
     }
   })
 }
 
-test('without the AI, a keyword counts only at the start of a word ("which" is no greeting)', async ({ page }) => {
+test('without the AI, a keyword counts only at the start of a word ("which" is no greeting)', async ({
+  page,
+}) => {
   await setup(page)
   await page.route('https://chat.invalid/chat', (r) => r.abort())
   await openChat(page)
@@ -242,16 +278,23 @@ for (const [path, thinking, answered] of [
   ['/', 'Thinking', 'Answered in'],
   ['/nl', 'Nadenken', 'Beantwoord in'],
 ]) {
-  test(`one question at a time: a second one waits, the typed text is kept (${path})`, async ({ page }) => {
+  test(`one question at a time: a second one waits, the typed text is kept (${path})`, async ({
+    page,
+  }) => {
     await setup(page)
     let release!: () => void
     const gate = new Promise<void>((r) => (release = r))
     const sent: Sent[] = []
     await page.route('https://chat.invalid/chat', async (route) => {
-      if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers: CORS })
+      if (route.request().method() === 'OPTIONS')
+        return route.fulfill({ status: 204, headers: CORS })
       sent.push(route.request().postDataJSON() as Sent)
       await gate
-      await route.fulfill({ status: 200, json: { reply: 'Slow answer', suggestions: [] }, headers: CORS })
+      await route.fulfill({
+        status: 200,
+        json: { reply: 'Slow answer', suggestions: [] },
+        headers: CORS,
+      })
     })
     await openChat(page, path)
 
@@ -292,7 +335,9 @@ test('clear starts over without closing', async ({ page }) => {
   await expect(chip(page, 'Skills')).toBeVisible()
 })
 
-test('closes with the close button, the chat button, Escape and an outside click', async ({ page }) => {
+test('closes with the close button, the chat button, Escape and an outside click', async ({
+  page,
+}) => {
   await setup(page)
   await fakeAi(page)
   await openChat(page)
@@ -336,7 +381,9 @@ test('the conversation survives closing and moving to another page', async ({ pa
   await expect(page.locator('.msg--bot')).toHaveCount(2)
 })
 
-test('the privacy link in the AI notice opens the privacy page in the current language', async ({ page }) => {
+test('the privacy link in the AI notice opens the privacy page in the current language', async ({
+  page,
+}) => {
   await setup(page)
   await fakeAi(page)
   await openChat(page, '/nl')
@@ -355,7 +402,9 @@ test('in Dutch: Dutch chips, and the AI is asked to answer in Dutch', async ({ p
   expect(sent[0]!.lang).toBe('nl')
 })
 
-test('when the AI is rate-limited it says so and answers from the built-in replies', async ({ page }) => {
+test('when the AI is rate-limited it says so and answers from the built-in replies', async ({
+  page,
+}) => {
   await setup(page)
   const sent = await fakeAi(page, () => ({ status: 429, json: { error: 'rate_limited' } }))
   await openChat(page)
@@ -377,7 +426,10 @@ test('when the AI is rate-limited it says so and answers from the built-in repli
 for (const path of ['/', '/nl']) {
   test(`without the AI every built-in answer works (${path})`, async ({ page }) => {
     const errors = await setup(page)
-    page.on('console', (m) => m.type() === 'error' && !/ERR_FAILED/.test(m.text()) && errors.push(m.text()))
+    page.on(
+      'console',
+      (m) => m.type() === 'error' && !/ERR_FAILED/.test(m.text()) && errors.push(m.text()),
+    )
     await page.route('https://chat.invalid/chat', (r) => r.abort())
     await openChat(page, path)
     const starters = await page.locator('.chat-chip').allInnerTexts()
@@ -401,7 +453,9 @@ for (const [path, question, url] of [
   ['/', 'Does he contribute to drupal.org?', 'robbesaelens.github.io/drupal'],
   ['/nl', 'Drupal-bijdragen?', 'robbesaelens.github.io/nl/drupal'],
 ]) {
-  test(`without the AI, Drupal contributions get their own answer, pointing at the page (${path})`, async ({ page }) => {
+  test(`without the AI, Drupal contributions get their own answer, pointing at the page (${path})`, async ({
+    page,
+  }) => {
     await setup(page)
     await page.route('https://chat.invalid/chat', (r) => r.abort())
     await openChat(page, path)
@@ -411,7 +465,9 @@ for (const [path, question, url] of [
     await expect(page.locator('.msg--bot').last()).toContainText(url)
   })
 
-  test(`without the AI, Stable Manager is found by its name and its old one (${path})`, async ({ page }) => {
+  test(`without the AI, Stable Manager is found by its name and its old one (${path})`, async ({
+    page,
+  }) => {
     await setup(page)
     await page.route('https://chat.invalid/chat', (r) => r.abort())
     await openChat(page, path)
@@ -424,30 +480,34 @@ for (const [path, question, url] of [
   })
 }
 
-for (const [path, question, url] of [
-  ['/', 'What is Sift?', 'robbesaelens.github.io/tools'],
-  ['/nl', 'Wat is Sift?', 'robbesaelens.github.io/nl/tools'],
+for (const [path, question] of [
+  ['/', 'What is Sift?'],
+  ['/nl', 'Wat is Sift?'],
 ]) {
-  test(`without the AI, the tools get their own answer, pointing at the page (${path})`, async ({ page }) => {
+  test(`without the AI, the tools get their own answer (${path})`, async ({ page }) => {
     await setup(page)
     await page.route('https://chat.invalid/chat', (r) => r.abort())
     await openChat(page, path)
-    // Sift, and Project Updater: a tool, not the projects
+    // Sift, and Project Updater: a tool, not the projects. The tools have no page of
+    // their own at the moment, so the answer points at nothing.
     for (const [i, q] of [question, 'project updater'].entries()) {
       await page.locator('#chat-input').fill(q)
       await page.locator('#chat-input').press('Enter')
       await waitForAnswer(page, i + 2)
       const answer = page.locator('.msg--bot').last()
-      await expect(answer).toContainText(url)
       await expect(answer).toContainText('Project Updater')
       await expect(answer).toContainText('Sift')
+      await expect(answer).not.toContainText('/tools')
     }
   })
 }
 
 test('AI replies are shown as text, never as HTML', async ({ page }) => {
   await setup(page)
-  await fakeAi(page, () => ({ status: 200, json: { reply: '<img src=x onerror="window.pwned=1">hi', suggestions: ['<b>x</b>'] } }))
+  await fakeAi(page, () => ({
+    status: 200,
+    json: { reply: '<img src=x onerror="window.pwned=1">hi', suggestions: ['<b>x</b>'] },
+  }))
   await openChat(page)
   await chip(page, 'Skills').click()
   await waitForAnswer(page, 2)
@@ -461,7 +521,9 @@ test('the open chat fits the screen and nothing covers the input', async ({ page
   await fakeAi(page)
   await openChat(page)
   for (let i = 0; i < 4; i++) {
-    await page.locator('#chat-input').fill(`Question ${i} with a fairly long text to make the conversation grow`)
+    await page
+      .locator('#chat-input')
+      .fill(`Question ${i} with a fairly long text to make the conversation grow`)
     await page.locator('#chat-input').press('Enter')
     await waitForAnswer(page, i + 2)
   }
@@ -475,7 +537,8 @@ test('the open chat fits the screen and nothing covers the input', async ({ page
   // The send button is clickable: not under the chat button or off screen.
   const send = (await page.locator('.chat-send').boundingBox())!
   const hit = await page.evaluate(
-    ([x, y]) => document.elementFromPoint(x!, y!)?.closest('.chat-send, .chatbot-fab')?.className ?? null,
+    ([x, y]) =>
+      document.elementFromPoint(x!, y!)?.closest('.chat-send, .chatbot-fab')?.className ?? null,
     [send.x + send.width / 2, send.y + send.height / 2],
   )
   expect(hit).toContain('chat-send')

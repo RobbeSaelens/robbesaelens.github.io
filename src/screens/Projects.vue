@@ -3,12 +3,18 @@
     <header class="car-head">
       <div>
         <!-- Same terminal title as the other pages (TerminalHeader), sized for a one-screen layout. -->
-        <h1 class="hero-in terminal-title text-2xl font-bold sm:text-3xl lg:text-5xl" style="--i: 0">
+        <h1
+          class="hero-in terminal-title text-2xl font-bold sm:text-3xl lg:text-5xl"
+          style="--i: 0"
+        >
           <span class="terminal-prompt">&gt;</span>
           <span class="terminal-text">{{ $t('nav.projects').toLowerCase() }}</span>
           <span class="terminal-cursor" aria-hidden="true"></span>
         </h1>
-        <p class="hero-in terminal-subtitle car-intro text-sm tracking-wide md:text-base" style="--i: 1">
+        <p
+          class="hero-in terminal-subtitle car-intro text-sm tracking-wide md:text-base"
+          style="--i: 1"
+        >
           <span class="opacity-50">$</span> <TerminalCommand text="ls ./projects" />{{ ' ' }}
           <span class="car-comment"># {{ $t('projects.intro') }}</span>
         </p>
@@ -74,10 +80,10 @@
           class="car-card"
           draggable="false"
         >
-          <!-- The real screenshot on a 3D MacBook. It opens and turns to face you when
-               its slide becomes the current one, and follows the mouse. -->
+          <!-- The real screenshot on a screen of its own, in 3D. It stands up and turns
+               to face you when its slide becomes the current one, and follows the mouse. -->
           <div class="car-stage" @pointermove="tilt($event, index)" @pointerleave="untilt">
-            <MacBook3D
+            <ScreenSlab3D
               v-if="project.screenshot"
               :src="project.screenshot"
               :alt="$t('projects.mockupAlt', { name: project.name })"
@@ -100,7 +106,10 @@
             </div>
             <div class="car-meta">
               <span class="tag-pill car-status" :class="`is-${project.status}`">
-                <span v-if="project.status === 'live' || project.status === 'private'" class="dot"></span>
+                <span
+                  v-if="project.status === 'live' || project.status === 'private'"
+                  class="dot"
+                ></span>
                 {{ $t(STATUS_KEYS[project.status]) }}
               </span>
               <span v-if="project.route" class="car-cta" aria-hidden="true">
@@ -132,7 +141,7 @@
 
 <script lang="ts">
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-vue-next'
-import MacBook3D from '../components/MacBook3D.vue'
+import ScreenSlab3D from '../components/ScreenSlab3D.vue'
 import { PROJECT_PAGES, type ProjectStatus } from '../projects'
 
 type Status = ProjectStatus | 'soon'
@@ -140,7 +149,7 @@ type Status = ProjectStatus | 'soon'
 interface Project {
   id: string
   name: string
-  /** Shown on the MacBook's screen: a real 16:10 screenshot of the site */
+  /** Shown on the slide's screen: a real 16:10 screenshot of the site */
   screenshot?: string
   route?: string
   status: Status
@@ -148,7 +157,10 @@ interface Project {
 
 // The projects with a page (src/projects.ts, which the pages' "next project" follows),
 // then the one in the works. Copy (taglines) lives in the locale files under projects.items.<id>.
-const PROJECTS: Project[] = [...PROJECT_PAGES, { id: 'coming-soon', name: 'Coming soon', status: 'soon' }]
+const PROJECTS: Project[] = [
+  ...PROJECT_PAGES,
+  { id: 'coming-soon', name: 'Coming soon', status: 'soon' },
+]
 
 const STATUS_KEYS: Record<Status, string> = {
   live: 'projects.live',
@@ -159,7 +171,7 @@ const STATUS_KEYS: Record<Status, string> = {
 
 export default {
   name: 'ProjectsScreen',
-  components: { ArrowLeft, ArrowRight, ArrowUpRight, MacBook3D },
+  components: { ArrowLeft, ArrowRight, ArrowUpRight, ScreenSlab3D },
 
   data() {
     return {
@@ -187,7 +199,9 @@ export default {
   },
 
   mounted() {
-    this.canTilt = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches
+    this.canTilt = window.matchMedia(
+      '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
+    ).matches
   },
 
   beforeUnmount() {
@@ -245,8 +259,16 @@ export default {
       this.track().scrollTo({ left: this.scrollTarget(i), behavior: reduced ? 'auto' : 'smooth' })
       // Focus on a card follows the slide the arrow keys moved to (the old one leaves the tab order)
       const focused = document.activeElement
-      if (focused instanceof HTMLElement && focused.classList.contains('car-card') && this.track().contains(focused)) {
-        this.$nextTick(() => this.track().children[i]?.querySelector<HTMLElement>('a.car-card')?.focus({ preventScroll: true }))
+      if (
+        focused instanceof HTMLElement &&
+        focused.classList.contains('car-card') &&
+        this.track().contains(focused)
+      ) {
+        this.$nextTick(() =>
+          this.track()
+            .children[i]?.querySelector<HTMLElement>('a.car-card')
+            ?.focus({ preventScroll: true }),
+        )
       }
     },
     /**
@@ -265,18 +287,20 @@ export default {
       this.current = closest.includes(this.current) ? this.current : closest[0]
     },
     /**
-     * The current slide's MacBook turns towards the mouse (not with reduced motion).
+     * The current slide's screen turns towards the mouse (not with reduced motion).
      * The pointer sets a target; ease() moves towards it a little every frame.
      */
     tilt(event: PointerEvent, index: number) {
-      if (index !== this.current || event.pointerType !== 'mouse' || this.dragging || !this.canTilt) return
+      if (index !== this.current || event.pointerType !== 'mouse' || this.dragging || !this.canTilt)
+        return
       const el = event.currentTarget as HTMLElement
       const r = el.getBoundingClientRect()
       const x = (event.clientX - r.left) / r.width - 0.5
       const y = (event.clientY - r.top) / r.height - 0.5
       if (this.tiltEl !== el) this.resetTilt()
       this.tiltEl = el
-      this.tiltTarget = { x: -y * 14, y: x * 36 }
+      // Gentle: about 4° up and down, 9° left and right, from the middle of the stage
+      this.tiltTarget = { x: -y * 8, y: x * 18 }
       el.classList.add('is-tilted')
       this.ease()
     },
@@ -290,11 +314,13 @@ export default {
         const el = this.tiltEl
         if (!el) return (this.tiltFrame = 0)
         const now = this.tiltNow
-        now.x += (this.tiltTarget.x - now.x) * 0.08
-        now.y += (this.tiltTarget.y - now.y) * 0.08
+        // A slower follow than the pointer: it glides after it instead of snapping
+        now.x += (this.tiltTarget.x - now.x) * 0.05
+        now.y += (this.tiltTarget.y - now.y) * 0.05
         el.style.setProperty('--tx', `${now.x.toFixed(3)}deg`)
         el.style.setProperty('--ty', `${now.y.toFixed(3)}deg`)
-        const settled = Math.abs(this.tiltTarget.x - now.x) < 0.02 && Math.abs(this.tiltTarget.y - now.y) < 0.02
+        const settled =
+          Math.abs(this.tiltTarget.x - now.x) < 0.02 && Math.abs(this.tiltTarget.y - now.y) < 0.02
         if (settled && this.tiltTarget.x === 0 && this.tiltTarget.y === 0) return this.resetTilt()
         this.tiltFrame = settled ? 0 : requestAnimationFrame(step)
       }
@@ -472,7 +498,7 @@ export default {
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
   /* Vertical padding leaves room for the slide shadow, which the scroller would clip,
-     and above for the MacBook's lid, which reaches a little past its stage. */
+     and above for the screen, which stands a little past its stage. */
   padding: clamp(1.5rem, 3vh, 1.75rem) var(--gutter) clamp(2rem, 6vh, 3.5rem);
   scroll-padding: 0 var(--gutter);
   outline: none;
@@ -512,9 +538,9 @@ export default {
   transition:
     transform 0.9s cubic-bezier(0.25, 1, 0.5, 1),
     opacity 0.8s ease;
-  /* The MacBook's pose (MacBook3D.vue): half closed, turned towards the current one */
-  --rx: -14deg;
-  --lid: -38deg;
+  /* The screen's pose (ScreenSlab3D.vue): lying back, turned towards the current one */
+  --rx: -10deg;
+  --tip: -34deg;
 }
 .car-slide.is-before {
   --ry: 42deg;
@@ -522,16 +548,16 @@ export default {
 .car-slide.is-after {
   --ry: -42deg;
 }
-/* The current one: open, at three quarters, every other one from the other side */
+/* The current one: standing, at three quarters, every other one from the other side */
 .car-slide.is-current {
   opacity: 1;
   transform: none;
-  --rx: -18deg;
-  --lid: 14deg;
-  --ry: -24deg;
+  --rx: -12deg;
+  --tip: 0deg;
+  --ry: -22deg;
 }
 .car-slide.is-current:nth-child(even) {
-  --ry: 24deg;
+  --ry: 22deg;
 }
 
 .car-card {
@@ -543,8 +569,8 @@ export default {
   outline: none;
 }
 
-/* Stage: the MacBook's room, a size container it scales itself to. While the mouse
-   is over it, the sway pauses and tilt() turns the MacBook. */
+/* Stage: the screen's room, a size container it scales itself to. While the mouse
+   is over it, the sway pauses and tilt() turns the screen. */
 .car-stage {
   container-type: size;
   position: relative;
@@ -760,8 +786,8 @@ export default {
   transition-duration: 0.2s;
   transition-delay: 0s;
 }
-.car.is-quick :deep(.mb-pose),
-.car.is-quick :deep(.mb-lid) {
+.car.is-quick :deep(.sc-pose),
+.car.is-quick :deep(.sc-slab) {
   transition-duration: 0.25s;
   transition-delay: 0s;
 }

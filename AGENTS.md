@@ -12,7 +12,7 @@ prerendered to static HTML and deployed to GitHub Pages from `main`.
 | `npm test` | Smoke + accessibility tests (Playwright, desktop + mobile) against the production build |
 | `npm run test:responsive` | Every page at every breakpoint, with screenshots (below) |
 | `npm run images` | AVIF and WebP copies of the project screenshots (Conventions); `build` and `dev` run it first |
-| `npm run stats` | Refresh the repository numbers on the project pages and the activity grid on /tools, from the GitHub API with `REPO_STATS_TOKEN` (below) |
+| `npm run stats` | Refresh the repository numbers on the project pages, from the GitHub API with `REPO_STATS_TOKEN` (below) |
 | `npm run drupal` | Refresh the Drupal contributions page from drupal.org (below) |
 | `npm run og` | Draw the share images into `dist/og/` (Conventions); needs the SSR build, `build` runs it last |
 | `npm run pagespeed` | Refresh the live sites' Lighthouse scores from PageSpeed Insights, with `PAGESPEED_API_KEY` when set (below) |
@@ -206,8 +206,8 @@ deployed (a plain `POST /chat`, see the `status-worker` README) to check the ans
   | `GlowCard.vue` | `SpotlightCard.vue` | the project pages' features, the Drupal panels and the About cards |
   | `ShotGlare.vue` | `GlareHover.vue` | the screenshot buttons on the project and tools pages |
   | `PhotoRipple.vue` | `RippleDistortion.vue` | water ripples under the mouse on the two About photos |
+  | `PhotoOrb.vue` | `Orb.vue` | the ring behind the hero photo on the home page (a mouse and a GPU only, from 768px) |
   | `tools/ToolShots.vue` | `CardSwap.vue` | a tool's captures as a deck of cards, for a tool without a film (both tools show their film now, so no deck is on the page) |
-  | `tools/ToolSwitch.vue` | `StarBorder.vue` | the light along the picked tab of the tools page's switch |
 
   CardSwap needs gsap, the site's one animation library: only the tools page's chunk loads
   it. Prefer the Vue Bits effects without dependencies; a new one has to earn its weight.
@@ -298,12 +298,21 @@ deployed (a plain `POST /chat`, see the `status-worker` README) to check the ans
   A new project page: an entry in `src/projects.ts` (and `src/seo/projects.ts`), a
   tagline under `projects.items`, its data in `src/screens/details/data.ts`
   (`PROJECT_DATA`), and a page beside it with its route.
+- The tools page is off the site at the moment, as Robbe asked: it has no route
+  (`src/bootstrap/router.ts`), so `/tools` gets the not-found page and no prerendered
+  file; nothing links to it (the header and the mobile menu, the project pages' end
+  band), and it is in neither the sitemap, `/llms.txt`, the share images nor the
+  chatbot's answer, which keeps the facts about both tools but names no page. The page
+  itself, its components, styles, data and strings are all still here: putting the
+  route back brings it back. What it is, for when it returns:
 - The tools page (`/tools`, `src/screens/Tools.vue`, its parts in `src/components/tools/`)
   shows the two Mac apps Robbe built to maintain his projects, Project Updater and Sift,
-  one at a time: two chapters behind a switch (`ToolSwitch.vue`: a tablist of links
-  that sticks under the header; beside the title from 1024px). The URL's hash picks the tool
+  one at a time: two chapters, picked from the header. The Tools link has a menu under it
+  with a tool a row (`AppNavigation.vue`: `children` on its `NavLink`, the rows in the
+  mobile menu too), and each row is a hash of the page. The URL's hash picks the tool
   (`/tools#sift`, `/tools#project-updater`); the page then opens at its top (`meta.hashTabs`
-  in the router), and before the app runs `:target` in `tools-page.css` shows that tool. It
+  in the router), and before the app runs `:target` in `tools-page.css` shows that tool,
+  through the `.tool-anchor` span that carries the tool's id beside its chapter. It
   speaks the project pages' vocabulary (its article is a `.detail-page` too; its own styles
   are global, in `src/assets/tools-page.css`), and each chapter has its tool's own colour
   (`--tool-*` there: Project Updater's indigo, Sift's amber, handed to the site's accent
@@ -315,19 +324,9 @@ deployed (a plain `POST /chat`, see the `status-worker` README) to check the ans
   page (`auto-fit`, two abreast on a tablet): a film is 16 : 9, so it can never be as tall as
   the text beside it, and the points under it left a ragged bottom edge. A point is a tile
   (surface, hairline border) with its icon on its first line: the tiles are one size, so the
-  row keeps a straight bottom edge however long the words are. Its story in motion (`UpdatePipeline.vue`: how an
-  update runs; `SiftStory.vue`: PhpStorm + Sublime Merge folding into Sift, by name only, no
-  logos); what it's made with; the other tool as a card. New facts become a point, not a paragraph.
-  Above the switch, between the line "How I maintain my projects" and the intro, the
-  activity grid (`tools/ActivityHeatmap.vue`, from `repo-stats.json` `activity`): every
-  commit of the last year per day, in all the projects, both tools and this site, the
-  evidence for that line. It is here, not on the home page (a one-screen hero Robbe chose)
-  and never on the About page (one screen). A week a column, five teal steps
-  (`--color-heat-*`, the four above none by the quartiles of the busy days), month names, the
-  total and the legend; one picture to a screen reader (`role="img"`, the total, the busy
-  days and the busiest), each day's count in a title for a mouse. It fits its column at
-  every width (cells from about 5px on a phone to 13px, then it stops growing), so it never
-  scrolls; its styles are in `tools-page.css` (first screen). The data is
+  row keeps a straight bottom edge however long the words are. Its story in motion when it has one (`UpdatePipeline.vue`: how an
+  update runs; Sift has none); what it's made with; the other tool as a card. New facts become a point, not a paragraph.
+  The data is
   `src/tools.ts`, which `/llms.txt` and the page's JSON-LD (a `SoftwareApplication` each, with
   its captures) are written from too; its `description` is only for those two. Its `version`
   follows each release by itself: `npm run stats` (before every deploy, the daily one too) reads
@@ -395,22 +394,19 @@ deployed (a plain `POST /chat`, see the `status-worker` README) to check the ans
     changes use `ease`, about 0.2s.
   - A press is `transform: scale(0.97)` at `0.12s ease-out`, on everything you press (it
     snaps; a hover may ease more slowly).
-    One exception, Robbe's pick: the tools page's switch doesn't move at all. The tab not
-    picked rests greyed; hover brings it forward (colour, background), press tints it.
   - Interface transitions stay at or under 300 ms; only panels and overlays (chat panel,
     mobile menu, lightbox) take a little longer.
   - Page entrances (`.hero-in`, `.reveal`, `styles.css`) rise in 0.5 s, 60 ms apart (`--i`),
     so a page is complete within about a second; they play on every page view, so keep
     them short. The splash (`index.html`) plays once per session, on the home page only:
     a second without the tunnel behind it, about two and a half with it (below). The
-    project slides (`Projects.vue`, the MacBook's turn and lid) are the one slow, showy
-    move, and only on click, swipe and wheel: the arrow keys page in a quarter of a second.
+    project slides (`Projects.vue`: the screen's turn, and the way it stands up out of
+    lying back) are the one slow, showy move, and only on click, swipe and wheel: the
+    arrow keys page in a quarter of a second.
     The tools page's decks of captures (CardSwap) move as slowly, and by themselves only once:
     a round when they come into view, then they rest; Next moves them (from the keyboard at
     once). Its stories (the update pipeline, Sift's two apps) play once when scrolled to,
     about a second and a half, in CSS (`usePlayOnce.ts`); the picked tab's light runs once.
-    Its activity grid joins the header's entrance: its columns fade in left to right, the
-    last about 0.3 s after the first, each in 0.3 s (CSS only, like `.hero-in`), and that's all.
   - Numbers that count (`CountUpNumber.vue`) count once, when mostly in view, in 0.9 s; the
     Lighthouse rings' arcs fill with them, on CountUp's own quartic ease-out
     (`cubic-bezier(0.25, 1, 0.5, 1)`), so number and arc land together. The arc is the one
@@ -427,9 +423,11 @@ deployed (a plain `POST /chat`, see the `status-worker` README) to check the ans
   (`min-width: 640px`). Never `max-width: 640px`: at exactly 640 px (a 1280 px laptop at
   200 % zoom) both apply and a page gets the phone layout under the desktop header.
 - Screenshots of projects are real ones from the live sites, never mockups. The project
-  slides show `public/<project>-home.jpg` (1600 × 1000) on a MacBook built in CSS 3D
-  (`src/components/MacBook3D.vue`, posed by `Projects.vue`): a new screenshot is all it
-  takes to update one.
+  slides show `public/<project>-home.jpg` (1600 × 1000) on a screen of its own, built in
+  CSS 3D (`src/components/ScreenSlab3D.vue`, posed by `Projects.vue`: a 16 : 10 panel with
+  thickness, floating over its shadow, no stand and no keyboard, as Robbe asked; the slide
+  sets `--rx`, `--ry` and `--tip`, how far it lies back, and `--tx`/`--ty` for the mouse).
+  A new screenshot is all it takes to update one.
 - The browser gets smaller copies of the screenshots, made at build time: `scripts/images.mjs`
   (`npm run images`, with `sharp`; `build` and `dev` run it first) writes an AVIF and a
   WebP of every `public/*-home.jpg`, `*-mobile.jpg` and `*-poster.jpg`, at full and at half
@@ -438,7 +436,7 @@ deployed (a plain `POST /chat`, see the `status-worker` README) to check the ans
   `ShotPicture.vue` (a `<picture>`: the copies in a `srcset`, the JPG as the fallback),
   never a bare `<img>`. Give it the JPG's real `width` and
   `height` (they hold its room while it loads and give the widths of the copies) and
-  `sizes` (`SHOT_SIZES` in `src/images.ts`, the MacBook's in `MacBook3D.vue`). A phone
+  `sizes` (`SHOT_SIZES` in `src/images.ts`, the slides' in `ScreenSlab3D.vue`). A phone
   screenshot of another size needs its new `width` and `height` on the page, or the smoke
   tests fail. The
   lightbox shows the full-size copy. The Scan2Talk video's poster is the WebP copy: a

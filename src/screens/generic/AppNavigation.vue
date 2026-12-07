@@ -15,16 +15,46 @@
       <div ref="linkList" class="nav-links">
         <span class="nav-indicator" :style="indicatorStyle" aria-hidden="true"></span>
         <ul class="nav-links-list">
-          <li v-for="link in links" :key="link.to">
+          <li
+            v-for="link in links"
+            :key="link.to"
+            :class="{ 'has-sub': link.children }"
+            @pointerenter="link.children && (openSub = link.to)"
+            @pointerleave="link.children && (openSub = null)"
+            @focusin="link.children && (openSub = link.to)"
+            @focusout="onSubBlur($event, link)"
+            @keydown.esc="openSub = null"
+          >
             <router-link
               :ref="(el) => setLinkRef(link.to, el)"
               :to="lp(link.to)"
               class="nav-link"
               :class="{ 'is-current': isCurrent(link) }"
+              :aria-haspopup="link.children ? 'true' : undefined"
+              :aria-expanded="link.children ? String(openSub === link.to) : undefined"
             >
               <span class="nav-link-prompt" aria-hidden="true">&gt;</span>
               {{ $t(link.label) }}
+              <ChevronDown v-if="link.children" class="nav-link-chevron" aria-hidden="true" />
             </router-link>
+            <!-- The two tools, each its own chapter of /tools (its hash picks it) -->
+            <ul
+              v-if="link.children"
+              class="nav-sub"
+              :class="{ 'is-open': openSub === link.to }"
+              :aria-label="$t(link.label)"
+            >
+              <li v-for="child in link.children" :key="child.hash">
+                <router-link
+                  class="nav-sub-link"
+                  :to="{ path: lp(link.to), hash: child.hash }"
+                  @click="openSub = null"
+                >
+                  <span class="nav-sub-name">{{ child.name }}</span>
+                  <span class="nav-sub-role">{{ $t(child.label) }}</span>
+                </router-link>
+              </li>
+            </ul>
           </li>
         </ul>
       </div>
@@ -100,20 +130,35 @@
 
         <nav class="mobile-links" :aria-label="$t('aria.mainNav')">
           <p class="mobile-path" aria-hidden="true">~/robbe-saelens <span>$ ls</span></p>
-          <router-link
-            v-for="(link, i) in mobileLinks"
-            :key="link.to"
-            :to="lp(link.to)"
-            class="mobile-link"
-            :class="{ 'is-current': isCurrent(link) }"
-            :style="{ '--i': i }"
-            :aria-label="link.short ? $t(link.label) : undefined"
-            @click="closeMenu"
-          >
-            <span class="mobile-index" aria-hidden="true">{{ String(i + 1).padStart(2, '0') }}</span>
-            <span class="mobile-label">{{ $t(link.short ?? link.label) }}</span>
-            <ArrowRight class="mobile-arrow" aria-hidden="true" />
-          </router-link>
+          <template v-for="(link, i) in mobileLinks" :key="link.to">
+            <router-link
+              :to="lp(link.to)"
+              class="mobile-link"
+              :class="{ 'is-current': isCurrent(link) }"
+              :style="{ '--i': i }"
+              :aria-label="link.short ? $t(link.label) : undefined"
+              @click="closeMenu"
+            >
+              <span class="mobile-index" aria-hidden="true">{{
+                String(i + 1).padStart(2, '0')
+              }}</span>
+              <span class="mobile-label">{{ $t(link.short ?? link.label) }}</span>
+              <ArrowRight class="mobile-arrow" aria-hidden="true" />
+            </router-link>
+            <!-- Its own chapters, a step in (the tools) -->
+            <router-link
+              v-for="child in link.children ?? []"
+              :key="child.hash"
+              :to="{ path: lp(link.to), hash: child.hash }"
+              class="mobile-link mobile-sub"
+              :style="{ '--i': i }"
+              @click="closeMenu"
+            >
+              <span class="mobile-index" aria-hidden="true">└</span>
+              <span class="mobile-label">{{ child.name }}</span>
+              <ArrowRight class="mobile-arrow" aria-hidden="true" />
+            </router-link>
+          </template>
         </nav>
 
         <div class="mobile-bottom" :style="{ '--i': mobileLinks.length }">
@@ -155,13 +200,22 @@ import {
 } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { Sun, Moon, Phone, Mail, X, ArrowRight } from 'lucide-vue-next'
+import { ChevronDown, Sun, Moon, Phone, Mail, X, ArrowRight } from 'lucide-vue-next'
 import { stripLocale, useLocalePath } from '../../localePath'
 import LanguageSwitcher from '../../components/LanguageSwitcher.vue'
 import BrandLogo from '../../components/BrandLogo.vue'
 import DrupalIcon from '../../components/DrupalIcon.vue'
 import { useEasterEgg } from '../../composables/useEasterEgg'
 import { setCovering } from '../../covered'
+
+/** A page's own parts, under it in the menu: a hash of that page (the tools). */
+interface NavChild {
+  /** The name as the page writes it (src/tools.ts), not a translated string */
+  name: string
+  /** What it does, in a few words */
+  label: string
+  hash: string
+}
 
 interface NavLink {
   to: string
@@ -170,12 +224,11 @@ interface NavLink {
   short?: string
   /** Extra paths that count as this section (project detail pages). */
   matches?: (path: string) => boolean
+  children?: NavChild[]
 }
 
 const LINKS: NavLink[] = [
   { to: '/projects', label: 'nav.projects', matches: (p) => p.endsWith('detail') },
-  // How the projects are kept up to date: next to them
-  { to: '/tools', label: 'nav.tools' },
   { to: '/contact', label: 'nav.aboutMe' },
 ]
 
@@ -183,12 +236,33 @@ const LINKS: NavLink[] = [
 const DRUPAL_LINK: NavLink = { to: '/drupal', label: 'nav.drupal', short: 'nav.drupalShort' }
 
 export default {
-  components: { Sun, Moon, Phone, Mail, X, ArrowRight, LanguageSwitcher, BrandLogo, DrupalIcon },
+  components: {
+    ChevronDown,
+    Sun,
+    Moon,
+    Phone,
+    Mail,
+    X,
+    ArrowRight,
+    LanguageSwitcher,
+    BrandLogo,
+    DrupalIcon,
+  },
 
   setup() {
     const route = useRoute()
     const { locale } = useI18n({ useScope: 'global' })
     const showMenu = ref(false)
+    /** Which desktop link has its submenu open (the tools): its path, or none */
+    const openSub = ref<string | null>(null)
+    /** Closes it when the focus leaves the whole item, not when it moves inside it */
+    const onSubBlur = (event: FocusEvent, link: NavLink) => {
+      if (!link.children) return
+      const item = event.currentTarget as HTMLElement
+      const next = event.relatedTarget
+      if (next instanceof Node && item.contains(next)) return
+      openSub.value = null
+    }
     const { handleLogoClick, secretCode, showSecretCode } = useEasterEgg()
 
     const links = LINKS
@@ -233,12 +307,17 @@ export default {
         if (!el) continue
         const prompt = el.querySelector<HTMLElement>('.nav-link-prompt')
         const promptNow = prompt ? prompt.getBoundingClientRect().width : 0
-        const promptEnd = prompt && isCurrent(link) ? parseFloat(getComputedStyle(prompt).fontSize) * 0.6 : 0
+        const promptEnd =
+          prompt && isCurrent(link) ? parseFloat(getComputedStyle(prompt).fontSize) * 0.6 : 0
         const w = el.getBoundingClientRect().width - promptNow + promptEnd
         if (link === current) target = { x, w }
         x += w + gap
       }
-      const next = { x: Math.round(target.x * 2) / 2, w: Math.round(target.w * 2) / 2, visible: true }
+      const next = {
+        x: Math.round(target.x * 2) / 2,
+        w: Math.round(target.w * 2) / 2,
+        visible: true,
+      }
       const prev = indicator.value
       if (prev.visible && prev.x === next.x && prev.w === next.w) return
       indicator.value = next
@@ -320,6 +399,7 @@ export default {
 
     // Back/forward navigation must not leave the menu open over a new page.
     watch(() => route.path, closeMenu)
+    watch([() => route.path, () => route.hash], () => (openSub.value = null))
 
     const onLogoClick = () => {
       handleLogoClick()
@@ -347,6 +427,8 @@ export default {
     return {
       links,
       mobileLinks,
+      openSub,
+      onSubBlur,
       DRUPAL_LINK,
       isCurrent,
       lp,
@@ -506,6 +588,118 @@ export default {
 .nav-drupal.is-current {
   border-color: var(--color-border-glow);
   background: var(--color-accent-soft);
+}
+
+/* ── The tools' submenu, under their link ──
+   A panel that opens under the link, with a tool a row: its name and what it does. It
+   opens under the pointer and whenever something inside it has the focus, and closes on
+   Escape, on a pick and when the focus leaves. Its own list, so the sliding indicator
+   (which measures the links) never sees it. */
+.nav-links-list > li {
+  position: relative;
+}
+.nav-link-chevron {
+  width: 0.85rem;
+  height: 0.85rem;
+  margin-left: -0.1rem;
+  opacity: 0.6;
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease;
+}
+li.has-sub:focus-within .nav-link-chevron,
+.nav-link[aria-expanded='true'] .nav-link-chevron {
+  opacity: 1;
+  transform: rotate(180deg);
+}
+.nav-sub {
+  position: absolute;
+  top: calc(100% + 0.65rem);
+  /* The pointer crosses the gap between the link and the panel: a bridge over it, so the
+     menu stays open on the way down */
+  --bridge: 0.75rem;
+  left: 50%;
+  z-index: 20;
+  width: max-content;
+  max-width: 17rem;
+  padding: 0.3rem;
+  border-radius: 1rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -0.35rem);
+  transition:
+    opacity 0.2s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.25s;
+}
+.nav-sub::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: var(--bridge);
+}
+.nav-sub.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition-delay: 0s;
+}
+.nav-sub-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  outline: none;
+  transition: background 0.2s ease;
+}
+.nav-sub-name {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+.nav-sub-role {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+@media (hover: hover) and (pointer: fine) {
+  .nav-sub-link:hover {
+    background: var(--color-accent-soft);
+  }
+  .nav-sub-link:hover .nav-sub-name {
+    color: var(--color-accent);
+  }
+}
+.nav-sub-link:active {
+  transform: scale(0.97);
+}
+.nav-sub-link:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-accent);
+}
+/* A tool under its page in the mobile menu: a step in and a size smaller, so the pages
+   themselves stay the menu's rhythm */
+.mobile-sub {
+  padding: 0.65rem 0 0.65rem 1.5rem;
+}
+.mobile-sub .mobile-index {
+  opacity: 0.5;
+}
+.mobile-sub .mobile-label {
+  font-size: 1.15rem;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-sub,
+  .nav-link-chevron {
+    transition: none;
+  }
 }
 
 .nav-divider {

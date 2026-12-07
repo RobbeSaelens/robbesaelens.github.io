@@ -45,13 +45,6 @@
   --color-score-good: #0f766e;
   --color-score-average: #b45309;
   --color-score-poor: #b91c1c;
-  /* The activity grid on /tools (ActivityHeatmap.vue): no commits, then four teal steps.
-     The numbers are in its text; the steps only have to read as more and less. */
-  --color-heat-0: rgba(13, 148, 136, 0.09);
-  --color-heat-1: #a7e3da;
-  --color-heat-2: #5cc4b4;
-  --color-heat-3: #149888;
-  --color-heat-4: #0b5f58;
   --font-mono: 'SF Mono', 'Cascadia Code', 'Fira Code', 'JetBrains Mono', monospace;
 }
 
@@ -90,11 +83,6 @@
   --color-score-good: #2dd4bf;
   --color-score-average: #fbbf24;
   --color-score-poor: #f87171;
-  --color-heat-0: rgba(45, 212, 191, 0.07);
-  --color-heat-1: #134e4a;
-  --color-heat-2: #0f766e;
-  --color-heat-3: #14b8a6;
-  --color-heat-4: #5eead4;
 }
 
 /* =============================================

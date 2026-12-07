@@ -12,10 +12,17 @@
       </p>
     </div>
 
-    <!-- Photo: a wide card on phones, a ringed circle next to the text from 768px -->
+    <!-- Photo: a wide card on phones, a circle next to the text from 768px, with the
+         Orb's ring behind it -->
     <div class="hero-in hero-photo" style="--i: 2">
-      <div class="photo-wrapper group" @mousemove="onPhotoMove" @mouseleave="tooltipVisible = false">
-        <div class="photo-glow pointer-events-none" aria-hidden="true"></div>
+      <div
+        class="photo-wrapper group"
+        @mousemove="onPhotoMove"
+        @mouseleave="tooltipVisible = false"
+      >
+        <!-- The ring behind the photo (Orb, Vue Bits): a halo that reaches towards the
+             mouse. With a mouse and a GPU only, from 768px. -->
+        <PhotoOrb />
 
         <!-- dev tooltip (follows cursor) -->
         <div
@@ -45,7 +52,11 @@
         <li>
           <span class="fact-icon" aria-hidden="true"><Briefcase /></span>
           <span>
-            @<a target="_blank" rel="noopener noreferrer" href="https://www.dynamate.be/" class="fact-link"
+            @<a
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://www.dynamate.be/"
+              class="fact-link"
               >Dynamate</a
             >
             {{ $t('home.dynamateRole') }}
@@ -161,10 +172,12 @@ import PlaceMap from './PlaceMap.vue'
 import DrupalIcon from './DrupalIcon.vue'
 import HeroWordmark from './HeroWordmark.vue'
 import ButtonMagnet from './ButtonMagnet.vue'
+import PhotoOrb from './PhotoOrb.vue'
 
 export default {
   components: {
     ButtonMagnet,
+    PhotoOrb,
     PlaceMap,
     DrupalIcon,
     HeroWordmark,
@@ -536,36 +549,6 @@ export default {
     box-shadow 0.5s ease;
 }
 
-.photo-glow {
-  position: absolute;
-  inset: -0.35rem;
-  border-radius: 1.75rem;
-  opacity: 0;
-  transition: opacity 0.5s ease;
-  background: conic-gradient(
-    from 0deg,
-    transparent,
-    rgba(13, 148, 136, 0.25),
-    transparent,
-    rgba(13, 148, 136, 0.15),
-    transparent
-  );
-  animation: glow-spin 4s linear infinite;
-  /* It only shows on hover: it turns only then */
-  animation-play-state: paused;
-}
-
-.dark .photo-glow {
-  background: conic-gradient(
-    from 0deg,
-    transparent,
-    rgba(45, 212, 191, 0.3),
-    transparent,
-    rgba(45, 212, 191, 0.18),
-    transparent
-  );
-}
-
 /* Phones: full width card. From 768px: a circle with an offset ring. */
 .hero-photo {
   width: 100%;
@@ -577,40 +560,19 @@ export default {
   .photo-wrapper {
     width: clamp(13rem, 28vw, 26rem);
   }
-  .photo-wrapper::before {
-    content: '';
-    position: absolute;
-    inset: -0.9rem 0.9rem 0.9rem -0.9rem; /* offset up-left, away from the screen edge */
-    border: 1px dashed var(--color-border-glow);
-    border-radius: 50%;
-    pointer-events: none;
-  }
   .photo-img {
     aspect-ratio: 1;
     max-height: none;
     border-radius: 50%;
     object-position: center;
   }
-  .photo-glow {
-    border-radius: 50%;
-  }
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .photo-wrapper:hover .photo-glow {
-    opacity: 1;
-    animation-play-state: running;
-  }
   .photo-wrapper:hover .photo-img {
     transform: scale(1.03);
     border-color: #14b8a6;
     box-shadow: 0 18px 40px -14px rgba(13, 148, 136, 0.45);
-  }
-}
-
-@keyframes glow-spin {
-  to {
-    transform: rotate(360deg);
   }
 }
 
@@ -641,10 +603,6 @@ html.js.intro-done .hero-photo {
   .terminal-cursor {
     animation: none;
     opacity: 1;
-  }
-
-  .photo-glow {
-    animation: none;
   }
 
   .photo-img {

@@ -32,7 +32,6 @@ const KINDS: Record<string, ShareKind> = {
   '/': 'photo',
   '/contact': 'photos',
   '/projects': 'projects',
-  '/tools': 'tools',
 }
 
 /** The project a page is about (src/projects.ts), by its route name ("-nl" for Dutch). */

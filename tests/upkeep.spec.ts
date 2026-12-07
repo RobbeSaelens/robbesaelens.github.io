@@ -9,7 +9,6 @@ import { nl } from './routes'
  *   its open security alerts (repo-stats.json, npm run stats);
  * - the live sites' project pages show their Lighthouse scores as rings that count up
  *   (pagespeed.json, npm run pagespeed);
- * - the tools page shows every commit of the last year as a grid (repo-stats.json activity).
  * The real values are in the prerendered HTML, read out in words, in both languages; nothing
  * moves with reduced motion; nothing scrolls sideways.
  */
@@ -231,87 +230,3 @@ test.describe('Lighthouse scores', () => {
   })
 })
 
-test.describe('activity grid', () => {
-  const { activity } = stats
-  const total = activity.days.reduce((a: number, b: number) => a + b, 0)
-  const busy = activity.days.filter(Boolean).length
-  const max = Math.max(...activity.days)
-
-  for (const lang of ['en', 'nl'] as const) {
-    const url = lang === 'nl' ? '/nl/tools' : '/tools'
-    test(`${url} shows every commit of the last year, as one picture with its numbers`, async ({ page, request, isMobile }) => {
-      const n = (x: number) => x.toLocaleString(LOCALE[lang])
-      const summary =
-        lang === 'en'
-          ? `Commits per day over the last year: ${n(total)} in total, on ${n(busy)} days, at most ${n(max)} in one day.`
-          : `Commits per dag in het laatste jaar: ${n(total)} in totaal, op ${n(busy)} dagen, hoogstens ${n(max)} op één dag.`
-      const heading = lang === 'en' ? `${n(total)} commits in the last year` : `${n(total)} commits in het laatste jaar`
-      // In the prerendered HTML
-      const html = await (await request.get(url)).text()
-      expect(html).toContain(`role="img" aria-label="${summary}"`)
-      expect(html).toContain(heading)
-
-      const errors = await guard(page)
-      await open(page, url)
-      const graph = page.getByRole('img', { name: summary })
-      await expect(graph).toBeVisible()
-      await expect(page.locator('.heat-total')).toHaveText(heading)
-      // Every day a cell, a week a column, today last
-      await expect(page.locator('.heat-grid .heat-day')).toHaveCount(activity.days.length)
-      await expect(page.locator('.heat-col')).toHaveCount(Math.ceil(activity.days.length / 7))
-      expect(await page.locator('.heat-month').count()).toBeGreaterThanOrEqual(11)
-      // Each day's count in a title, for a mouse only
-      const last = page.locator('.heat-grid .heat-day').last()
-      if (isMobile) {
-        await expect(last).not.toHaveAttribute('title')
-      } else {
-        const lastDay = new Date(Date.parse(`${activity.from}T00:00:00Z`) + (activity.days.length - 1) * DAY)
-        const date = lastDay.toLocaleDateString(LOCALE[lang], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
-        const count = activity.days.at(-1)
-        const word = lang === 'en' ? (count === 1 ? 'commit on' : 'commits on') : count === 1 ? 'commit op' : 'commits op'
-        await expect(last).toHaveAttribute('title', count ? `${count} ${word} ${date}` : new RegExp(date))
-      }
-      // It fits: nothing scrolls sideways, the grid inside the page column
-      const box = (await graph.boundingBox())!
-      const viewport = page.viewportSize()!
-      expect(box.x).toBeGreaterThanOrEqual(0)
-      expect(box.x + box.width).toBeLessThanOrEqual(viewport.width)
-      expect(await page.locator('.heat').evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(1)
-      expect(errors).toEqual([])
-    })
-  }
-
-  test('the columns fade in once, left to right, then rest', async ({ page }) => {
-    await page.addInitScript(() => sessionStorage.setItem('intro-seen', '1'))
-    await open(page, '/tools')
-    const cols = page.locator('.heat-col')
-    const delays = await cols.evaluateAll((els) => els.map((e) => parseFloat(getComputedStyle(e).getPropertyValue('--d'))))
-    expect(delays[0]).toBe(0)
-    for (let i = 1; i < delays.length; i++) expect(delays[i]).toBeGreaterThanOrEqual(delays[i - 1])
-    expect(delays.at(-1)).toBeLessThanOrEqual(300)
-    // Done within a second; nothing left running, every column shown
-    await expect.poll(() => cols.evaluateAll((els) => els.filter((e) => e.getAnimations().some((a) => a.playState === 'running')).length)).toBe(0)
-    expect(await cols.evaluateAll((els) => els.every((e) => getComputedStyle(e).opacity === '1'))).toBe(true)
-  })
-})
-
-test('with reduced motion the scores and the grid are there at once, nothing moves', async ({ browser }) => {
-  const context = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1280, height: 720 } })
-  const page = await context.newPage()
-  const errors = await guard(page)
-  await open(page, '/exultadetail')
-  // Before they are ever scrolled to: the final numbers and full arcs
-  const run = speed.sites.exulta.mobile
-  await expect(page.locator('.speed-n')).toHaveText([run.performance, run.accessibility, run.bestPractices, run.seo].map(String))
-  await expect(page.locator('.speed-ring.is-armed')).toHaveCount(0)
-  const offsets = await page.locator('.speed-arc').evaluateAll((els) => els.map((e) => parseFloat(getComputedStyle(e).strokeDashoffset.replace(/[^\d.-]/g, ''))))
-  expect(offsets).toEqual([run.performance, run.accessibility, run.bestPractices, run.seo].map((s) => 100 - s))
-  await expect(page.locator('.speed [aria-hidden="true"] [aria-hidden="true"]')).toHaveCount(0)
-
-  await open(page, '/tools')
-  const cols = page.locator('.heat-col')
-  expect(await cols.evaluateAll((els) => els.every((e) => getComputedStyle(e).opacity === '1'))).toBe(true)
-  expect(await cols.evaluateAll((els) => els.filter((e) => e.getAnimations().length).length)).toBe(0)
-  expect(errors).toEqual([])
-  await context.close()
-})

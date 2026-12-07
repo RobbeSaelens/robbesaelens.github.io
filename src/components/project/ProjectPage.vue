@@ -21,15 +21,23 @@
     <div class="project-page mx-auto max-w-screen-2xl px-6">
       <header class="hero">
         <div class="hero-intro">
-          <h1 class="hero-in terminal-title text-3xl font-bold sm:text-4xl xl:text-5xl" style="--i: 0">
+          <h1
+            class="hero-in terminal-title text-3xl font-bold sm:text-4xl xl:text-5xl"
+            style="--i: 0"
+          >
             <span class="terminal-prompt">&gt;</span>
             <span class="terminal-text">{{ project.name }}</span>
             <span class="terminal-cursor" aria-hidden="true"></span>
           </h1>
-          <p class="hero-in terminal-subtitle mt-2 text-sm tracking-wide md:text-base" style="--i: 1">
+          <p
+            class="hero-in terminal-subtitle mt-2 text-sm tracking-wide md:text-base"
+            style="--i: 1"
+          >
             <span class="opacity-50">$</span> <TerminalCommand :text="`cat ./${project.file}`" />
           </p>
-          <p class="hero-in hero-tagline" style="--i: 2">{{ $t(`projects.items.${project.id}.tagline`) }}</p>
+          <p class="hero-in hero-tagline" style="--i: 2">
+            {{ $t(`projects.items.${project.id}.tagline`) }}
+          </p>
           <div class="hero-in project-status hero-status" style="--i: 3">
             <span v-if="project.status.kind === 'live'" class="live-badge">
               <span class="live-dot" aria-hidden="true"></span>
@@ -68,14 +76,24 @@
             />
           </div>
           <div class="hero-in stage-phone" style="--i: 4">
-            <ProjectShot v-bind="project.phone" kind="phone" :sizes="SHOT_SIZES.phone" eager @click="openShot(1)" />
+            <ProjectShot
+              v-bind="project.phone"
+              kind="phone"
+              :sizes="SHOT_SIZES.phone"
+              eager
+              @click="openShot(1)"
+            />
           </div>
         </div>
 
         <div class="hero-more">
           <h2 class="sr-only">{{ $t('project.overview') }}</h2>
           <p class="hero-in project-text" style="--i: 4">{{ project.about }}</p>
-          <ul class="hero-in project-chips hero-tags" style="--i: 5" :aria-label="$t('project.builtWith')">
+          <ul
+            class="hero-in project-chips hero-tags"
+            style="--i: 5"
+            :aria-label="$t('project.builtWith')"
+          >
             <li v-for="tag in project.tags" :key="tag" class="tag-pill">{{ tag }}</li>
           </ul>
         </div>
@@ -113,8 +131,7 @@
 
       <!-- The way on: the next project (in the order of the projects page), as a picture.
            The picture only once the band is near: on a short page the browser's own lazy
-           loading would fetch it with the screenshots at the top. Under it, all projects
-           and how they're kept up to date (the tools page). -->
+           loading would fetch it with the screenshots at the top. Under it, all projects. -->
       <nav ref="end" class="project-band project-end" :aria-label="$t('projects.next')">
         <router-link class="project-next reveal" :to="{ name: $ln(next.route) }">
           <span class="next-text">
@@ -142,12 +159,6 @@
           <router-link class="project-all group" :to="$lp('/projects')">
             <span class="project-all-dots" aria-hidden="true">./</span>
             <span>{{ $t('project.allProjects') }}</span>
-            <ArrowRight class="link-arrow h-4 w-4" aria-hidden="true" />
-          </router-link>
-          <!-- How they're kept up to date: the tools page -->
-          <router-link class="project-all group" :to="$lp('/tools')">
-            <span class="project-all-dots" aria-hidden="true">./</span>
-            <span>{{ $t('project.maintained') }}</span>
             <ArrowRight class="link-arrow h-4 w-4" aria-hidden="true" />
           </router-link>
         </div>
@@ -178,11 +189,13 @@ const next = computed(() => nextProject(props.project.id))
 
 /** Every screenshot of the page in the lightbox: the two at the top, then `more` */
 const shots = computed<LightboxImage[]>(() =>
-  [props.project.desktop, props.project.phone, ...(props.project.more ?? [])].map(({ src, alt, caption }) => ({
-    src,
-    alt,
-    caption,
-  })),
+  [props.project.desktop, props.project.phone, ...(props.project.more ?? [])].map(
+    ({ src, alt, caption }) => ({
+      src,
+      alt,
+      caption,
+    }),
+  ),
 )
 const lightbox = ref<number | null>(null)
 const openShot = (index: number) => (lightbox.value = index)

@@ -24,7 +24,18 @@ function released(key: 'projectUpdater' | 'sift', fallback: string): string {
 export type ToolId = 'project-updater' | 'sift'
 
 /** The icon in front of a point (Tools.vue picks the lucide icon for it) */
-export type ToolIcon = 'scan' | 'bot' | 'checks' | 'review' | 'diff' | 'stage' | 'branches' | 'ai' | 'teamwork' | 'terminal' | 'ide'
+export type ToolIcon =
+  | 'scan'
+  | 'bot'
+  | 'checks'
+  | 'review'
+  | 'diff'
+  | 'stage'
+  | 'branches'
+  | 'ai'
+  | 'teamwork'
+  | 'terminal'
+  | 'ide'
 
 /** A point under the chapter's sentence: an icon and a few words (four to six a tool) */
 export interface ToolPoint {
@@ -43,13 +54,10 @@ export interface ToolStep {
 }
 
 /**
- * A chapter's story, told in motion under its first screen:
- * - pipeline: how an update runs, step by step (Project Updater), ending in a choice
- * - merge: the two apps it replaced, coming together as this one (Sift), and why
+ * A chapter's story, told in motion under its first screen: how an update runs, step by
+ * step (Project Updater), ending in a choice. A tool without one has no story band.
  */
-export type ToolStory =
-  | { kind: 'pipeline'; title: string; steps: ToolStep[]; or: string }
-  | { kind: 'merge'; title: string; from: ToolStep[]; to: ToolStep; caption: string }
+export type ToolStory = { kind: 'pipeline'; title: string; steps: ToolStep[]; or: string }
 
 /**
  * A real capture of one of its windows (public/, 1600 × 1000, from a capture of the
@@ -99,7 +107,7 @@ export interface ToolData {
   /** What it is and does, in a few sentences: for /llms.txt and the JSON-LD, not the page */
   description: string
   points: ToolPoint[]
-  story: ToolStory
+  story?: ToolStory
   /** The current release: from its latest GitHub release (see `released`), not bumped by hand */
   version: string
   platform: string
@@ -114,7 +122,12 @@ export interface ToolData {
 }
 
 /** Captures of `name`'s windows, from `tools.<ns>.shot<Key>` (label) and `tools.<ns>.alt<Key>` */
-function shots(t: Translate, name: string, ns: string, list: [key: string, file: string][]): ToolShot[] {
+function shots(
+  t: Translate,
+  name: string,
+  ns: string,
+  list: [key: string, file: string][],
+): ToolShot[] {
   return list.map(([key, file]) => {
     const label = t(`tools.${ns}.shot${key}`)
     return {
@@ -148,12 +161,28 @@ export function projectUpdater(t: Translate): ToolData {
     story: {
       kind: 'pipeline',
       title: t('tools.updater.storyTitle'),
-      steps: steps(t, 'updater', ['stepScan', 'stepUpdate', 'stepChecks', 'stepReview', 'stepPublish']),
+      steps: steps(t, 'updater', [
+        'stepScan',
+        'stepUpdate',
+        'stepChecks',
+        'stepReview',
+        'stepPublish',
+      ]),
       or: t('tools.updater.stepDiscard'),
     },
     version: released('projectUpdater', '0.16.0'),
     platform: 'macOS',
-    stack: ['Electron', 'Node.js', 'TypeScript', 'npm', 'Composer', 'Sentry API', 'Vitest', 'esbuild', 'GitHub Actions'],
+    stack: [
+      'Electron',
+      'Node.js',
+      'TypeScript',
+      'npm',
+      'Composer',
+      'Sentry API',
+      'Vitest',
+      'esbuild',
+      'GitHub Actions',
+    ],
     shots: shots(t, 'Project Updater', 'updater', [
       ['Projects', 'project-updater-projects'],
       ['Updates', 'project-updater-updates'],
@@ -189,31 +218,18 @@ export function sift(t: Translate): ToolData {
       { icon: 'ai', text: t('tools.sift.pointAi') },
       { icon: 'terminal', text: t('tools.sift.pointTerminal') },
     ],
-    story: {
-      kind: 'merge',
-      title: t('tools.sift.storyTitle'),
-      from: [
-        { title: 'PhpStorm', text: t('tools.sift.fromPhpstorm'), icon: 'ide' },
-        { title: 'Sublime Merge', text: t('tools.sift.fromMerge'), icon: 'branches' },
-      ],
-      to: {
-        title: 'Sift',
-        text: t('tools.sift.toSift'),
-        tags: [
-          { text: t('tools.sift.tagDiffs') },
-          { text: t('tools.sift.tagStaging') },
-          { text: t('tools.sift.tagCommits') },
-          { text: t('tools.sift.tagBranches') },
-          { text: t('tools.sift.tagHistory') },
-          { text: t('tools.sift.tagAi'), isNew: true },
-          { text: t('tools.sift.tagTeamwork'), isNew: true },
-        ],
-      },
-      caption: t('tools.sift.storyCaption'),
-    },
     version: released('sift', '0.9.1'),
     platform: 'macOS',
-    stack: ['Tauri 2', 'Rust', 'Svelte 5', 'TypeScript', 'Monaco Editor', 'libgit2', 'Vite', 'Vitest'],
+    stack: [
+      'Tauri 2',
+      'Rust',
+      'Svelte 5',
+      'TypeScript',
+      'Monaco Editor',
+      'libgit2',
+      'Vite',
+      'Vitest',
+    ],
     shots: shots(t, 'Sift', 'sift', [
       ['Diff', 'sift-diff'],
       ['Stage', 'sift-stage'],
