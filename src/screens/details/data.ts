@@ -34,8 +34,8 @@ export function exulta(t: Translate): ProjectData {
     desktop: { src: '/exulta-home.jpg', width: 1600, height: 1000, alt: t('exulta.alt'), caption: 'exulta.be' },
     phone: {
       src: '/exulta-mobile.jpg',
-      width: 369,
-      height: 800,
+      width: 738,
+      height: 1600,
       alt: t('exulta.alt'),
       caption: `exulta.be — ${t('projects.shotMobile')}`,
     },
