@@ -11,15 +11,14 @@ export const ROUTES = [
   '/stablemanagerdetail',
   '/vhsdetail',
   '/drupal',
-  '/tools',
   '/privacy',
 ]
 
 /**
- * A page in another state than it opens in: its URL's hash picks what it shows (the tools
+ * A page in another state than it opens in: its URL's hash picks what it shows (none now
  * page's switch). Not in the sitemap; the accessibility and responsive checks take them too.
  */
-export const STATES = ['/tools#sift']
+export const STATES: string[] = []
 
 /** The Dutch version of a page: /nl, /nl/contact, ... */
 export const nl = (route: string) => (route === '/' ? '/nl' : `/nl${route}`)

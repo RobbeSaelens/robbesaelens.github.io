@@ -1,6 +1,6 @@
 /**
  * The lucide icon for each `ToolIcon` name in src/tools.ts: the points under a chapter's
- * sentence (Tools.vue) and the apps in Sift's story (SiftStory.vue) use the same ones.
+ * sentence (Tools.vue) use the same ones.
  */
 import type { Component } from 'vue'
 import {

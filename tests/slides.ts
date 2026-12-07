@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 
-/** The project slides with a MacBook, and the screenshot on its screen. */
+/** The project slides, and the screenshot on each one's screen. */
 export const SLIDES = [
   { name: 'Exulta', screenshot: '/exulta-home.jpg' },
   { name: 'Scan2Talk', screenshot: '/scan2talk-home.jpg' },
@@ -9,8 +9,8 @@ export const SLIDES = [
 ]
 
 /**
- * The current slide's stage against the caption under it, and where the 3D MacBook
- * (MacBook3D.vue) is drawn: the union of its visible faces.
+ * The current slide's stage against the caption under it, and where the 3D screen
+ * (ScreenSlab3D.vue) is drawn: the union of its visible faces.
  */
 export function measureCurrentSlide(page: Page) {
   return page.evaluate(() => {
@@ -18,12 +18,12 @@ export function measureCurrentSlide(page: Page) {
     const stage = slide.querySelector('.car-stage')!.getBoundingClientRect()
     const track = document.querySelector('.car-track')!.getBoundingClientRect()
     const caption = slide.querySelector('.car-caption')!.getBoundingClientRect()
-    const shot = slide.querySelector<HTMLImageElement>('img.mb-shot')!
+    const shot = slide.querySelector<HTMLImageElement>('img.sc-shot')!
     let x0 = Infinity
     let y0 = Infinity
     let x1 = -Infinity
     let y1 = -Infinity
-    for (const face of slide.querySelectorAll('.mb-base-top, .mb-base-layer, .mb-lid-front, .mb-lid-back')) {
+    for (const face of slide.querySelectorAll('.sc-front, .sc-back, .sc-edge')) {
       const r = face.getBoundingClientRect()
       x0 = Math.min(x0, r.left)
       y0 = Math.min(y0, r.top)
@@ -36,7 +36,7 @@ export function measureCurrentSlide(page: Page) {
       left: stage.left - caption.left,
       right: stage.right - caption.right,
       /**
-       * The whole MacBook is shown: it may reach a little past its stage (into the
+       * The whole screen is shown: it may reach a little past its stage (into the
        * space above it, give or take the sway), but the carousel doesn't cut it off
        * and it stays clear of the caption under it
        */
@@ -45,7 +45,7 @@ export function measureCurrentSlide(page: Page) {
         y1 <= caption.top &&
         x0 >= stage.left - stage.width * 0.06 &&
         x1 <= stage.right + stage.width * 0.06,
-      /** How much of the stage the MacBook takes, across or down (whichever limits it) */
+      /** How much of the stage the screen takes, across or down (whichever limits it) */
       share: Math.max((x1 - x0) / stage.width, (y1 - y0) / stage.height),
       /** Its height against the stage's: over 1 when it reaches past it */
       height: (y1 - y0) / stage.height,

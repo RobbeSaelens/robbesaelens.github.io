@@ -43,7 +43,9 @@ for (const base of [...ROUTES, ...STATES]) {
   for (const { name, width, height, theme, dutch } of cases) {
     const route = dutch ? nl(base) : base
     const slug = route === '/' ? 'home' : route.slice(1).replace('/', '-').replace('#', '-')
-    test(`${slug} at ${name} ${width}x${height}${theme === 'dark' ? ' (dark)' : ''}`, async ({ browser }) => {
+    test(`${slug} at ${name} ${width}x${height}${theme === 'dark' ? ' (dark)' : ''}`, async ({
+      browser,
+    }) => {
       const context = await browser.newContext({
         viewport: { width, height },
         isMobile: width < 640,
@@ -84,37 +86,53 @@ for (const base of [...ROUTES, ...STATES]) {
       // The about cards scroll inside themselves only as a last resort, with no visible
       // scrollbar: at these sizes all their text must show.
       if (base === '/contact') {
-        const hidden = await page.locator('.card-body').evaluateAll((els) => els.map((e) => e.scrollHeight - e.clientHeight))
+        const hidden = await page
+          .locator('.card-body')
+          .evaluateAll((els) => els.map((e) => e.scrollHeight - e.clientHeight))
         expect(Math.max(...hidden), 'text cut off inside an about card').toBeLessThanOrEqual(1)
       }
 
       // Tap targets: at least 24 × 24 px; the main controls 44 px on a touch phone
       const targets = await page.evaluate(() =>
-        [...document.querySelectorAll<HTMLElement>('.nav-menu-btn, .nav-icon-btn, .lang-switch, .chatbot-fab, .car-dot, .car-btn, .about-dot')]
-          .filter((el) => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden')
+        [
+          ...document.querySelectorAll<HTMLElement>(
+            '.nav-menu-btn, .nav-icon-btn, .lang-switch, .chatbot-fab, .car-dot, .car-btn, .about-dot',
+          ),
+        ]
+          .filter(
+            (el) => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden',
+          )
           .map((el) => {
             const r = el.getBoundingClientRect()
-            return { name: el.className.split(' ')[0], w: Math.round(r.width), h: Math.round(r.height) }
+            return {
+              name: el.className.split(' ')[0],
+              w: Math.round(r.width),
+              h: Math.round(r.height),
+            }
           }),
       )
       for (const t of targets) {
         expect(Math.min(t.w, t.h), `${t.name} is ${t.w}×${t.h}`).toBeGreaterThanOrEqual(24)
         if (width < 640 && ['nav-icon-btn', 'nav-menu-btn', 'chatbot-fab'].includes(t.name)) {
-          expect(Math.min(t.w, t.h), `${t.name} on a phone is ${t.w}×${t.h}`).toBeGreaterThanOrEqual(44)
+          expect(
+            Math.min(t.w, t.h),
+            `${t.name} on a phone is ${t.w}×${t.h}`,
+          ).toBeGreaterThanOrEqual(44)
         }
-        if (width < 640 && ['car-dot', 'about-dot'].includes(t.name)) expect(t.h, `${t.name} on a phone is ${t.h}px tall`).toBeGreaterThanOrEqual(44)
+        if (width < 640 && ['car-dot', 'about-dot'].includes(t.name))
+          expect(t.h, `${t.name} on a phone is ${t.h}px tall`).toBeGreaterThanOrEqual(44)
       }
 
       // The project slides: the stage spans its slide, edge to edge with the caption,
-      // with the whole 3D MacBook in it
+      // with the whole 3D screen in it
       if (base === '/projects') {
         await page.waitForTimeout(800) // the lid opening
         const slide = await measureCurrentSlide(page)
-        expect(slide.loaded, 'screenshot on the MacBook loaded').toBe(true)
+        expect(slide.loaded, 'screenshot on the screen loaded').toBe(true)
         expect(Math.abs(slide.left), "stage's left edge vs the caption").toBeLessThanOrEqual(1)
         expect(Math.abs(slide.right), "stage's right edge vs the caption").toBeLessThanOrEqual(1)
-        expect(slide.inside, 'the whole MacBook is shown, clear of the caption').toBe(true)
-        expect(slide.share, 'the MacBook fills its stage').toBeGreaterThan(0.85)
+        expect(slide.inside, 'the whole screen is shown, clear of the caption').toBe(true)
+        expect(slide.share, 'the screen fills its stage').toBeGreaterThan(0.85)
       }
 
       await page.screenshot({

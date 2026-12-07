@@ -30,7 +30,7 @@ import en from './locales/en.json'
 import { routes } from './bootstrap/router'
 import { PROJECT_PAGES, type ProjectEntry } from './projects'
 import { PROJECT_DATA, scan2talkCheckIn } from './screens/details/data'
-import { tools as toolData, type ToolStep } from './tools'
+import { tools as toolData } from './tools'
 import type { IndexItem } from './components/project/project'
 import { absoluteUrl } from './site'
 
@@ -41,7 +41,8 @@ import { absoluteUrl } from './site'
  */
 export const LLMS_MAX_CHARS = 20_000
 
-const english = createI18n({ legacy: false, locale: 'en', messages: { en } }).global as unknown as Composer
+const english = createI18n({ legacy: false, locale: 'en', messages: { en } })
+  .global as unknown as Composer
 
 /** The English text of `key`, as the pages show it; a missing key fails the build. */
 function t(key: string): string {
@@ -147,51 +148,6 @@ function projects(): string {
   ].join('\n\n')
 }
 
-/** A story's card with what it holds: "both in one, light: diffs, …; new: AI commits, Teamwork" */
-function holds(step: ToolStep): string {
-  const tags = step.tags ?? []
-  const old = tags.filter((tag) => !tag.isNew).map((tag) => tag.text)
-  const added = tags.filter((tag) => tag.isNew).map((tag) => tag.text)
-  return [step.text, old.length && `: ${old.join(', ')}`, added.length && `; new: ${added.join(', ')}`]
-    .filter(Boolean)
-    .join('')
-}
-
-/**
- * The tools page: each tool, its headline and sentence, status and stack, what it does (its
- * points), its story (how an update runs, or why Sift exists) and its description.
- */
-function tools(): string {
-  const route = pageRoutes.find((page) => page.name === 'Tools')
-  if (!route) throw new Error('[llms] no English route named Tools')
-  return [
-    `Two Mac apps Robbe built to maintain his projects, on the tools page: ${pageUrl(route)} (Sift: ${pageUrl(route)}#sift). The texts are his own, in the first person.`,
-    ...toolData(t).map((tool) => {
-      const { story } = tool
-      const told =
-        story.kind === 'pipeline'
-          ? `${story.title}: ${story.steps.map((step) => `${step.title} (${step.text})`).join(' → ')}, ${story.or}`
-          : `${story.title}: ${story.from.map((app) => `${app.title} (${app.text})`).join(' + ')} → ${story.to.title} (${holds(story.to)}). ${story.caption}`
-      return [
-        [
-          `### ${tool.name}`,
-          tool.headline,
-          tool.summary,
-          list([
-            `Status: ${tool.platform} app, version ${tool.version}, ${
-              tool.repository ? `open source: ${tool.repository}` : 'private repository for now'
-            }`,
-            `Built with: ${tool.stack.join(', ')}`,
-            `What it does: ${tool.points.map((point) => point.text).join('; ')}`,
-            told,
-          ]),
-        ].join('\n'),
-        tool.description,
-      ].join('\n\n')
-    }),
-  ].join('\n\n')
-}
-
 interface Issue {
   id: number
   title: string
@@ -225,7 +181,12 @@ function drupalIssues(): string[] {
     when: string,
     facts: Partial<Contribution>,
   ) => {
-    const entry = byIssue.get(id) ?? { title: item.title, url: item.url, project: item.project, latest: when }
+    const entry = byIssue.get(id) ?? {
+      title: item.title,
+      url: item.url,
+      project: item.project,
+      latest: when,
+    }
     byIssue.set(id, {
       ...facts,
       ...entry,
@@ -239,7 +200,8 @@ function drupalIssues(): string[] {
   for (const issue of drupal.issuesJoined as Issue[]) {
     add(issue.id, issue, issue.updated, { updated: issue.updated, status: issue.status })
   }
-  for (const credit of drupal.credits) add(credit.issue, credit, credit.date, { credited: credit.date })
+  for (const credit of drupal.credits)
+    add(credit.issue, credit, credit.date, { credited: credit.date })
   for (const mr of drupal.mergeRequests) {
     const state = mr.merged
       ? `merged ${day(mr.merged)}`
@@ -289,8 +251,14 @@ function drupalContributions(issues: string[], shown: number): string {
  */
 function withAge(text: string): string {
   const now = new Date()
-  const year = Number(now.toLocaleDateString('en-GB', { year: 'numeric', timeZone: 'Europe/Brussels' }))
-  const asOf = now.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'Europe/Brussels' })
+  const year = Number(
+    now.toLocaleDateString('en-GB', { year: 'numeric', timeZone: 'Europe/Brussels' }),
+  )
+  const asOf = now.toLocaleDateString('en-GB', {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'Europe/Brussels',
+  })
   return text.replace(/^- Born: (\d{4})$/m, (line, born) => {
     const age = year - Number(born)
     return `${line} (${age - 1} or ${age} years old as of ${asOf})`
@@ -327,7 +295,6 @@ export function llms(): Llms {
   const fixed = new Map([
     ['Pages', pages(new Set(headings))],
     ['Projects', projects()],
-    ['Tools', tools()],
   ])
   const issues = drupalIssues()
 

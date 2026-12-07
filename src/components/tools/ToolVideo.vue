@@ -117,8 +117,12 @@ function toggleSound() {
   if (!v) return
   v.muted = !v.muted
   if (!v.muted) {
+    // The browser may pause a film that started by itself the moment it is unmuted, so
+    // the sound asks for it to play again straight away (the click is the gesture that
+    // lets it). Settling it here, rather than leaving it to the next thing that happens
+    // to call sync(), keeps the state and the button honest.
     auto = true
-    if (v.paused) start()
+    start()
   }
 }
 

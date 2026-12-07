@@ -54,7 +54,8 @@ const MESSAGES = { en, nl }
 const composers = Object.fromEntries(
   (['en', 'nl'] as const).map((lang) => [
     lang,
-    createI18n({ legacy: false, locale: lang, fallbackLocale: 'en', messages: MESSAGES }).global as unknown as Composer,
+    createI18n({ legacy: false, locale: lang, fallbackLocale: 'en', messages: MESSAGES })
+      .global as unknown as Composer,
   ]),
 ) as Record<Locale, Composer>
 
@@ -81,7 +82,6 @@ const PAGES: Record<string, { title: string; command: string; text?: (t: Transla
   Drupal: { title: 'drupal.title', command: 'cat ./drupal-contributions.md' },
   Privacy: { title: 'privacy.title', command: 'cat ./privacy.md' },
   Projects: { title: 'nav.projects', command: 'ls ./projects', text: (t) => t('projects.intro') },
-  Tools: { title: 'tools.title', command: 'cat ./tools.md', text: (t) => t('tools.tagline') },
 }
 
 /** The pictures of a page's card, by kind. */
@@ -168,7 +168,10 @@ function card(route: RouteRecordRaw & { meta: Meta }): ShareCard {
 export function shareCards(): ShareCard[] {
   return routes
     .flatMap((route) => route.children ?? [route])
-    .filter((route): route is RouteRecordRaw & { meta: Meta } => !!route.meta?.locale && !route.path.includes(':'))
+    .filter(
+      (route): route is RouteRecordRaw & { meta: Meta } =>
+        !!route.meta?.locale && !route.path.includes(':'),
+    )
     .map(card)
 }
 
