@@ -3,7 +3,9 @@
        floating over its shadow, with a real screenshot on it. No stand, no keyboard.
        The parent poses it with inherited custom properties:
          --ry, --rx   turn and tilt of the whole panel
-         --tip        how far it lies back: 0 faces you, -80deg is flat on its back
+         --tip        how far it lies back: 0 faces you, -80deg is flat on its back. The
+                      project slides leave it at 0: they only turn sideways.
+         --spin       an extra turn of its own, before the page's intro has played
          --tx, --ty   extra tilt (the mouse), on its own layer so it adds to the pose
        `active` adds a slow idle sway. -->
   <div class="sc-scene" :class="{ 'is-active': active }">
@@ -110,10 +112,10 @@ defineProps<{
     transform: rotateY(3deg) translateY(-0.45em);
   }
 }
-/* How far it lies back, about its bottom edge, as the lid of a laptop would */
+/* How far it lies back, about its bottom edge, and the turn it comes in with */
 .sc-slab {
   transform-origin: 50% calc(50% + 11.25em);
-  transform: rotateX(var(--tip, 0deg));
+  transform: rotateX(var(--tip, 0deg)) rotateY(var(--spin, 0deg));
   transition: transform 1.4s cubic-bezier(0.25, 1, 0.5, 1) 0.12s;
 }
 .sc-slab > * {
@@ -210,10 +212,11 @@ defineProps<{
 </style>
 
 <style>
-/* Flat on its back until the page's intro has played (html.intro-done, styles.css),
-   then it stands up. Without JavaScript there is no intro: it stands from the start.
-   Not scoped: a scoped rule can't start from <html>. */
+/* Turned away until the page's intro has played (html.intro-done, styles.css), then it
+   swings round to its place — sideways, like every other move the slides make. Without
+   JavaScript there is no intro: it faces you from the start. Not scoped: a scoped rule
+   can't start from <html>. */
 html.js:not(.intro-done) .sc-scene {
-  --tip: -80deg;
+  --spin: -70deg;
 }
 </style>

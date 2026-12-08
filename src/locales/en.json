@@ -47,12 +47,12 @@
     "emailLabel": "E-mail:"
   },
   "projects": {
-    "intro": "Websites and apps I designed and built.",
+    "intro": "Websites, apps and tools I built.",
     "live": "live",
     "rebranding": "rebranding",
     "items": {
       "exulta": {
-        "tagline": "Tent rental website with a live tent calculator"
+        "tagline": "Tent rental website"
       },
       "scan2talk": {
         "tagline": "Wellbeing check-ins for schools, by QR code"
@@ -61,13 +61,13 @@
         "tagline": "Website for an equestrian arena builder"
       },
       "stable-manager": {
-        "tagline": "Cost tracking for horse owners, works offline"
+        "tagline": "Cost tracking for horse owners"
       },
       "coming-soon": {
         "tagline": "Something new is in the works"
       },
       "dustboard": {
-        "tagline": "A fast, self-hosted dashboard for iRobot robot vacuums"
+        "tagline": "A self-hosted dashboard for iRobot robot vacuums"
       }
     },
     "private": "live · private",
@@ -97,7 +97,7 @@
     "title": "Exulta",
     "alt": "Exulta stretch tent rental website",
     "visitSite": "Open exulta.be",
-    "aboutText": "Exulta rents stretch tents for events, and this is the second version of their website, now live at exulta.be. A Laravel 13 back end with a React 19 front end over Inertia, and a Filament 5 admin panel the client runs themselves. It covers the full public site — product catalog, tent calculator, case studies, blog and contact — plus the operational side: media library, roles, backups, cookie consent and an automated deployment pipeline.",
+    "aboutText": "Exulta rents stretch tents for events, and this is the second version of their website, now live at exulta.be. A Laravel 13 back end with a React 19 front end over Inertia, and a Filament 5 admin panel the client runs themselves. It covers the full public site — product catalog, case studies, blog and contact — plus the operational side: media library, roles, backups, cookie consent and an automated deployment pipeline.",
     "featureCatalog": "Product catalog",
     "featureCatalogText": "Tents by category with detail pages, images via Spatie Media Library, and case studies ('realisaties') of real events.",
     "featureCalculator": "Tent calculator",

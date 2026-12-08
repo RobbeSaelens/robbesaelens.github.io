@@ -862,7 +862,7 @@ test.describe('project slides', () => {
         .map((el) => {
           const style = getComputedStyle(el.querySelector('.sc-scene')!)
           return {
-            tip: parseFloat(style.getPropertyValue('--tip')),
+            tip: parseFloat(style.getPropertyValue('--tip') || '0'),
             ry: parseFloat(style.getPropertyValue('--ry')),
           }
         }),
@@ -878,10 +878,11 @@ test.describe('project slides', () => {
       await expect(page.locator('.sc-scene')).toHaveCount(SLIDES.length)
 
       for (const { name, screenshot } of SLIDES) {
-        await page.getByRole('button', { name, exact: true }).click()
-        const current = page.locator('.car-slide.is-current')
+        const car = page.locator('.car')
+        await car.getByRole('button', { name, exact: true }).click()
+        const current = car.locator('.car-slide.is-current')
         await expect(current).toContainText(name)
-        await expect(page.getByRole('button', { name, exact: true })).toHaveAttribute(
+        await expect(car.getByRole('button', { name, exact: true })).toHaveAttribute(
           'aria-current',
           'true',
         )
@@ -907,14 +908,15 @@ test.describe('project slides', () => {
     page,
   }) => {
     await open(page, '/projects')
-    await page.getByRole('button', { name: 'Scan2Talk', exact: true }).click()
-    const current = page.locator('.car-slide.is-current')
+    const car = page.locator('.car')
+    await car.getByRole('button', { name: 'Scan2Talk', exact: true }).click()
+    const current = car.locator('.car-slide.is-current')
     await expect(current).toContainText('Scan2Talk')
     await settled(page)
 
     /** Clicks a slide where it shows on screen (part of it is off the edge) */
     const clickVisible = async (name: string) => {
-      const slide = page.locator('.car-slide', { hasText: name })
+      const slide = car.locator('.car-slide', { hasText: name })
       const box = (await slide.boundingBox())!
       const view = page.viewportSize()!
       const left = Math.max(box.x, 0)
@@ -939,21 +941,22 @@ test.describe('project slides', () => {
   }) => {
     await page.setViewportSize({ width: 1280, height: 620 })
     await open(page, '/projects')
-    const counter = page.locator('.car-count-now')
-    const next = page.getByRole('button', { name: 'Next project' })
+    const car = page.locator('.car')
+    const counter = car.locator('.car-count-now')
+    const next = car.getByRole('button', { name: 'Next project' })
     if (await next.isVisible()) {
       for (const n of ['02', '03', '04', '05', '06']) {
         await next.click()
         await expect(counter).toHaveText(n)
       }
     }
-    await page.locator('.car-track').focus()
+    await car.locator('.car-track').focus()
     for (const n of ['05', '04', '03', '02', '01']) {
       await page.keyboard.press('ArrowLeft')
       await expect(counter).toHaveText(n)
     }
-    await page.getByRole('button', { name: 'Scan2Talk', exact: true }).click()
-    await expect(page.locator('.car-slide.is-current')).toContainText('Scan2Talk')
+    await car.getByRole('button', { name: 'Scan2Talk', exact: true }).click()
+    await expect(car.locator('.car-slide.is-current')).toContainText('Scan2Talk')
   })
 
   test('Tab reaches only the current slide, shows a focus ring, and follows the arrow keys', async ({
@@ -962,47 +965,53 @@ test.describe('project slides', () => {
   }) => {
     test.skip(isMobile, 'keyboard')
     await open(page, '/projects')
-    await page.locator('.car-track').focus()
+    const car = page.locator('.car')
+    await car.locator('.car-track').focus()
     await page.keyboard.press('Tab')
-    const current = page.locator('.car-slide.is-current a.car-card')
+    const current = car.locator('.car-slide.is-current a.car-card')
     await expect(current).toBeFocused()
     expect(await current.evaluate((e) => getComputedStyle(e).outlineStyle)).toBe('solid')
-    await expect(page.locator('.car-slide a.car-card[tabindex="-1"]')).toHaveCount(4)
+    await expect(car.locator('.car-slide a.car-card[tabindex="-1"]')).toHaveCount(4)
     await page.keyboard.press('ArrowRight')
-    await expect(page.locator('.car-count-now')).toHaveText('02')
-    await expect(page.locator('.car-slide.is-current a.car-card')).toBeFocused()
+    await expect(car.locator('.car-count-now')).toHaveText('02')
+    await expect(car.locator('.car-slide.is-current a.car-card')).toBeFocused()
   })
 
-  test('the current screen stands up; the others lie back and turn towards it', async ({
+  test('the screens only turn sideways: the others towards the current one, none lying back', async ({
     page,
   }) => {
     await open(page, '/projects')
-    await page.getByRole('button', { name: 'Stable Manager', exact: true }).click()
-    await expect(page.locator('.car-slide.is-current')).toContainText('Stable Manager')
+    const car = page.locator('.car')
+    await car.getByRole('button', { name: 'Stable Manager', exact: true }).click()
+    await expect(car.locator('.car-slide.is-current')).toContainText('Stable Manager')
     const p = await poses(page)
-    expect(p.map((x) => x.tip)).toEqual([-34, -34, 0, -34, -34])
+    // Nothing lies back any more, in any slide
+    expect(p.map((x) => x.tip)).toEqual(p.map(() => 0))
     // Before the current one they turn right (towards it), after it left
     expect(p[0].ry).toBeGreaterThan(0)
     expect(p[1].ry).toBeGreaterThan(0)
     expect(p[3].ry).toBeLessThan(0)
     expect(p[4].ry).toBeLessThan(0)
     // Every other current screen is seen from the other side
-    await page.getByRole('button', { name: 'VHS Service', exact: true }).click()
-    await expect(page.locator('.car-slide.is-current')).toContainText('VHS Service')
+    await car.getByRole('button', { name: 'VHS Service', exact: true }).click()
+    await expect(car.locator('.car-slide.is-current')).toContainText('VHS Service')
     expect(Math.sign((await poses(page))[3].ry)).toBe(-Math.sign(p[2].ry))
   })
 
-  test('the screen lies flat until the intro has played, then it stands up', async ({ page }) => {
+  test('the screen is turned away until the intro has played, then it swings round', async ({
+    page,
+  }) => {
     await open(page, '/projects')
-    const tip = () =>
+    const spin = () =>
       page
         .locator('.car-slide.is-current .sc-scene')
-        .evaluate((el) => parseFloat(getComputedStyle(el).getPropertyValue('--tip')))
-    expect(await tip()).toBe(0)
+        .first()
+        .evaluate((el) => parseFloat(getComputedStyle(el).getPropertyValue('--spin') || '0'))
+    expect(await spin()).toBe(0)
     await page.evaluate(() => document.documentElement.classList.remove('intro-done'))
-    expect(await tip()).toBe(-80)
+    expect(await spin()).toBe(-70)
     await page.evaluate(() => document.documentElement.classList.add('intro-done'))
-    expect(await tip()).toBe(0)
+    expect(await spin()).toBe(0)
   })
 
   test('the current screen sways, and turns towards the mouse', async ({ page, isMobile }) => {
@@ -1013,10 +1022,10 @@ test.describe('project slides', () => {
         .evaluateAll((els) =>
           els.map((el) => el.getAnimations().some((a) => a.playState === 'running')),
         )
-    expect(await swaying()).toEqual([true, false, false, false, false])
+    expect(await swaying()).toEqual(SLIDES.map((_, i) => i === 0))
     test.skip(isMobile, 'mouse only')
 
-    const stage = page.locator('.car-slide.is-current .car-stage')
+    const stage = page.locator('.car-slide.is-current .car-stage').first()
     const box = (await stage.boundingBox())!
     await page.mouse.move(box.x + box.width * 0.9, box.y + box.height * 0.1)
     await expect(stage).toHaveClass(/is-tilted/)
@@ -1031,7 +1040,7 @@ test.describe('project slides', () => {
     await expect
       .poll(async () => (await tilt())[1], { message: 'turns right on the right' })
       .toBeGreaterThan(5)
-    expect(await swaying(), 'the sway pauses under the mouse').toEqual([false, false, false, false, false])
+    expect(await swaying(), 'the sway pauses under the mouse').toEqual(SLIDES.map(() => false))
     await page.mouse.move(box.x + box.width / 2, box.y + box.height + 200)
     await expect(stage).not.toHaveClass(/is-tilted/)
   })
@@ -1050,7 +1059,7 @@ test.describe('project slides', () => {
       .first()
       .evaluate((el) => getComputedStyle(el).transitionDuration)
     expect(parseFloat(transition)).toBeLessThan(0.001)
-    const stage = page.locator('.car-slide.is-current .car-stage')
+    const stage = page.locator('.car-slide.is-current .car-stage').first()
     const box = (await stage.boundingBox())!
     await page.mouse.move(box.x + box.width * 0.9, box.y + box.height * 0.1)
     await expect(stage).not.toHaveClass(/is-tilted/)
@@ -1237,7 +1246,13 @@ test.describe('project structured data', () => {
       shot: 'stable-manager',
     },
     { route: '/vhsdetail', type: 'WebSite', name: 'VHS Service', stats: 'vhs', shot: 'vhs' },
-    { route: '/dustboarddetail', type: 'WebApplication', name: 'Dustboard', stats: 'dustboard', shot: 'dustboard' },
+    {
+      route: '/dustboarddetail',
+      type: 'WebApplication',
+      name: 'Dustboard',
+      stats: 'dustboard',
+      shot: 'dustboard',
+    },
   ]
   const attr = (html: string, pattern: RegExp) =>
     html.match(pattern)?.[1]?.replace(/&amp;/g, '&').replace(/&#39;/g, "'")

@@ -146,7 +146,7 @@ const pages: RouteRecordRaw[] = [
       nl: {
         title: 'Dustboard - Dashboard voor iRobot Roomba-robots',
         description:
-          'Dustboard door Robbe Saelens: open-source, zelf gehost dashboard voor iRobot Roomba-robots, met live kaart, schema\'s en Home Assistant. Python.',
+          "Dustboard door Robbe Saelens: open-source, zelf gehost dashboard voor iRobot Roomba-robots, met live kaart, schema's en Home Assistant. Python.",
       },
     },
   },

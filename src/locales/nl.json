@@ -47,12 +47,12 @@
     "emailLabel": "E-mail:"
   },
   "projects": {
-    "intro": "Websites en apps die ik ontwierp en bouwde.",
+    "intro": "Websites, apps en tools die ik heb gebouwd.",
     "live": "live",
     "rebranding": "rebranding",
     "items": {
       "exulta": {
-        "tagline": "Website voor tentverhuur met een live tentcalculator"
+        "tagline": "Website voor tentverhuur"
       },
       "scan2talk": {
         "tagline": "Welzijnscheck-ins voor scholen, via QR-code"
@@ -61,13 +61,13 @@
         "tagline": "Website voor een aannemer van paardenpistes"
       },
       "stable-manager": {
-        "tagline": "Kostenbeheer voor paardeneigenaars, werkt offline"
+        "tagline": "Kostenbeheer voor paardeneigenaars"
       },
       "coming-soon": {
         "tagline": "Er is iets nieuws in de maak"
       },
       "dustboard": {
-        "tagline": "Een snel, zelf gehost dashboard voor iRobot-stofzuigers"
+        "tagline": "Een zelf gehost dashboard voor iRobot-stofzuigers"
       }
     },
     "private": "live · privé",
@@ -97,7 +97,7 @@
     "title": "Exulta",
     "alt": "Website van Exulta voor de verhuur van stretchtenten",
     "visitSite": "Open exulta.be",
-    "aboutText": "Exulta verhuurt stretchtenten voor evenementen, en dit is de tweede versie van hun website, nu live op exulta.be. Een Laravel 13-backend met een React 19-frontend via Inertia, en een Filament 5-adminpaneel dat de klant zelf beheert. Het omvat de volledige publieke site — productcatalogus, tentcalculator, realisaties, blog en contact — plus de operationele kant: mediabibliotheek, rollen, back-ups, cookietoestemming en een geautomatiseerde deploypijplijn.",
+    "aboutText": "Exulta verhuurt stretchtenten voor evenementen, en dit is de tweede versie van hun website, nu live op exulta.be. Een Laravel 13-backend met een React 19-frontend via Inertia, en een Filament 5-adminpaneel dat de klant zelf beheert. Het omvat de volledige publieke site — productcatalogus, realisaties, blog en contact — plus de operationele kant: mediabibliotheek, rollen, back-ups, cookietoestemming en een geautomatiseerde deploypijplijn.",
     "featureCatalog": "Productcatalogus",
     "featureCatalogText": "Tenten per categorie met detailpagina's, afbeeldingen via Spatie Media Library, en realisaties die echte evenementen tonen.",
     "featureCalculator": "Tentcalculator",
