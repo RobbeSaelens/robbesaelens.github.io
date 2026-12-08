@@ -31,6 +31,10 @@ export default defineConfig({
     env: { VITE_CHAT_API_URL: 'https://chat.invalid', VITE_CF_ANALYTICS_TOKEN: 'test-token' },
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
-    timeout: 180_000,
+    // The build does the lot before the preview answers: the AVIF and WebP copies of
+    // every screenshot, both bundles, the prerender, llms.txt and the share images. On a
+    // runner that is about two minutes from cold (three on a bad day), so three minutes
+    // was too tight once Dustboard's captures joined.
+    timeout: 360_000,
   },
 })
