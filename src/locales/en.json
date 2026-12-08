@@ -530,7 +530,7 @@
     "featureConnect": "Notifications and automation",
     "featureConnectText": "Alerts on the desktop, ntfy, Telegram, Discord or web push, webhooks for your own automation, and an MQTT bridge for Home Assistant.",
     "featureSecure": "Private and secure",
-    "featureSecureText": "An access code (scrypt) with a signed session cookie, a setup code and rate limits. No telemetry, nothing is sent to me, and the update check is opt-in. An independent security audit found three low issues, all fixed in 0.6.2.",
+    "featureSecureText": "An access code (scrypt) with a signed session cookie, a setup code and rate limits. No telemetry, nothing is sent to me, and the update check is opt-in.",
     "featureInstall": "Easy to install",
     "featureInstallText": "Docker, pipx or a one-line Raspberry Pi installer, as a launchd or systemd service, plus a macOS menu-bar helper (Keychain). An installable PWA, in English and Dutch.",
     "shotMap": "map",
