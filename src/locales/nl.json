@@ -530,7 +530,7 @@
     "featureConnect": "Meldingen en automatisering",
     "featureConnectText": "Meldingen op de desktop, via ntfy, Telegram, Discord of web push, webhooks voor je eigen automatisering en een MQTT-brug voor Home Assistant.",
     "featureSecure": "Privé en veilig",
-    "featureSecureText": "Een toegangscode (scrypt) met een ondertekende sessiecookie, een setupcode en limieten op pogingen. Geen telemetrie, er wordt niets naar mij gestuurd en de updatecontrole staat standaard uit. Een onafhankelijke securityaudit vond drie kleine problemen, alle opgelost in 0.6.2.",
+    "featureSecureText": "Een toegangscode (scrypt) met een ondertekende sessiecookie, een setupcode en limieten op pogingen. Geen telemetrie, er wordt niets naar mij gestuurd en de updatecontrole staat standaard uit.",
     "featureInstall": "Eenvoudig te installeren",
     "featureInstallText": "Docker, pipx of een installer van één regel voor de Raspberry Pi, als launchd- of systemd-service, plus een macOS-menubalkhulp (Keychain). Een installeerbare PWA, in het Engels en Nederlands.",
     "shotMap": "kaart",
