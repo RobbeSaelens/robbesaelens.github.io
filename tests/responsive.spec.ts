@@ -126,7 +126,7 @@ for (const base of [...ROUTES, ...STATES]) {
       // The project slides: the stage spans its slide, edge to edge with the caption,
       // with the whole 3D screen in it
       if (base === '/projects') {
-        await page.waitForTimeout(800) // the lid opening
+        await page.waitForTimeout(800) // the screen turning in
         const slide = await measureCurrentSlide(page)
         expect(slide.loaded, 'screenshot on the screen loaded').toBe(true)
         expect(Math.abs(slide.left), "stage's left edge vs the caption").toBeLessThanOrEqual(1)

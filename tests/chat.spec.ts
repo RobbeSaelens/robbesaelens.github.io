@@ -195,14 +195,14 @@ for (const [path, starter, offered, next, answer] of [
     'Skills',
     ['Which projects did he build?', 'Which tools did he build?', 'Where has he worked?'],
     ['Which tools did he build?', 'Which technologies does he know?', 'How can I contact him?'],
-    'Robbe has built 4 featured projects',
+    'Robbe has built 5 featured projects',
   ],
   [
     '/nl',
     'Vaardigheden',
     ['Welke projecten maakte hij?', 'Welke tools maakte hij?', 'Waar heeft hij gewerkt?'],
     ['Welke tools maakte hij?', 'Welke technologieën kent hij?', 'Hoe kan ik hem bereiken?'],
-    'Robbe bouwde onder meer deze 4 projecten',
+    'Robbe bouwde onder meer deze 5 projecten',
   ],
 ] as const) {
   test(`without the AI, built-in answers offer their own follow-ups (${path})`, async ({
@@ -254,7 +254,7 @@ test('without the AI, a keyword counts only at the start of a word ("which" is n
   await page.route('https://chat.invalid/chat', (r) => r.abort())
   await openChat(page)
   for (const [i, [question, answer]] of [
-    ['Which projects?', 'Robbe has built 4 featured projects'],
+    ['Which projects?', 'Robbe has built 5 featured projects'],
     ['How many commits?', "I'm not sure about that"],
     ['Hi!', 'Hi there!'],
   ].entries()) {
@@ -476,6 +476,25 @@ for (const [path, question, url] of [
       await page.locator('#chat-input').press('Enter')
       await waitForAnswer(page, i + 2)
       await expect(page.locator('.msg--bot').last()).toContainText('Stable Manager is')
+    }
+  })
+}
+
+for (const [path, questions, answer] of [
+  ['/', ['Dustboard', 'my roomba'], 'Dustboard is an open-source'],
+  ['/nl', ['Dustboard', 'mijn robotstofzuiger'], 'Dustboard is een open-source'],
+] as const) {
+  test(`without the AI, Dustboard is found by its name and by what it is for (${path})`, async ({
+    page,
+  }) => {
+    await setup(page)
+    await page.route('https://chat.invalid/chat', (r) => r.abort())
+    await openChat(page, path)
+    for (const [i, q] of questions.entries()) {
+      await page.locator('#chat-input').fill(q)
+      await page.locator('#chat-input').press('Enter')
+      await waitForAnswer(page, i + 2)
+      await expect(page.locator('.msg--bot').last()).toContainText(answer)
     }
   })
 }

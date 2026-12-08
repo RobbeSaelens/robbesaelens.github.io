@@ -15,7 +15,13 @@ import { expect, test, type Locator, type Page } from '@playwright/test'
  */
 
 // The project pages (the tools page's captures and switch: vue-bits-tools.spec.ts)
-const DETAILS = ['/exultadetail', '/scan2talkdetail', '/stablemanagerdetail', '/vhsdetail']
+const DETAILS = [
+  '/exultadetail',
+  '/scan2talkdetail',
+  '/stablemanagerdetail',
+  '/vhsdetail',
+  '/dustboarddetail',
+]
 
 /** The glow colours (--color-spotlight in terminal-theme.css), as computed. */
 const GLOW = { light: 'rgba(13, 148, 136, 0.14)', dark: 'rgba(45, 212, 191, 0.2)' }
@@ -170,10 +176,10 @@ for (const route of DETAILS) {
         expect(Math.abs(layout.innerWidth - layout.content)).toBeLessThanOrEqual(1)
         expect(Math.abs(layout.imgWidth - layout.content)).toBeLessThanOrEqual(1)
 
-        // Still opens the lightbox at its own screenshot
+        // Still opens the lightbox at its own screenshot (Dustboard's three more follow the two)
         await button.click()
         const dialog = page.getByRole('dialog')
-        await expect(dialog.locator('.lightbox-caption')).toContainText(`${i + 1} / ${count}`)
+        await expect(dialog.locator('.lightbox-caption')).toContainText(`${i + 1} / ${count + (route === '/dustboarddetail' ? 3 : 0)}`)
         await page.keyboard.press('Escape')
         await expect(dialog).toBeHidden()
       }

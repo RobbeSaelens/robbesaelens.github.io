@@ -47,12 +47,12 @@
     "emailLabel": "E-mail:"
   },
   "projects": {
-    "intro": "Websites en apps die ik ontwierp en bouwde.",
+    "intro": "Websites, apps en tools die ik heb gebouwd.",
     "live": "live",
     "rebranding": "rebranding",
     "items": {
       "exulta": {
-        "tagline": "Website voor tentverhuur met een live tentcalculator"
+        "tagline": "Website voor tentverhuur"
       },
       "scan2talk": {
         "tagline": "Welzijnscheck-ins voor scholen, via QR-code"
@@ -61,10 +61,13 @@
         "tagline": "Website voor een aannemer van paardenpistes"
       },
       "stable-manager": {
-        "tagline": "Kostenbeheer voor paardeneigenaars, werkt offline"
+        "tagline": "Kostenbeheer voor paardeneigenaars"
       },
       "coming-soon": {
         "tagline": "Er is iets nieuws in de maak"
+      },
+      "dustboard": {
+        "tagline": "Een zelf gehost dashboard voor iRobot-stofzuigers"
       }
     },
     "private": "live · privé",
@@ -76,7 +79,8 @@
     "next": "Volgend project",
     "shotDesktop": "desktop",
     "shotMobile": "mobiel",
-    "shotDashboard": "dashboard"
+    "shotDashboard": "dashboard",
+    "openSource": "open source"
   },
   "project": {
     "overview": "Projectoverzicht",
@@ -86,13 +90,14 @@
     "tools": "Tools & diensten",
     "live": "Live",
     "allProjects": "Alle projecten",
-    "maintained": "Hoe ik ze onderhoud"
+    "maintained": "Hoe ik ze onderhoud",
+    "openSource": "Open source"
   },
   "exulta": {
     "title": "Exulta",
     "alt": "Website van Exulta voor de verhuur van stretchtenten",
     "visitSite": "Open exulta.be",
-    "aboutText": "Exulta verhuurt stretchtenten voor evenementen, en dit is de tweede versie van hun website, nu live op exulta.be. Een Laravel 13-backend met een React 19-frontend via Inertia, en een Filament 5-adminpaneel dat de klant zelf beheert. Het omvat de volledige publieke site — productcatalogus, tentcalculator, realisaties, blog en contact — plus de operationele kant: mediabibliotheek, rollen, back-ups, cookietoestemming en een geautomatiseerde deploypijplijn.",
+    "aboutText": "Exulta verhuurt stretchtenten voor evenementen, en dit is de tweede versie van hun website, nu live op exulta.be. Een Laravel 13-backend met een React 19-frontend via Inertia, en een Filament 5-adminpaneel dat de klant zelf beheert. Het omvat de volledige publieke site — productcatalogus, realisaties, blog en contact — plus de operationele kant: mediabibliotheek, rollen, back-ups, cookietoestemming en een geautomatiseerde deploypijplijn.",
     "featureCatalog": "Productcatalogus",
     "featureCatalogText": "Tenten per categorie met detailpagina's, afbeeldingen via Spatie Media Library, en realisaties die echte evenementen tonen.",
     "featureCalculator": "Tentcalculator",
@@ -192,7 +197,7 @@
     "welcome": "Hoi! Ik ben de virtuele assistent van Robbe. Vraag me naar zijn vaardigheden, projecten, ervaring of hoe je hem kan bereiken!",
     "greeting": "Hallo! Hoe kan ik je helpen? Je kan me vragen stellen over projecten, vaardigheden, ervaring of contactgegevens.",
     "skills": "Robbe is een full-stack webdeveloper die werkt met Vue.js, TypeScript, React, Laravel, Next.js, Drupal, PHP, NestJS, GraphQL, Inertia.js, Prisma, PostgreSQL, MongoDB, MySQL, Tailwind CSS, Node.js en meer. Hij heeft ook ervaring met Adobe XD, After Effects en LottieFiles voor design en prototyping. Momenteel focust hij op backendontwikkeling in Drupal bij Dynamate.",
-    "projects": "Robbe bouwde onder meer deze 4 projecten:\n\n• Exulta — website voor stretchtentverhuur, live op exulta.be (Laravel 13 + React 19 + Inertia.js + Filament 5)\n• Scan2Talk — check-ins over het welbevinden van leerlingen via QR-code, live op scan2talk.be (Laravel + Vue.js + Inertia.js + PWA)\n• Stable Manager — privé-app om de kosten van paarden bij te houden, werkt offline (Next.js 16 + Prisma + PostgreSQL)\n• VHS Service — drietalige site voor een aannemer van paardenpistes, in rebranding (Next.js 16 + React 19 + GSAP + Motion)\n\nBekijk ze op de pagina Projecten!",
+    "projects": "Robbe bouwde onder meer deze 5 projecten:\n\n• Exulta — website voor stretchtentverhuur, live op exulta.be (Laravel 13 + React 19 + Inertia.js + Filament 5)\n• Scan2Talk — check-ins over het welbevinden van leerlingen via QR-code, live op scan2talk.be (Laravel + Vue.js + Inertia.js + PWA)\n• Stable Manager — privé-app om de kosten van paarden bij te houden, werkt offline (Next.js 16 + Prisma + PostgreSQL)\n• VHS Service — drietalige site voor een aannemer van paardenpistes, in rebranding (Next.js 16 + React 19 + GSAP + Motion)\n• Dustboard — open-source dashboard voor iRobot Roomba-robots op de nieuwere iRobot-cloud, op GitHub en PyPI (Python + gewone JavaScript)\n\nBekijk ze op de pagina Projecten!",
     "project-exulta": "Exulta is de tweede versie van de website van Exulta, dat stretchtenten verhuurt, live op exulta.be. Gebouwd met Laravel 13 en React 19 via Inertia, met een Filament 5-adminpaneel, een productcatalogus, een interactieve tentcalculator, realisaties en een blog. Geautomatiseerde CI/CD via GitHub Actions met databaseback-ups en een rollback bij fouten, plus Playwright- en Lighthouse-checks.",
     "project-scan2talk": "Scan2Talk is een PWA voor scholen: leerlingen scannen een QR-code en doorlopen een korte, begeleide check-in over hoe ze zich voelen (thermometer → thema → gevoelens → hulpvraag). Leerkrachten krijgen een overzichtsdashboard met Chart.js-grafieken. Gebouwd met Laravel 13, Vue.js 3, Inertia.js, PostgreSQL, Spatie Permissions en Simple QR Code.",
     "project-stablemanager": "Stable Manager is een privé-app die ik bouwde om bij te houden wat onze twee paarden kosten: elke kost procentueel verdeeld per paard, een desktopdashboard met grafieken, en een mobiele app die offline werkt in de stal. Next.js 16, React 19, Prisma 7, PostgreSQL en Better Auth, met Vitest- en databasetests.",
@@ -207,7 +212,7 @@
     "hobbies": "Naast programmeren is Robbe sinds 2017 instructeur in de paardensport en rijdt hij jumpingwedstrijden. Hij brengt mensen graag iets bij en werkt graag met paarden — zo ontwikkelde hij zijn sociale vaardigheden, naast zijn technische loopbaan.",
     "thanks": "Graag gedaan! Laat gerust weten als je nog vragen hebt.",
     "bye": "Tot ziens! Neem gerust contact op wanneer je wil. Nog een fijne dag!",
-    "help": "Beschikbare onderwerpen: vaardigheden, projecten, tools, ervaring, Drupal-bijdragen, opleiding, contact, over, locatie, hobby's. Je kan ook vragen naar specifieke projecten: Exulta, Scan2Talk, Stable Manager, VHS Service, of naar de tools die hij bouwde: Project Updater en Sift. Typ gewoon wat je wil weten!",
+    "help": "Beschikbare onderwerpen: vaardigheden, projecten, tools, ervaring, Drupal-bijdragen, opleiding, contact, over, locatie, hobby's. Je kan ook vragen naar specifieke projecten: Exulta, Scan2Talk, Stable Manager, VHS Service, Dustboard, of naar de tools die hij bouwde: Project Updater en Sift. Typ gewoon wat je wil weten!",
     "fallback": "Daar weet ik niet veel over. Vraag me eens naar vaardigheden, projecten, ervaring, opleiding of contactgegevens! Typ 'help' voor een lijst met onderwerpen.",
     "reset": "Sessie beëindigd. Alle systemen staan terug op standaard.\n\nTyp 'help' als je hulp nodig hebt.",
     "quickReplies": [
@@ -251,7 +256,8 @@
       "hobbies": "Wat zijn zijn hobby's?"
     },
     "thinking": "Nadenken",
-    "answered": "Beantwoord in"
+    "answered": "Beantwoord in",
+    "project-dustboard": "Dustboard is een open-source, zelf gehost dashboard voor iRobot Roomba-robots op de nieuwere iRobot-cloud (de Prime / V4-generatie), die de officiële app niet meer volledig ondersteunt. Het is onofficieel. Het toont de robot live met een kaart en pad-weergave, poetst kamer per kamer of non-stop over verdiepingen en heeft een weekkalender met schema's, presets, onderhoud van onderdelen, geschiedenis en statistieken, meldingen, webhooks en een MQTT-brug voor Home Assistant. Python (aiohttp) met een app in gewone JavaScript, zonder framework of build-stap, te installeren met Docker, pipx of een Raspberry Pi-installer. MIT-licentie, geen telemetrie en een onafhankelijke securityaudit. Te vinden op GitHub (RobbeSaelens/Dustboard) en PyPI."
   },
   "aria": {
     "switchToDutch": "Schakel naar Nederlands",
@@ -506,5 +512,32 @@
     "project": "Met screenshots van {name} in een browser en op een gsm.",
     "projects": "Met screenshots van zijn projecten.",
     "tools": "Met schermafbeeldingen van Project Updater en Sift, de twee Mac-apps die hij bouwde."
+  },
+  "dustboard": {
+    "title": "Dustboard",
+    "alt": "Dustboard-dashboard voor een iRobot Roomba, met de robot op zijn dock, de kamers en de bediening (demogegevens)",
+    "visitSite": "Bekijk op GitHub",
+    "pypi": "Dustboard op PyPI",
+    "docs": "Lees de handleiding",
+    "note": "Onofficieel · MIT-licentie",
+    "aboutText": "Dustboard is een open-source dashboard voor iRobot Roomba-robots op de nieuwere iRobot-cloud (de Prime / V4-generatie), die de officiële app niet meer volledig ondersteunt. Het draait op je eigen computer of een Raspberry Pi en toont de robot live, met een kaart, een schema en de geschiedenis. Het is onofficieel en niet verbonden aan iRobot. Ik schreef het in Python, met een single-page-app in gewone JavaScript: geen framework en geen build-stap.",
+    "featureLive": "Live status en kaart",
+    "featureLiveText": "Batterij, status en de gegevens van de robot terwijl ze gebeuren, een kaart met kamervormen en het pad van een afgewerkte poetsbeurt opnieuw afspelen.",
+    "featureClean": "Poetsen en schema's",
+    "featureCleanText": "Poets kamer per kamer of non-stop over meerdere verdiepingen, bewaar presets en stel niet-storen-uren in. Een weekkalender toont elk schema en elke routine.",
+    "featureCare": "Onderhoud en geschiedenis",
+    "featureCareText": "Onderdelen en verbruiksproducten met een reset na vervanging, een logboek van elke poetsbeurt en statistieken per week, kamer en starter.",
+    "featureConnect": "Meldingen en automatisering",
+    "featureConnectText": "Meldingen op de desktop, via ntfy, Telegram, Discord of web push, webhooks voor je eigen automatisering en een MQTT-brug voor Home Assistant.",
+    "featureSecure": "Privé en veilig",
+    "featureSecureText": "Een toegangscode (scrypt) met een ondertekende sessiecookie, een setupcode en limieten op pogingen. Geen telemetrie, er wordt niets naar mij gestuurd en de updatecontrole staat standaard uit. Een onafhankelijke securityaudit vond drie kleine problemen, alle opgelost in 0.6.2.",
+    "featureInstall": "Eenvoudig te installeren",
+    "featureInstallText": "Docker, pipx of een installer van één regel voor de Raspberry Pi, als launchd- of systemd-service, plus een macOS-menubalkhulp (Keychain). Een installeerbare PWA, in het Engels en Nederlands.",
+    "shotMap": "kaart",
+    "altMap": "Kaartweergave van Dustboard met de kamers van een demowoning als gekleurde vormen, en knoppen voor pad en herhaling",
+    "shotSchedule": "schema",
+    "altSchedule": "Weekkalender van Dustboard met drie demoroutines en eronder de lijst van routines",
+    "shotStats": "statistieken",
+    "altStats": "Statistiekenpagina van Dustboard met afgewerkte poetsbeurten, succespercentage, oppervlakte per week en waar de robot vastloopt"
   }
 }

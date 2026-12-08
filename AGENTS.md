@@ -259,7 +259,7 @@ deployed (a plain `POST /chat`, see the `status-worker` README) to check the ans
 - Page content lines up with the header: `mx-auto max-w-screen-2xl px-6` (1536px), on
   phones too (`px-6`, not `px-4`). Long text keeps its own measure inside that (about
   62 characters a line: `.project-text`), rather than the page getting narrower.
-- The four project pages are one template, `src/components/project/ProjectPage.vue`
+- The five project pages are one template, `src/components/project/ProjectPage.vue`
   (the "Showcase" layout Robbe picked from three prototypes). A page in
   `src/screens/details` only hands it its data (built in `data.ts` beside the pages, which
   `/llms.txt` is written from too; `ProjectData` in `project.ts`: the texts through its
@@ -295,6 +295,13 @@ deployed (a plain `POST /chat`, see the `status-worker` README) to check the ans
   CSS comes with its JavaScript), so that is what lays the page out, and folds the
   features on phones, before the app runs. A page's own block keeps its own styles
   scoped and uses the shared ones there (band headings, labels, chips, the 5 : 7 split).
+  Dustboard is the open-source one: its status is `live` with the label "Open source"
+  (`project.openSource`; `statusLabel` in `src/projects.ts` gives its slide the same words),
+  its links are GitHub, PyPI and the manual, its `repo.repository` makes the repository
+  block say "Public repository on GitHub", and its three extra screenshots (map, schedule,
+  statistics: `public/dustboard-*-home.jpg`, real captures of the app with demo data) are in
+  `more`, so the lightbox pages through five. Its repository has no lockfile, so the block
+  shows no "Dependencies updated" line. It has no live site, so no Lighthouse scores.
   A new project page: an entry in `src/projects.ts` (and `src/seo/projects.ts`), a
   tagline under `projects.items`, its data in `src/screens/details/data.ts`
   (`PROJECT_DATA`), and a page beside it with its route.
@@ -307,9 +314,9 @@ deployed (a plain `POST /chat`, see the `status-worker` README) to check the ans
   route back brings it back. What it is, for when it returns:
 - The tools page (`/tools`, `src/screens/Tools.vue`, its parts in `src/components/tools/`)
   shows the two Mac apps Robbe built to maintain his projects, Project Updater and Sift,
-  one at a time: two chapters, picked from the header. The Tools link has a menu under it
-  with a tool a row (`AppNavigation.vue`: `children` on its `NavLink`, the rows in the
-  mobile menu too), and each row is a hash of the page. The URL's hash picks the tool
+  one at a time: two chapters, picked by the URL's hash. While the page was on the site
+  the header's Tools link had a menu under it with a tool a row; that went with the page,
+  so bringing it back means a nav entry again. The URL's hash picks the tool
   (`/tools#sift`, `/tools#project-updater`); the page then opens at its top (`meta.hashTabs`
   in the router), and before the app runs `:target` in `tools-page.css` shows that tool,
   through the `.tool-anchor` span that carries the tool's id beside its chapter. It
@@ -400,9 +407,10 @@ deployed (a plain `POST /chat`, see the `status-worker` README) to check the ans
     so a page is complete within about a second; they play on every page view, so keep
     them short. The splash (`index.html`) plays once per session, on the home page only:
     a second without the tunnel behind it, about two and a half with it (below). The
-    project slides (`Projects.vue`: the screen's turn, and the way it stands up out of
-    lying back) are the one slow, showy move, and only on click, swipe and wheel: the
-    arrow keys page in a quarter of a second.
+    project slides (`ProjectCarousel.vue`: the screens turning) are the one slow, showy
+    move, and only on click, swipe and wheel: the arrow keys page in a quarter of a
+    second. They only turn sideways, as Robbe asked: nothing tips back, and before the
+    intro has played they stand turned away (`--spin`) rather than lying down.
     The tools page's decks of captures (CardSwap) move as slowly, and by themselves only once:
     a round when they come into view, then they rest; Next moves them (from the keyboard at
     once). Its stories (the update pipeline, Sift's two apps) play once when scrolled to,
@@ -424,10 +432,13 @@ deployed (a plain `POST /chat`, see the `status-worker` README) to check the ans
   200 % zoom) both apply and a page gets the phone layout under the desktop header.
 - Screenshots of projects are real ones from the live sites, never mockups. The project
   slides show `public/<project>-home.jpg` (1600 × 1000) on a screen of its own, built in
-  CSS 3D (`src/components/ScreenSlab3D.vue`, posed by `Projects.vue`: a 16 : 10 panel with
-  thickness, floating over its shadow, no stand and no keyboard, as Robbe asked; the slide
-  sets `--rx`, `--ry` and `--tip`, how far it lies back, and `--tx`/`--ty` for the mouse).
-  A new screenshot is all it takes to update one.
+  CSS 3D (`src/components/ScreenSlab3D.vue`: a 16 : 10 panel with thickness, floating over
+  its shadow, no stand and no keyboard, as Robbe asked). The slider around them is
+  `src/components/ProjectCarousel.vue` (the page itself is only its header and one of
+  these, so a second group of slides would be one more); a slide sets `--rx` and `--ry`,
+  `--tx`/`--ty` for the mouse, and `--spin` before the intro. `--tip`, which used to lay a
+  screen back, stays 0: the slides only turn sideways. A new screenshot is all it takes to
+  update one.
 - The browser gets smaller copies of the screenshots, made at build time: `scripts/images.mjs`
   (`npm run images`, with `sharp`; `build` and `dev` run it first) writes an AVIF and a
   WebP of every `public/*-home.jpg`, `*-mobile.jpg` and `*-poster.jpg`, at full and at half

@@ -28,6 +28,7 @@ const PAGES = [
   { route: '/scan2talkdetail', key: 'scan2talk' },
   { route: '/stablemanagerdetail', key: 'stableManager' },
   { route: '/vhsdetail', key: 'vhs' },
+  { route: '/dustboarddetail', key: 'dustboard' },
 ] as const
 const LIVE = PROJECTS.filter((p) => p.liveUrl).map((p) => ({ key: p.stats, url: p.liveUrl!, route: p.path }))
 
@@ -129,14 +130,18 @@ test.describe('dependencies and security alerts', () => {
         const upkeep = card.locator('.repo-upkeep')
         await upkeep.scrollIntoViewIfNeeded()
         const time = upkeep.locator('time')
-        await expect(time).toHaveAttribute('datetime', project.dependenciesUpdated)
-        await expect(time).toHaveAttribute('title', /\d{4}/)
-        await expect(upkeep).toContainText(lang === 'en' ? 'Dependencies updated' : 'Dependencies')
-        // Intl's relative time: "3 days ago", but also "last week" / "vorige week"
-        await expect(time).toHaveText(lang === 'en' ? /ago|yesterday|today|last (week|month|year)/ : /geleden|gisteren|vandaag|vorige (week|maand)|vorig jaar/)
+        // A project without a lockfile (Dustboard) has no "dependencies updated" line
+        if (!project.dependenciesUpdated) await expect(time).toHaveCount(0)
+        else {
+          await expect(time).toHaveAttribute('datetime', project.dependenciesUpdated)
+          await expect(time).toHaveAttribute('title', /\d{4}/)
+          await expect(upkeep).toContainText(lang === 'en' ? 'Dependencies updated' : 'Dependencies')
+          // Intl's relative time: "3 days ago", but also "last week" / "vorige week"
+          await expect(time).toHaveText(lang === 'en' ? /ago|yesterday|today|last (week|month|year)/ : /geleden|gisteren|vandaag|vorige (week|maand)|vorig jaar/)
+        }
         if (alerts) {
           const detail = project.openAlerts ? ` (${severities(lang, project.openAlertsBySeverity)})` : ''
-          await expect(upkeep.locator('li').nth(1)).toHaveText(`${alerts}${detail}`)
+          await expect(upkeep.locator('li').nth(project.dependenciesUpdated ? 1 : 0)).toHaveText(`${alerts}${detail}`)
         }
         expect(errors).toEqual([])
       })
@@ -205,7 +210,7 @@ test.describe('Lighthouse scores', () => {
   })
 
   test('pages without a public live site have none', async ({ page }) => {
-    for (const route of ['/stablemanagerdetail', '/vhsdetail']) {
+    for (const route of ['/stablemanagerdetail', '/vhsdetail', '/dustboarddetail']) {
       await open(page, route)
       await expect(page.locator('.speed')).toHaveCount(0)
     }

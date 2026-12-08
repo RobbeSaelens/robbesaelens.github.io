@@ -6,6 +6,7 @@ export const SLIDES = [
   { name: 'Scan2Talk', screenshot: '/scan2talk-home.jpg' },
   { name: 'Stable Manager', screenshot: '/stable-manager-home.jpg' },
   { name: 'VHS Service', screenshot: '/vhs-home.jpg' },
+  { name: 'Dustboard', screenshot: '/dustboard-home.jpg' },
 ]
 
 /**
@@ -14,9 +15,10 @@ export const SLIDES = [
  */
 export function measureCurrentSlide(page: Page) {
   return page.evaluate(() => {
-    const slide = document.querySelector('.car-slide.is-current')!
+    const car = document.querySelector('.car')!
+    const slide = car.querySelector('.car-slide.is-current')!
     const stage = slide.querySelector('.car-stage')!.getBoundingClientRect()
-    const track = document.querySelector('.car-track')!.getBoundingClientRect()
+    const track = car.querySelector('.car-track')!.getBoundingClientRect()
     const caption = slide.querySelector('.car-caption')!.getBoundingClientRect()
     const shot = slide.querySelector<HTMLImageElement>('img.sc-shot')!
     let x0 = Infinity

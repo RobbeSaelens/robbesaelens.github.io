@@ -42,6 +42,7 @@ const PROJECTS = {
   scan2talk: 'scan2talk',
   stableManager: 'stal-manager',
   vhs: 'VHS',
+  dustboard: 'Dustboard',
 }
 
 /** The tools on /tools (src/tools.ts) → repository: their latest release, and their commits in the grid. */

@@ -21,6 +21,7 @@ const COMMANDS: [route: string, command: string][] = [
   ['/scan2talkdetail', 'cat ./scan2talk-project.md'],
   ['/stablemanagerdetail', 'cat ./stable-manager-project.md'],
   ['/vhsdetail', 'cat ./vhs-project.md'],
+  ['/dustboarddetail', 'cat ./dustboard-project.md'],
 ]
 
 const stats = JSON.parse(readFileSync(new URL('../src/data/repo-stats.json', import.meta.url), 'utf8')).projects
@@ -30,6 +31,7 @@ const REPOS: [route: string, keys: string[]][] = [
   ['/scan2talkdetail', ['scan2talk']],
   ['/stablemanagerdetail', ['stableManager']],
   ['/vhsdetail', ['vhs']],
+  ['/dustboarddetail', ['dustboard']],
 ]
 /** How the site writes numbers in each language (RepoActivity.vue). */
 const LOCALE = { en: 'en-GB', nl: 'nl-BE' } as const

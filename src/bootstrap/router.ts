@@ -77,11 +77,11 @@ const pages: RouteRecordRaw[] = [
     meta: {
       title: 'Projects',
       description:
-        'Projects by Robbe Saelens: Exulta tent rental, Scan2Talk student check-ins, Stable Manager horse costs and VHS Service arenas. Laravel, React, Vue, Next.js.',
+        'Projects by Robbe Saelens: Exulta, Scan2Talk, Stable Manager, VHS Service and Dustboard, a robot vacuum dashboard. Laravel, React, Vue, Next.js, Python.',
       nl: {
         title: 'Projecten',
         description:
-          'Projecten van Robbe Saelens: Exulta tentverhuur, Scan2Talk check-ins voor leerlingen, Stable Manager paardenkosten en VHS Service. Laravel, React, Vue, Next.js.',
+          'Projecten van Robbe Saelens: Exulta, Scan2Talk, Stable Manager, VHS Service en Dustboard, een dashboard voor robots. Laravel, React, Vue, Next.js, Python.',
       },
       fit: true,
     },
@@ -131,6 +131,22 @@ const pages: RouteRecordRaw[] = [
         title: 'VHS Service - Website voor paardenpistes',
         description:
           "VHS Service door Robbe Saelens: drietalige Next.js 16-site voor een bouwer van paardenpistes in Geluwe, met grote foto's, GSAP en lokale SEO. In rebranding.",
+      },
+    },
+  },
+  {
+    path: 'dustboarddetail',
+    name: 'DustboardDetail',
+    component: () => import('../screens/details/Dustboard.vue'),
+    meta: {
+      title: 'Dustboard - Dashboard for iRobot Roomba robots',
+      description:
+        'Dustboard by Robbe Saelens: open-source, self-hosted dashboard for iRobot Roomba robots, with a live map, schedules and Home Assistant. Python.',
+      image: '/dustboard-home.jpg',
+      nl: {
+        title: 'Dustboard - Dashboard voor iRobot Roomba-robots',
+        description:
+          "Dustboard door Robbe Saelens: open-source, zelf gehost dashboard voor iRobot Roomba-robots, met live kaart, schema's en Home Assistant. Python.",
       },
     },
   },

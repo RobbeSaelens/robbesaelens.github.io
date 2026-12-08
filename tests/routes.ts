@@ -10,6 +10,7 @@ export const ROUTES = [
   '/scan2talkdetail',
   '/stablemanagerdetail',
   '/vhsdetail',
+  '/dustboarddetail',
   '/drupal',
   '/privacy',
 ]
