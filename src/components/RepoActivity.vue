@@ -108,7 +108,7 @@ interface RepoStats {
 }
 
 const props = defineProps<{
-  project: 'exulta' | 'scan2talk' | 'stableManager' | 'vhs'
+  project: 'exulta' | 'scan2talk' | 'stableManager' | 'vhs' | 'dustboard'
   /** The repository's public URL, for an open-source project */
   repository?: string
   /** Which repository this is, on a page that shows more than one */

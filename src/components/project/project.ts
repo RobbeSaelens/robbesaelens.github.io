@@ -51,9 +51,11 @@ export interface ProjectData {
   more?: ProjectShotData[]
   features: IndexItem[]
   repo: {
-    key: 'exulta' | 'scan2talk' | 'stableManager' | 'vhs'
+    key: 'exulta' | 'scan2talk' | 'stableManager' | 'vhs' | 'dustboard'
     /** Which repository it is, when the page shows a second one */
     label?: string
+    /** Its public URL, for an open-source project (the repository block links to it) */
+    repository?: string
   }
 }
 

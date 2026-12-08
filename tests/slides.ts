@@ -6,6 +6,7 @@ export const SLIDES = [
   { name: 'Scan2Talk', screenshot: '/scan2talk-home.jpg' },
   { name: 'Stable Manager', screenshot: '/stable-manager-home.jpg' },
   { name: 'VHS Service', screenshot: '/vhs-home.jpg' },
+  { name: 'Dustboard', screenshot: '/dustboard-home.jpg' },
 ]
 
 /**

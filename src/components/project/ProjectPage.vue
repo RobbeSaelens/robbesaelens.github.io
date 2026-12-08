@@ -124,7 +124,11 @@
           <!-- Only for a live, public site (src/data/pagespeed.json) -->
           <PageSpeedScores :site="project.repo.key" />
         </div>
-        <RepoActivity :project="project.repo.key" :label="project.repo.label" />
+        <RepoActivity
+          :project="project.repo.key"
+          :label="project.repo.label"
+          :repository="project.repo.repository"
+        />
       </div>
 
       <slot name="after-evidence" :open="openShot" />

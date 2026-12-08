@@ -62,6 +62,24 @@ export const PROJECTS: SeoProject[] = [
     tech: ['Laravel', 'Vue.js', 'Inertia.js', 'PWA', 'PHP', 'PostgreSQL', 'Chart.js'],
     languages: ['PHP', 'JavaScript'],
   },
+  {
+    path: '/dustboarddetail',
+    name: 'Dustboard',
+    type: 'WebApplication',
+    applicationCategory: 'UtilitiesApplication',
+    stats: 'dustboard',
+    tech: ['Python', 'aiohttp', 'JavaScript', 'PWA', 'Docker', 'MQTT'],
+    languages: ['Python', 'JavaScript'],
+    sourceCode: {
+      name: 'Dustboard',
+      description:
+        'An unofficial, self-hosted dashboard for iRobot Roomba robots on the newer iRobot cloud (Prime / V4). MIT licence.',
+      repository: 'https://github.com/RobbeSaelens/Dustboard',
+      language: 'Python',
+      platform: 'Python 3.11 or newer, Docker, Raspberry Pi, macOS, Linux',
+      stats: 'dustboard',
+    },
+  },
 ]
 
 export const SKILLS: string[] = [

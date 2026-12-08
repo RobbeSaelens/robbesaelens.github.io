@@ -7,7 +7,7 @@ export type ProjectStatus = 'live' | 'private' | 'rebranding'
 
 export interface ProjectEntry {
   /** Its key under projects.items in the locale files (the tagline) */
-  id: 'exulta' | 'scan2talk' | 'stable-manager' | 'vhs'
+  id: 'exulta' | 'scan2talk' | 'stable-manager' | 'vhs' | 'dustboard'
   name: string
   /** A real 16:10 screenshot of the site (public/, 1600 × 1000) */
   screenshot: string
@@ -16,6 +16,26 @@ export interface ProjectEntry {
   /** The project page's route name (the Dutch one adds "-nl": $ln) */
   route: string
   status: ProjectStatus
+  /** The locale key of a status text of its own on the projects slides ("open source"), instead of the status's */
+  statusLabel?: string
+}
+
+/**
+ * A slide of the projects page: a project with a page of its own, a tool, or the one in
+ * the works. `tagline` is only for a slide whose words don't live under
+ * `projects.items.<id>` in the locale files (the tools say what they do).
+ */
+export interface Slide {
+  id: string
+  name: string
+  /** Shown on the slide's screen: a real 16:10 screenshot or capture */
+  screenshot?: string
+  /** The alt text's locale key, or the text itself for a tool */
+  alt?: string
+  route?: string
+  status: ProjectStatus | 'soon'
+  statusLabel?: string
+  tagline?: string
 }
 
 export const PROJECT_PAGES: ProjectEntry[] = [
@@ -50,6 +70,15 @@ export const PROJECT_PAGES: ProjectEntry[] = [
     alt: 'vhs.alt',
     route: 'VHSDetail',
     status: 'rebranding',
+  },
+  {
+    id: 'dustboard',
+    name: 'Dustboard',
+    screenshot: '/dustboard-home.jpg',
+    alt: 'dustboard.alt',
+    route: 'DustboardDetail',
+    status: 'live',
+    statusLabel: 'projects.openSource',
   },
 ]
 

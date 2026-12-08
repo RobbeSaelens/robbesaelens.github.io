@@ -182,6 +182,10 @@ const KEYWORDS: { keys: string[]; responseKey: string; whole?: boolean }[] = [
   { keys: ['exulta'], responseKey: 'chat.project-exulta' },
   { keys: ['scan2talk', 'scan', 'qr'], responseKey: 'chat.project-scan2talk' },
   { keys: ['vhs', 'vhs service', 'paardenpistes', 'manegebodems'], responseKey: 'chat.project-vhs' },
+  {
+    keys: ['dustboard', 'roomba', 'irobot', 'robot vacuum', 'vacuum', 'robotstofzuiger', 'stofzuiger', 'home assistant'],
+    responseKey: 'chat.project-dustboard',
+  },
   // Shared Costs is the Drupal version of Stable Manager: its answer covers both
   {
     keys: [
@@ -308,6 +312,7 @@ const NEXT: Record<string, string[]> = {
   'chat.project-exulta': PROJECT_NEXT,
   'chat.project-scan2talk': PROJECT_NEXT,
   'chat.project-vhs': PROJECT_NEXT,
+  'chat.project-dustboard': PROJECT_NEXT,
   'chat.project-stablemanager': ['projects', 'drupal', 'contact'],
   'chat.drupal': ['experience', 'projects', 'contact'],
   'chat.projects': ['tools', 'skills', 'contact'],

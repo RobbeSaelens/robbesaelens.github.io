@@ -259,7 +259,7 @@ deployed (a plain `POST /chat`, see the `status-worker` README) to check the ans
 - Page content lines up with the header: `mx-auto max-w-screen-2xl px-6` (1536px), on
   phones too (`px-6`, not `px-4`). Long text keeps its own measure inside that (about
   62 characters a line: `.project-text`), rather than the page getting narrower.
-- The four project pages are one template, `src/components/project/ProjectPage.vue`
+- The five project pages are one template, `src/components/project/ProjectPage.vue`
   (the "Showcase" layout Robbe picked from three prototypes). A page in
   `src/screens/details` only hands it its data (built in `data.ts` beside the pages, which
   `/llms.txt` is written from too; `ProjectData` in `project.ts`: the texts through its
@@ -295,6 +295,13 @@ deployed (a plain `POST /chat`, see the `status-worker` README) to check the ans
   CSS comes with its JavaScript), so that is what lays the page out, and folds the
   features on phones, before the app runs. A page's own block keeps its own styles
   scoped and uses the shared ones there (band headings, labels, chips, the 5 : 7 split).
+  Dustboard is the open-source one: its status is `live` with the label "Open source"
+  (`project.openSource`; `statusLabel` in `src/projects.ts` gives its slide the same words),
+  its links are GitHub, PyPI and the manual, its `repo.repository` makes the repository
+  block say "Public repository on GitHub", and its three extra screenshots (map, schedule,
+  statistics: `public/dustboard-*-home.jpg`, real captures of the app with demo data) are in
+  `more`, so the lightbox pages through five. Its repository has no lockfile, so the block
+  shows no "Dependencies updated" line. It has no live site, so no Lighthouse scores.
   A new project page: an entry in `src/projects.ts` (and `src/seo/projects.ts`), a
   tagline under `projects.items`, its data in `src/screens/details/data.ts`
   (`PROJECT_DATA`), and a page beside it with its route.

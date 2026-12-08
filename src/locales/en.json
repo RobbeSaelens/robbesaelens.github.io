@@ -65,6 +65,9 @@
       },
       "coming-soon": {
         "tagline": "Something new is in the works"
+      },
+      "dustboard": {
+        "tagline": "A fast, self-hosted dashboard for iRobot robot vacuums"
       }
     },
     "private": "live · private",
@@ -76,7 +79,8 @@
     "next": "Next project",
     "shotDesktop": "desktop",
     "shotMobile": "mobile",
-    "shotDashboard": "dashboard"
+    "shotDashboard": "dashboard",
+    "openSource": "open source"
   },
   "project": {
     "overview": "Project Overview",
@@ -86,7 +90,8 @@
     "tools": "Tools & Services",
     "live": "Live",
     "allProjects": "All projects",
-    "maintained": "How I maintain them"
+    "maintained": "How I maintain them",
+    "openSource": "Open source"
   },
   "exulta": {
     "title": "Exulta",
@@ -192,7 +197,7 @@
     "welcome": "Hey! I'm Robbe's virtual assistant. Ask me about his skills, projects, experience, or how to get in touch!",
     "greeting": "Hi there! How can I help you? You can ask about my projects, skills, experience, or how to reach me.",
     "skills": "Robbe is a full-stack web developer working with Vue.js, TypeScript, React, Laravel, Next.js, Drupal, PHP, NestJS, GraphQL, Inertia.js, Prisma, PostgreSQL, MongoDB, MySQL, Tailwind CSS, Node.js and more. He also has experience with Adobe XD, After Effects and LottieFiles for design and prototyping. His current focus is Drupal backend development at Dynamate.",
-    "projects": "Robbe has built 4 featured projects:\n\n• Exulta — stretch tent rental website, live at exulta.be (Laravel 13 + React 19 + Inertia.js + Filament 5)\n• Scan2Talk — QR-based wellbeing check-ins for students, live at scan2talk.be (Laravel + Vue.js + Inertia.js + PWA)\n• Stable Manager — private app for tracking horse costs, works offline (Next.js 16 + Prisma + PostgreSQL)\n• VHS Service — trilingual site for a riding arena builder, in rebranding (Next.js 16 + React 19 + GSAP + Motion)\n\nCheck them out on the Projects page!",
+    "projects": "Robbe has built 5 featured projects:\n\n• Exulta — stretch tent rental website, live at exulta.be (Laravel 13 + React 19 + Inertia.js + Filament 5)\n• Scan2Talk — QR-based wellbeing check-ins for students, live at scan2talk.be (Laravel + Vue.js + Inertia.js + PWA)\n• Stable Manager — private app for tracking horse costs, works offline (Next.js 16 + Prisma + PostgreSQL)\n• VHS Service — trilingual site for a riding arena builder, in rebranding (Next.js 16 + React 19 + GSAP + Motion)\n• Dustboard — open-source dashboard for iRobot Roomba robots on the newer iRobot cloud, on GitHub and PyPI (Python + vanilla JavaScript)\n\nCheck them out on the Projects page!",
     "project-exulta": "Exulta is the second version of the Exulta stretch tent rental website, live at exulta.be. Built with Laravel 13 and React 19 over Inertia, with a Filament 5 admin panel, a product catalog, an interactive tent calculator, realisations and a blog. Automated CI/CD via GitHub Actions with database backups and rollback on failure, plus Playwright and Lighthouse checks.",
     "project-scan2talk": "Scan2Talk is a PWA for schools: students scan a QR code and go through a short, guided check-in about how they feel (thermometer → theme → feelings → help request). Teachers get an overview dashboard with Chart.js charts. Built with Laravel 13, Vue.js 3, Inertia.js, PostgreSQL, Spatie Permissions and Simple QR Code.",
     "project-stablemanager": "Stable Manager is a private app I built to track what our two horses cost: every cost split per horse by percentage, a desktop dashboard with charts, and a mobile app that works offline in the stable. Next.js 16, React 19, Prisma 7, PostgreSQL and Better Auth, with Vitest and database tests.",
@@ -207,7 +212,7 @@
     "hobbies": "Besides coding, Robbe has been an equestrian instructor since 2017 and rides show jumping competitions. He enjoys teaching people and working with horses — that's where he built his people skills, alongside his technical career.",
     "thanks": "You're welcome! Let me know if you have any other questions.",
     "bye": "Bye! Feel free to get in touch anytime. Have a great day!",
-    "help": "Available topics: skills, projects, tools, experience, Drupal contributions, education, contact, about, location, hobbies. You can also ask about specific projects: Exulta, Scan2Talk, Stable Manager, VHS Service, or the tools he built: Project Updater and Sift. Just type what you'd like to know!",
+    "help": "Available topics: skills, projects, tools, experience, Drupal contributions, education, contact, about, location, hobbies. You can also ask about specific projects: Exulta, Scan2Talk, Stable Manager, VHS Service, Dustboard, or the tools he built: Project Updater and Sift. Just type what you'd like to know!",
     "fallback": "I'm not sure about that. Try asking about my skills, projects, experience, education, or how to contact me! Type 'help' for a list of topics.",
     "reset": "Session terminated. All systems restored to default.\n\nType 'help' if you need guidance.",
     "quickReplies": [
@@ -251,7 +256,8 @@
       "hobbies": "What are his hobbies?"
     },
     "thinking": "Thinking",
-    "answered": "Answered in"
+    "answered": "Answered in",
+    "project-dustboard": "Dustboard is an open-source, self-hosted dashboard for iRobot Roomba robots on the newer iRobot cloud (the Prime / V4 generation), which the official app no longer fully serves. It is unofficial. It shows the robot live with a map and path replay, cleans room by room or non-stop across floors, has a week calendar of schedules, presets, parts care, history and stats, notifications, webhooks and an MQTT bridge for Home Assistant. Python (aiohttp) with a vanilla JavaScript app, no framework and no build step, installed with Docker, pipx or a Raspberry Pi installer. MIT licence, no telemetry, and an independent security audit. It's on GitHub (RobbeSaelens/Dustboard) and PyPI."
   },
   "aria": {
     "switchToDutch": "Switch to Dutch",
@@ -506,5 +512,32 @@
     "project": "With screenshots of {name} in a browser and on a phone.",
     "projects": "With screenshots of his projects.",
     "tools": "With captures of Project Updater and Sift, the two Mac apps he built."
+  },
+  "dustboard": {
+    "title": "Dustboard",
+    "alt": "Dustboard dashboard for an iRobot Roomba, with a robot on its dock, rooms and cleaning controls (demo data)",
+    "visitSite": "View on GitHub",
+    "pypi": "Dustboard on PyPI",
+    "docs": "Read the manual",
+    "note": "Unofficial · MIT licence",
+    "aboutText": "Dustboard is an open-source dashboard for iRobot Roomba robots on the newer iRobot cloud (the Prime / V4 generation), which the official app no longer fully serves. It runs on your own machine or a Raspberry Pi and shows the robot live, with a map, a schedule and its history. It is unofficial and not affiliated with iRobot. I wrote it in Python with a vanilla JavaScript single-page app: no framework and no build step.",
+    "featureLive": "Live state and map",
+    "featureLiveText": "Battery, status and the robot's own details as it happens, a map with room shapes, and path replay of a finished clean.",
+    "featureClean": "Cleaning and schedules",
+    "featureCleanText": "Clean room by room or non-stop across several floors, save presets and set do-not-disturb hours. A week calendar shows every schedule and routine.",
+    "featureCare": "Care and history",
+    "featureCareText": "Parts and consumables with a reset once replaced, a log of every clean, and statistics per week, room and trigger.",
+    "featureConnect": "Notifications and automation",
+    "featureConnectText": "Alerts on the desktop, ntfy, Telegram, Discord or web push, webhooks for your own automation, and an MQTT bridge for Home Assistant.",
+    "featureSecure": "Private and secure",
+    "featureSecureText": "An access code (scrypt) with a signed session cookie, a setup code and rate limits. No telemetry, nothing is sent to me, and the update check is opt-in. An independent security audit found three low issues, all fixed in 0.6.2.",
+    "featureInstall": "Easy to install",
+    "featureInstallText": "Docker, pipx or a one-line Raspberry Pi installer, as a launchd or systemd service, plus a macOS menu-bar helper (Keychain). An installable PWA, in English and Dutch.",
+    "shotMap": "map",
+    "altMap": "Dustboard map view with the rooms of a demo home as coloured shapes, and path and replay controls",
+    "shotSchedule": "schedule",
+    "altSchedule": "Dustboard week calendar with three demo routines and a list of the routines below it",
+    "shotStats": "statistics",
+    "altStats": "Dustboard statistics page with finished cleans, success rate, area per week and where the robot gets stuck"
   }
 }

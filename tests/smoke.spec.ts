@@ -369,6 +369,7 @@ test.describe('llms.txt', () => {
       ['scan2talk', '/scan2talkdetail'],
       ['stableManager', '/stablemanagerdetail'],
       ['vhs', '/vhsdetail'],
+      ['dustboard', '/dustboarddetail'],
     ]) {
       expect(text).toContain(`### ${en[ns].title}\n`)
       expect(text).toContain(`https://robbesaelens.github.io${path}`)
@@ -560,6 +561,7 @@ test('projects page links to each project', async ({ page }) => {
     ['Scan2Talk', '/scan2talkdetail'],
     ['Stable Manager', '/stablemanagerdetail'],
     ['VHS Service', '/vhsdetail'],
+    ['Dustboard', '/dustboarddetail'],
   ]) {
     await open(page, '/projects')
     // Bring the slide to the middle with its page dot, then follow its (real, crawlable) link.
@@ -594,8 +596,14 @@ test.describe('project page template', () => {
       next: ['VHS Service', '/vhsdetail'],
       own: null,
     },
+    {
+      route: '/vhsdetail',
+      name: 'VHS Service',
+      next: ['Dustboard', '/dustboarddetail'],
+      own: null,
+    },
     // The last one wraps around to the first
-    { route: '/vhsdetail', name: 'VHS Service', next: ['Exulta', '/exultadetail'], own: null },
+    { route: '/dustboarddetail', name: 'Dustboard', next: ['Exulta', '/exultadetail'], own: null },
   ] as const
   const OWN = ['Scan2Talk in one minute']
 
@@ -658,8 +666,8 @@ test.describe('project page template', () => {
   }) => {
     const errors = await guard(page)
     for (const [from, to, label, title] of [
-      ['/vhsdetail', '/exultadetail', 'Next project', 'Exulta'],
-      ['/nl/vhsdetail', '/nl/exultadetail', 'Volgend project', 'Exulta'],
+      ['/dustboarddetail', '/exultadetail', 'Next project', 'Exulta'],
+      ['/nl/dustboarddetail', '/nl/exultadetail', 'Volgend project', 'Exulta'],
     ]) {
       await open(page, from)
       const link = page
@@ -934,13 +942,13 @@ test.describe('project slides', () => {
     const counter = page.locator('.car-count-now')
     const next = page.getByRole('button', { name: 'Next project' })
     if (await next.isVisible()) {
-      for (const n of ['02', '03', '04', '05']) {
+      for (const n of ['02', '03', '04', '05', '06']) {
         await next.click()
         await expect(counter).toHaveText(n)
       }
     }
     await page.locator('.car-track').focus()
-    for (const n of ['04', '03', '02', '01']) {
+    for (const n of ['05', '04', '03', '02', '01']) {
       await page.keyboard.press('ArrowLeft')
       await expect(counter).toHaveText(n)
     }
@@ -959,7 +967,7 @@ test.describe('project slides', () => {
     const current = page.locator('.car-slide.is-current a.car-card')
     await expect(current).toBeFocused()
     expect(await current.evaluate((e) => getComputedStyle(e).outlineStyle)).toBe('solid')
-    await expect(page.locator('.car-slide a.car-card[tabindex="-1"]')).toHaveCount(3)
+    await expect(page.locator('.car-slide a.car-card[tabindex="-1"]')).toHaveCount(4)
     await page.keyboard.press('ArrowRight')
     await expect(page.locator('.car-count-now')).toHaveText('02')
     await expect(page.locator('.car-slide.is-current a.car-card')).toBeFocused()
@@ -972,11 +980,12 @@ test.describe('project slides', () => {
     await page.getByRole('button', { name: 'Stable Manager', exact: true }).click()
     await expect(page.locator('.car-slide.is-current')).toContainText('Stable Manager')
     const p = await poses(page)
-    expect(p.map((x) => x.tip)).toEqual([-34, -34, 0, -34])
+    expect(p.map((x) => x.tip)).toEqual([-34, -34, 0, -34, -34])
     // Before the current one they turn right (towards it), after it left
     expect(p[0].ry).toBeGreaterThan(0)
     expect(p[1].ry).toBeGreaterThan(0)
     expect(p[3].ry).toBeLessThan(0)
+    expect(p[4].ry).toBeLessThan(0)
     // Every other current screen is seen from the other side
     await page.getByRole('button', { name: 'VHS Service', exact: true }).click()
     await expect(page.locator('.car-slide.is-current')).toContainText('VHS Service')
@@ -1004,7 +1013,7 @@ test.describe('project slides', () => {
         .evaluateAll((els) =>
           els.map((el) => el.getAnimations().some((a) => a.playState === 'running')),
         )
-    expect(await swaying()).toEqual([true, false, false, false])
+    expect(await swaying()).toEqual([true, false, false, false, false])
     test.skip(isMobile, 'mouse only')
 
     const stage = page.locator('.car-slide.is-current .car-stage')
@@ -1022,7 +1031,7 @@ test.describe('project slides', () => {
     await expect
       .poll(async () => (await tilt())[1], { message: 'turns right on the right' })
       .toBeGreaterThan(5)
-    expect(await swaying(), 'the sway pauses under the mouse').toEqual([false, false, false, false])
+    expect(await swaying(), 'the sway pauses under the mouse').toEqual([false, false, false, false, false])
     await page.mouse.move(box.x + box.width / 2, box.y + box.height + 200)
     await expect(stage).not.toHaveClass(/is-tilted/)
   })
@@ -1050,7 +1059,13 @@ test.describe('project slides', () => {
 })
 
 test.describe('project page animations', () => {
-  const DETAILS = ['/exultadetail', '/scan2talkdetail', '/stablemanagerdetail', '/vhsdetail']
+  const DETAILS = [
+    '/exultadetail',
+    '/scan2talkdetail',
+    '/stablemanagerdetail',
+    '/vhsdetail',
+    '/dustboarddetail',
+  ]
 
   for (const route of DETAILS) {
     test(`${route} rises in like the other pages, and the rest as you scroll to it`, async ({
@@ -1123,7 +1138,13 @@ test.describe('project page animations', () => {
 // In the prerendered HTML, where the browser's preload scanner finds them: the two
 // screenshots at the top load straight away, the desktop one (the largest paint) first.
 test.describe('project page screenshots', () => {
-  for (const route of ['/exultadetail', '/scan2talkdetail', '/stablemanagerdetail', '/vhsdetail']) {
+  for (const route of [
+    '/exultadetail',
+    '/scan2talkdetail',
+    '/stablemanagerdetail',
+    '/vhsdetail',
+    '/dustboarddetail',
+  ]) {
     test(`${route} loads its hero screenshots first, and the rest lazily`, async ({ request }) => {
       const html = await (await request.get(route)).text()
       const [desktop, phone, ...rest] = html.match(/<img\b[^>]*>/g) ?? []
@@ -1144,6 +1165,7 @@ test.describe('project page screenshots', () => {
     '/scan2talkdetail',
     '/stablemanagerdetail',
     '/vhsdetail',
+    '/dustboarddetail',
     '/projects',
   ]) {
     test(`${route} shows its screenshots as AVIF or WebP, at their JPG's real size`, async ({
@@ -1215,6 +1237,7 @@ test.describe('project structured data', () => {
       shot: 'stable-manager',
     },
     { route: '/vhsdetail', type: 'WebSite', name: 'VHS Service', stats: 'vhs', shot: 'vhs' },
+    { route: '/dustboarddetail', type: 'WebApplication', name: 'Dustboard', stats: 'dustboard', shot: 'dustboard' },
   ]
   const attr = (html: string, pattern: RegExp) =>
     html.match(pattern)?.[1]?.replace(/&amp;/g, '&').replace(/&#39;/g, "'")
@@ -1305,6 +1328,7 @@ test.describe('repository activity', () => {
     ['/scan2talkdetail', 'scan2talk'],
     ['/stablemanagerdetail', 'stableManager'],
     ['/vhsdetail', 'vhs'],
+    ['/dustboarddetail', 'dustboard'],
   ] as const
 
   // Most repos are private: counts and dates only.

@@ -110,7 +110,7 @@
                   v-if="project.status === 'live' || project.status === 'private'"
                   class="dot"
                 ></span>
-                {{ $t(STATUS_KEYS[project.status]) }}
+                {{ $t(project.statusLabel ?? STATUS_KEYS[project.status]) }}
               </span>
               <span v-if="project.route" class="car-cta" aria-hidden="true">
                 {{ $t('projects.viewCase') }}
@@ -153,6 +153,7 @@ interface Project {
   screenshot?: string
   route?: string
   status: Status
+  statusLabel?: string
 }
 
 // The projects with a page (src/projects.ts, which the pages' "next project" follows),
