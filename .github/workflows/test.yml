@@ -17,7 +17,7 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -34,12 +34,27 @@ jobs:
       - name: Install Chromium for Playwright
         run: npx playwright install --with-deps chromium
 
-      # Playwright builds the site itself (playwright.config.ts); CI=1 is set by GitHub.
+      # Built once here, not once per suite: Playwright would otherwise build the same
+      # site for the smoke tests and again for the responsive check (about two minutes
+      # each on a runner). The two variables are the ones its webServer would set: the
+      # chat's host is a fake the tests answer themselves, the analytics token a dummy.
+      - name: Build the site
+        run: npm run build
+        env:
+          VITE_CHAT_API_URL: https://chat.invalid
+          VITE_CF_ANALYTICS_TOKEN: test-token
+
+      # PW_BUILT: the suites only start the preview (playwright.config.ts). CI=1 is set
+      # by GitHub.
       - name: Smoke tests
         run: npm test
+        env:
+          PW_BUILT: '1'
 
       - name: Responsive check
         run: npm run test:responsive
+        env:
+          PW_BUILT: '1'
 
       # Screenshots of every page at every breakpoint, plus traces of failures.
       - name: Upload screenshots and reports
