@@ -19,9 +19,9 @@ const COMMANDS: [route: string, command: string][] = [
   ['/privacy', 'cat ./privacy.md'],
   ['/exultadetail', 'cat ./exulta-project.md'],
   ['/scan2talkdetail', 'cat ./scan2talk-project.md'],
-  ['/stablemanagerdetail', 'cat ./stable-manager-project.md'],
   ['/vhsdetail', 'cat ./vhs-project.md'],
   ['/dustboarddetail', 'cat ./dustboard-project.md'],
+  ['/tallystaldetail', 'cat ./tally-stal-project.md'],
 ]
 
 const stats = JSON.parse(readFileSync(new URL('../src/data/repo-stats.json', import.meta.url), 'utf8')).projects
@@ -29,7 +29,6 @@ const stats = JSON.parse(readFileSync(new URL('../src/data/repo-stats.json', imp
 const REPOS: [route: string, keys: string[]][] = [
   ['/exultadetail', ['exulta']],
   ['/scan2talkdetail', ['scan2talk']],
-  ['/stablemanagerdetail', ['stableManager']],
   ['/vhsdetail', ['vhs']],
   ['/dustboarddetail', ['dustboard']],
 ]
@@ -109,7 +108,7 @@ test.describe('the "$ …" line under the page title (DecryptedText)', () => {
     }
   })
 
-  for (const [route, command] of COMMANDS.filter(([r]) => ['/privacy', '/projects', '/stablemanagerdetail'].includes(r))) {
+  for (const [route, command] of COMMANDS.filter(([r]) => ['/privacy', '/projects', '/tallystaldetail'].includes(r))) {
     test(`${route}: decrypts once as it rises in, in monospace, without moving anything`, async ({ page }) => {
       const errors = await guard(page)
       const frames = await record(page, '.terminal-command')

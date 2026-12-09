@@ -51,7 +51,7 @@ const pages: RouteRecordRaw[] = [
       nl: {
         title: 'Drupal-bijdragen',
         description:
-          'Drupal-bijdragen van Robbe Saelens, backend developer bij Dynamate: credits, merge requests en issues op drupal.org die hij aanmaakte of waaraan hij meewerkte.',
+          'Drupal-bijdragen van Robbe Saelens, backendontwikkelaar bij Dynamate: credits, merge requests en issues op drupal.org die hij opende of mee oploste.',
       },
     },
   },
@@ -77,11 +77,11 @@ const pages: RouteRecordRaw[] = [
     meta: {
       title: 'Projects',
       description:
-        'Projects by Robbe Saelens: Exulta, Scan2Talk, Stable Manager, VHS Service and Dustboard, a robot vacuum dashboard. Laravel, React, Vue, Next.js, Python.',
+        'Projects by Robbe Saelens: Exulta, Scan2Talk, VHS Service, Dustboard (a robot vacuum dashboard) and Tally Stal. Laravel, React, Vue, Next.js, Python.',
       nl: {
         title: 'Projecten',
         description:
-          'Projecten van Robbe Saelens: Exulta, Scan2Talk, Stable Manager, VHS Service en Dustboard, een dashboard voor robots. Laravel, React, Vue, Next.js, Python.',
+          'Projecten van Robbe Saelens: Exulta, Scan2Talk, VHS Service, Dustboard (een dashboard voor robots) en Tally Stal. Laravel, React, Vue, Next.js, Python.',
       },
       fit: true,
     },
@@ -99,22 +99,6 @@ const pages: RouteRecordRaw[] = [
         title: 'Exulta - Website voor tentverhuur',
         description:
           'Exulta v2 door Robbe Saelens, live op exulta.be: website voor stretchtentverhuur met catalogus, tentcalculator en blog. Laravel 13, React 19, Filament 5.',
-      },
-    },
-  },
-  {
-    path: 'stablemanagerdetail',
-    name: 'StableManagerDetail',
-    component: () => import('../screens/details/StableManager.vue'),
-    meta: {
-      title: 'Stable Manager - Horse cost tracker',
-      description:
-        'Stable Manager by Robbe Saelens: horse costs split per horse, in a private Next.js 16 app that works offline and an open-source Drupal 11 module with recipes.',
-      image: '/stable-manager-home.jpg',
-      nl: {
-        title: 'Stable Manager - Paardenkosten bijhouden',
-        description:
-          'Stable Manager door Robbe Saelens: paardenkosten per paard verdeeld, in een privé-app met Next.js 16 die offline werkt en in een open-source Drupal 11-module.',
       },
     },
   },
@@ -166,6 +150,22 @@ const pages: RouteRecordRaw[] = [
       },
     },
   },
+  {
+    path: 'tallystaldetail',
+    name: 'TallyStalDetail',
+    component: () => import('../screens/details/TallyStal.vue'),
+    meta: {
+      title: 'Tally Stal - Stable cost tracker',
+      description:
+        'Tally Stal by Robbe Saelens: stable costs per horse, entered on the phone even offline, with stock and month totals. Self-hosted FastAPI, SQLite and React.',
+      image: '/tally-stal-home.jpg',
+      nl: {
+        title: 'Tally Stal - Stalkosten bijhouden',
+        description:
+          'Tally Stal door Robbe Saelens: stalkosten per paard, op de gsm ingegeven, ook offline, met voorraad en maandtotalen. Zelf gehost met FastAPI, SQLite en React.',
+      },
+    },
+  },
 ]
 
 /** The pages for one language: Dutch paths and names get /nl and "-nl". */
@@ -191,8 +191,9 @@ function localized(locale: 'en' | 'nl'): RouteRecordRaw[] {
  * and crawlers on (scripts/prerender.mjs). They are not in the sitemap.
  */
 const REDIRECTS: Record<string, string> = {
-  // Stal Manager was renamed to Stable Manager
-  '/stalmanagerdetail': '/stablemanagerdetail',
+  // Stal Manager was renamed to Stable Manager, and Stable Manager's page became Tally Stal's
+  '/stalmanagerdetail': '/tallystaldetail',
+  '/stablemanagerdetail': '/tallystaldetail',
 }
 
 /** Every old URL in both languages, with the new URL it moved to. */

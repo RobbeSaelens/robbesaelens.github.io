@@ -1,5 +1,5 @@
 <template>
-  <!-- Real screenshots of the running app -->
+  <!-- Real screenshots of the app, with demo data (invented horses, products and costs) -->
   <ProjectPage :project="project" />
 </template>
 
@@ -7,9 +7,9 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import ProjectPage from '../../components/project/ProjectPage.vue'
-import { stableManager } from './data'
+import { tallyStal } from './data'
 
 const { t } = useI18n({ useScope: 'global' })
 
-const project = computed(() => stableManager(t))
+const project = computed(() => tallyStal(t))
 </script>

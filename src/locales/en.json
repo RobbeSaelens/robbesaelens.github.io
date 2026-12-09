@@ -60,14 +60,14 @@
       "vhs": {
         "tagline": "Website for an equestrian arena builder"
       },
-      "stable-manager": {
-        "tagline": "Cost tracking for horse owners"
-      },
       "coming-soon": {
         "tagline": "Something new is in the works"
       },
       "dustboard": {
         "tagline": "A self-hosted dashboard for iRobot robot vacuums"
+      },
+      "tally-stal": {
+        "tagline": "Stable costs per horse, from your phone"
       }
     },
     "private": "live · private",
@@ -131,23 +131,34 @@
     "rebrandingBadge": "Rebranding",
     "notLiveYet": "Not live yet"
   },
-  "stableManager": {
-    "title": "Stable Manager",
-    "alt": "Stable Manager dashboard with horse costs",
+  "tallyStal": {
+    "title": "Tally Stal",
+    "alt": "Tally Stal's month overview on the desktop: the stable costs in total and per horse, and a bar chart per month (demo data)",
+    "altMobile": "Tally Stal on a phone: this month's costs, products to add in one tap and the latest costs (demo data)",
     "privateNote": "Private app, login only",
-    "aboutText": "Stable Manager keeps track of what two horses cost: one of our own and one boarding horse. Every cost is booked with a date, category and quantity, and split between the horses by percentage. There's a desktop dashboard with monthly charts and reports, and a mobile app built for adding costs in the stable itself, even without a connection. It's a private app: sign-up is closed and accounts are created from the command line.",
-    "featureSplit": "Cost splitting",
-    "featureSplitText": "Each cost is allocated to one horse or split across both by percentage, so per-horse totals stay correct even for shared hay or a farrier visit.",
-    "featureQuick": "Quick add from inventory",
-    "featureQuickText": "Inventory items carry a default price and unit, so everyday costs (hay, feed, bedding) take one tap on the phone.",
+    "aboutText": "Tally Stal keeps track of what our two horses cost. A cost is entered on the phone in the stable, in a few taps and also without a connection: for one horse, 50/50 for both, or in full for each. Hay, bedding and feed are ready with their price, so a bale takes one tap. A desktop dashboard shows the costs, the stock and the totals per month and per horse. It replaces my earlier Stable Manager and runs on my own server, behind a login.",
+    "featureSplit": "Split per horse",
+    "featureSplitText": "Each cost goes to one horse, is split 50/50 over both, or is booked in full to each. The rounding cent goes to one horse, so the shares always add up to the total.",
+    "featureStock": "Stock and quick add",
+    "featureStockText": "Products like hay, bedding and feed keep their price and unit. Quick add books one in a single tap: today, one unit, 50/50. A new price only counts for new costs.",
+    "featureInsights": "Months and insights",
+    "featureInsightsText": "This month so far against the same days last month, and the usage per product. The desktop adds the totals per horse and per category, and an ECharts chart per month.",
     "featureOffline": "Works offline",
-    "featureOfflineText": "The mobile app caches the last data and queues costs added without a connection, then sends them once it's back online. A status icon shows the connection state.",
-    "featureInsights": "Dashboard & insights",
-    "featureInsightsText": "Monthly totals, costs per horse and per month in Recharts graphs, and month-over-month insights on mobile.",
-    "featureAuth": "Private by design",
-    "featureAuthText": "Better Auth with username and password, sign-up closed, sessions kept for a month on the phone. Every page and server action checks the session.",
-    "featureQuality": "Tested & monitored",
-    "featureQualityText": "Vitest unit tests plus database tests against a real Postgres, and a public health endpoint for uptime checks."
+    "featureOfflineText": "An installable PWA, in Dutch and English. Costs added without signal wait on the phone and are sent once it's back; each has its own id, so a retry is never saved twice.",
+    "featureAccess": "Private by design",
+    "featureAccessText": "No open ports: a Cloudflare Tunnel connects from the inside and Cloudflare Access asks for the login. The app itself checks the signed login token on every request.",
+    "featureHosting": "Self-hosted and tested",
+    "featureHostingText": "FastAPI and SQLite in one Docker image, an encrypted backup every night, tests on every push. The server only takes a tested release, after a backup, with an automatic rollback.",
+    "shotCosts": "costs",
+    "altCosts": "Tally Stal's cost list on the desktop, by month, with each cost's category, unit price and horse (demo data)",
+    "shotHistory": "history",
+    "altHistory": "Tally Stal's history on a phone: a month's costs by day, with search and a filter per horse (demo data)",
+    "shotStock": "stock",
+    "altStock": "Tally Stal's stock on a phone: five products with their price and unit, four of them to add in one tap (demo data)",
+    "shotInsights": "insights",
+    "altInsights": "Tally Stal's insights on a phone: this month against last month, and the usage per product (demo data)",
+    "shotAdd": "add a cost",
+    "altAdd": "Adding a cost in Tally Stal on a phone: a product with its price, the split over the horses and the date (demo data)"
   },
   "scan2talk": {
     "title": "Scan2Talk",
@@ -197,10 +208,10 @@
     "welcome": "Hey! I'm Robbe's virtual assistant. Ask me about his skills, projects, experience, or how to get in touch!",
     "greeting": "Hi there! How can I help you? You can ask about my projects, skills, experience, or how to reach me.",
     "skills": "Robbe is a full-stack web developer working with Vue.js, TypeScript, React, Laravel, Next.js, Drupal, PHP, NestJS, GraphQL, Inertia.js, Prisma, PostgreSQL, MongoDB, MySQL, Tailwind CSS, Node.js and more. He also has experience with Adobe XD, After Effects and LottieFiles for design and prototyping. His current focus is Drupal backend development at Dynamate.",
-    "projects": "Robbe has built 5 featured projects:\n\n• Exulta — stretch tent rental website, live at exulta.be (Laravel 13 + React 19 + Inertia.js + Filament 5)\n• Scan2Talk — QR-based wellbeing check-ins for students, live at scan2talk.be (Laravel + Vue.js + Inertia.js + PWA)\n• Stable Manager — private app for tracking horse costs, works offline (Next.js 16 + Prisma + PostgreSQL)\n• VHS Service — trilingual site for a riding arena builder, in rebranding (Next.js 16 + React 19 + GSAP + Motion)\n• Dustboard — open-source dashboard for iRobot Roomba robots on the newer iRobot cloud, on GitHub and PyPI (Python + vanilla JavaScript)\n\nCheck them out on the Projects page!",
+    "projects": "Robbe has built 5 featured projects:\n\n• Exulta — stretch tent rental website, live at exulta.be (Laravel 13 + React 19 + Inertia.js + Filament 5)\n• Scan2Talk — QR-based wellbeing check-ins for students, live at scan2talk.be (Laravel + Vue.js + Inertia.js + PWA)\n• VHS Service — trilingual site for a riding arena builder, in rebranding (Next.js 16 + React 19 + GSAP + Motion)\n• Dustboard — open-source dashboard for iRobot Roomba robots on the newer iRobot cloud, on GitHub and PyPI (Python + vanilla JavaScript)\n• Tally Stal — private app for stable costs per horse, works offline (FastAPI + SQLite + React)\n\nCheck them out on the Projects page!",
     "project-exulta": "Exulta is the second version of the Exulta stretch tent rental website, live at exulta.be. Built with Laravel 13 and React 19 over Inertia, with a Filament 5 admin panel, a product catalog, an interactive tent calculator, realisations and a blog. Automated CI/CD via GitHub Actions with database backups and rollback on failure, plus Playwright and Lighthouse checks.",
     "project-scan2talk": "Scan2Talk is a PWA for schools: students scan a QR code and go through a short, guided check-in about how they feel (thermometer → theme → feelings → help request). Teachers get an overview dashboard with Chart.js charts. Built with Laravel 13, Vue.js 3, Inertia.js, PostgreSQL, Spatie Permissions and Simple QR Code.",
-    "project-stablemanager": "Stable Manager is a private app I built to track what our two horses cost: every cost split per horse by percentage, a desktop dashboard with charts, and a mobile app that works offline in the stable. Next.js 16, React 19, Prisma 7, PostgreSQL and Better Auth, with Vitest and database tests.",
+    "project-tallystal": "Tally Stal is a private app I built to track what our two horses cost: each cost goes to one horse, 50/50 to both or in full to each, with stock and one-tap quick adds, month totals per horse, and a phone app that works offline in the stable and syncs safely once it's back online. FastAPI, SQLite and React, self-hosted in Docker behind Cloudflare Access. It replaces my earlier Stable Manager.",
     "project-vhs": "VHS Service builds and renovates riding arenas in Geluwe, West Flanders. I built their new site on Next.js 16 and React 19: an editorial design built around large photography, with GSAP and Motion scroll animation and Lenis smooth scrolling, in Dutch, French and English. Quote forms go through Resend, and the site is tuned for local SEO. It's being rebranded and isn't public yet.",
     "drupal": "Robbe works at Dynamate as a backend developer on Drupal projects, and contributes back on drupal.org: he reports the bugs he runs into in Drupal core and contributed modules, takes part in other people's issues and sends fixes as merge requests. The maintainers of Queue UI, Teamleader Integration and Resend registration / welcome email credited him for adding support for OOP hooks. It's all on the Drupal contributions page: robbesaelens.github.io/drupal",
     "tools": "Robbe maintains his projects with two macOS tools he built himself. Project Updater checks every project for security advisories and outdated npm and Composer packages, and has AI do the updates on a branch, with the project's own checks before and after, for him to review before anything is pushed. Sift is his own light Git client: he used PhpStorm for diffs and commits and Sublime Merge for branches and history, and since he works in the terminal with AI agents, he merged the two into one. Sift also has AI write his commit messages, and links commits to Teamwork tasks, where it logs his time in one click. Both are private for now.",
@@ -212,7 +223,7 @@
     "hobbies": "Besides coding, Robbe has been an equestrian instructor since 2017 and rides show jumping competitions. He enjoys teaching people and working with horses — that's where he built his people skills, alongside his technical career.",
     "thanks": "You're welcome! Let me know if you have any other questions.",
     "bye": "Bye! Feel free to get in touch anytime. Have a great day!",
-    "help": "Available topics: skills, projects, tools, experience, Drupal contributions, education, contact, about, location, hobbies. You can also ask about specific projects: Exulta, Scan2Talk, Stable Manager, VHS Service, Dustboard, or the tools he built: Project Updater and Sift. Just type what you'd like to know!",
+    "help": "Available topics: skills, projects, tools, experience, Drupal contributions, education, contact, about, location, hobbies. You can also ask about specific projects: Exulta, Scan2Talk, VHS Service, Dustboard, Tally Stal, or the tools he built: Project Updater and Sift. Just type what you'd like to know!",
     "fallback": "I'm not sure about that. Try asking about my skills, projects, experience, education, or how to contact me! Type 'help' for a list of topics.",
     "reset": "Session terminated. All systems restored to default.\n\nType 'help' if you need guidance.",
     "quickReplies": [

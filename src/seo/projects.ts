@@ -9,8 +9,11 @@ export interface SeoProject {
   applicationCategory?: string
   /** The live site, where it is public */
   liveUrl?: string
-  /** Its repository's numbers in src/data/repo-stats.json (dateCreated: the first commit) */
-  stats: string
+  /**
+   * Its key in src/data/repo-stats.json (dateCreated: the first commit) and in
+   * src/data/pagespeed.json; none for a project whose repository isn't counted (Tally Stal)
+   */
+  stats?: string
   tech: string[]
   /** The programming languages of its code (the repository is private) */
   languages: string[]
@@ -34,15 +37,6 @@ export const PROJECTS: SeoProject[] = [
     stats: 'exulta',
     tech: ['Laravel', 'React', 'Inertia.js', 'Filament', 'PHP', 'Tailwind CSS', 'MySQL'],
     languages: ['PHP', 'JavaScript'],
-  },
-  {
-    path: '/stablemanagerdetail',
-    name: 'Stable Manager',
-    type: 'WebApplication',
-    applicationCategory: 'FinanceApplication',
-    stats: 'stableManager',
-    tech: ['Next.js', 'React', 'TypeScript', 'Prisma', 'PostgreSQL', 'PWA'],
-    languages: ['TypeScript'],
   },
   {
     path: '/vhsdetail',
@@ -79,6 +73,14 @@ export const PROJECTS: SeoProject[] = [
       platform: 'Python 3.11 or newer, Docker, Raspberry Pi, macOS, Linux',
       stats: 'dustboard',
     },
+  },
+  {
+    path: '/tallystaldetail',
+    name: 'Tally Stal',
+    type: 'WebApplication',
+    applicationCategory: 'LifestyleApplication',
+    tech: ['FastAPI', 'Python', 'SQLite', 'React', 'TypeScript', 'PWA', 'Docker'],
+    languages: ['Python', 'TypeScript'],
   },
 ]
 

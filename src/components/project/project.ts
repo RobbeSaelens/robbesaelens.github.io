@@ -50,8 +50,12 @@ export interface ProjectData {
   /** Further screenshots in the lightbox, after the two at the top (a page's own block opens them) */
   more?: ProjectShotData[]
   features: IndexItem[]
-  repo: {
-    key: 'exulta' | 'scan2talk' | 'stableManager' | 'vhs' | 'dustboard'
+  /**
+   * Its repository's numbers (src/data/repo-stats.json). None for a project whose
+   * repository isn't shown (Tally Stal): the page then has what it's built with alone.
+   */
+  repo?: {
+    key: 'exulta' | 'scan2talk' | 'vhs' | 'dustboard'
     /** Which repository it is, when the page shows a second one */
     label?: string
     /** Its public URL, for an open-source project (the repository block links to it) */

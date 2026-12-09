@@ -5,12 +5,13 @@
   two screenshots as one picture on the right (the phone over the desktop capture).
   Below it, the proof in bands: what's in it as a numbered index, what it's built with
   (and, for a live site, its Lighthouse scores) beside how active its repository is and how
-  it's kept up to date, and a closing band with the next project's real screenshot, plus
+  it's kept up to date (a project without repository numbers, Tally Stal, has what it's
+  built with across the band), and a closing band with the next project's real screenshot, plus
   all projects. Phones: the screenshots right under the title, the
   index folded into rows that open (ProjectIndex.vue).
 
   A page's own block goes in a slot: `after-hero` (Scan2Talk's check-in) or
-  `after-evidence` (Stable Manager's Drupal version). Its slot gets `open(i)`, which
+  `after-evidence` (free at the moment). Its slot gets `open(i)`, which
   opens screenshot i in the lightbox (0 and 1 are the two at the top, then `more`).
 
   Its styles, and ProjectIndex's and ProjectShot's, are global, in
@@ -108,7 +109,7 @@
 
       <!-- The evidence: what it's built with and how the live site scores, beside how
            active its repository is and how it's kept up to date -->
-      <div class="project-band project-split project-split--top">
+      <div class="project-band" :class="{ 'project-split project-split--top': project.repo }">
         <div class="project-evidence">
           <section class="reveal" aria-labelledby="built-with-title">
             <h2 id="built-with-title" class="project-label">{{ $t('project.builtWith') }}</h2>
@@ -122,9 +123,10 @@
             </ul>
           </section>
           <!-- Only for a live, public site (src/data/pagespeed.json) -->
-          <PageSpeedScores :site="project.repo.key" />
+          <PageSpeedScores v-if="project.repo" :site="project.repo.key" />
         </div>
         <RepoActivity
+          v-if="project.repo"
           :project="project.repo.key"
           :label="project.repo.label"
           :repository="project.repo.repository"

@@ -202,7 +202,7 @@ for (const [path, starter, offered, next, answer] of [
     'Vaardigheden',
     ['Welke projecten maakte hij?', 'Welke tools maakte hij?', 'Waar heeft hij gewerkt?'],
     ['Welke tools maakte hij?', 'Welke technologieën kent hij?', 'Hoe kan ik hem bereiken?'],
-    'Robbe bouwde onder meer deze 5 projecten',
+    'Robbe bouwde onder meer deze vijf projecten',
   ],
 ] as const) {
   test(`without the AI, built-in answers offer their own follow-ups (${path})`, async ({
@@ -464,18 +464,32 @@ for (const [path, question, url] of [
     await waitForAnswer(page, 2)
     await expect(page.locator('.msg--bot').last()).toContainText(url)
   })
+}
 
-  test(`without the AI, Stable Manager is found by its name and its old one (${path})`, async ({
+// Tally Stal took over Stable Manager's page: its earlier names still find it
+for (const [path, questions, answer] of [
+  [
+    '/',
+    ['Tally Stal', 'Stable Manager', 'stal manager', 'stable costs'],
+    'Tally Stal is a private app',
+  ],
+  [
+    '/nl',
+    ['Tally Stal', 'Stable Manager', 'stal manager', 'stalkosten'],
+    'Tally Stal is een privé-app',
+  ],
+] as const) {
+  test(`without the AI, Tally Stal is found by its name and its earlier ones (${path})`, async ({
     page,
   }) => {
     await setup(page)
     await page.route('https://chat.invalid/chat', (r) => r.abort())
     await openChat(page, path)
-    for (const [i, name] of ['Stable Manager', 'stal manager'].entries()) {
-      await page.locator('#chat-input').fill(name)
+    for (const [i, q] of questions.entries()) {
+      await page.locator('#chat-input').fill(q)
       await page.locator('#chat-input').press('Enter')
       await waitForAnswer(page, i + 2)
-      await expect(page.locator('.msg--bot').last()).toContainText('Stable Manager is')
+      await expect(page.locator('.msg--bot').last()).toContainText(answer)
     }
   })
 }

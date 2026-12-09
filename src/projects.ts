@@ -7,7 +7,7 @@ export type ProjectStatus = 'live' | 'private' | 'rebranding'
 
 export interface ProjectEntry {
   /** Its key under projects.items in the locale files (the tagline) */
-  id: 'exulta' | 'scan2talk' | 'stable-manager' | 'vhs' | 'dustboard'
+  id: 'exulta' | 'scan2talk' | 'vhs' | 'dustboard' | 'tally-stal'
   name: string
   /** A real 16:10 screenshot of the site (public/, 1600 × 1000) */
   screenshot: string
@@ -56,14 +56,6 @@ export const PROJECT_PAGES: ProjectEntry[] = [
     status: 'live',
   },
   {
-    id: 'stable-manager',
-    name: 'Stable Manager',
-    screenshot: '/stable-manager-home.jpg',
-    alt: 'stableManager.alt',
-    route: 'StableManagerDetail',
-    status: 'private',
-  },
-  {
     id: 'vhs',
     name: 'VHS Service',
     screenshot: '/vhs-home.jpg',
@@ -79,6 +71,13 @@ export const PROJECT_PAGES: ProjectEntry[] = [
     route: 'DustboardDetail',
     status: 'live',
     statusLabel: 'projects.openSource',
+  },  {
+    id: 'tally-stal',
+    name: 'Tally Stal',
+    screenshot: '/tally-stal-home.jpg',
+    alt: 'tallyStal.alt',
+    route: 'TallyStalDetail',
+    status: 'private',
   },
 ]
 

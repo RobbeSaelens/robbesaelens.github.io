@@ -1,5 +1,5 @@
 <!--
-  A numbered index on a project page ("What's in it", Stable Manager's Drupal points):
+  A numbered index on a project page ("What's in it"):
   01, 02, … with a title and a text each, between hairlines instead of in boxes. Three
   columns from 1024px (two with `pairs`), two from 640px.
 

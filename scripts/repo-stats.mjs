@@ -36,11 +36,10 @@ const OUT = resolve(ROOT, process.env.REPO_STATS_OUT ?? 'src/data/repo-stats.jso
 /** The GitHub account that owns the repositories. */
 const OWNER = 'RobbeSaelens'
 
-/** Page → repository. */
+/** Page → repository. Tally Stal has none: its repository isn't shown. */
 const PROJECTS = {
   exulta: 'exulta-v2.0',
   scan2talk: 'scan2talk',
-  stableManager: 'stal-manager',
   vhs: 'VHS',
   dustboard: 'Dustboard',
 }

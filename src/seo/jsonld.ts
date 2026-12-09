@@ -72,7 +72,8 @@ export function websiteNode(site: string) {
 }
 
 /** The day a repository got its first commit (src/data/repo-stats.json), if it is known. */
-function firstCommitDay(key: string): string | undefined {
+function firstCommitDay(key: string | undefined): string | undefined {
+  if (!key) return undefined
   const stats = (REPO_STATS.projects as Record<string, { firstCommit?: string | null } | undefined>)[key]
   return stats?.firstCommit?.slice(0, 10) || undefined
 }
@@ -108,7 +109,7 @@ function projectNode(site: string, path: string, title: string, description: str
       ? { applicationCategory: project.applicationCategory, operatingSystem: 'Any' }
       : {}),
     // The code: programmingLanguage only exists on SoftwareSourceCode. The repositories
-    // are private, except the Drupal version of Stable Manager.
+    // are private, except Dustboard's (its sourceCode).
     hasPart: [
       {
         '@type': 'SoftwareSourceCode',

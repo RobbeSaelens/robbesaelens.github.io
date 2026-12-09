@@ -1,7 +1,7 @@
 /* =============================================
    Project pages: the shared template (src/components/project/ProjectPage.vue, with
    ProjectIndex.vue and ProjectShot.vue) and what a page's own block in it uses
-   (Scan2Talk's check-in, Stable Manager's Drupal version).
+   (Scan2Talk's check-in).
 
    Global, not scoped, and imported in main.ts: the prerendered HTML links only the main
    stylesheet (a route's own CSS arrives with its JavaScript), so this is what lays the
@@ -519,7 +519,7 @@
   line-height: 1.15;
   color: var(--color-text-primary);
 }
-/* Grows with the band, so "Stable Manager" stays on one line beside the picture */
+/* Grows with the band, so a long name ("VHS Service") stays on one line beside the picture */
 @media (min-width: 768px) {
   .detail-page .next-name {
     font-size: clamp(1.5rem, 2.6vw, 2.5rem);

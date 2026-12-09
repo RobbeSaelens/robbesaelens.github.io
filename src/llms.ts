@@ -13,10 +13,10 @@
  * - src/data/repo-stats.json and src/data/drupal.json: the numbers the daily deploy refreshes
  *
  * Most important first: the profile, the projects, the tools, then the Drupal contributions.
- * Everything the pages say goes in whole: every feature with its text, Stable Manager's
- * Drupal points and Scan2Talk's steps with theirs, the tools' points and stories. Only the
- * Drupal issues, which grow every day, fill what is left (all of them for now, latest
- * first), pointing to /drupal for any that don't fit. Anything else over the budget fails
+ * Everything the pages say goes in whole: every feature with its text, Scan2Talk's steps
+ * with theirs, the tools' points and stories. Only the Drupal issues, which grow every
+ * day, fill what is left (all of them for now, latest first), pointing to /drupal for any
+ * that don't fit. Anything else over the budget fails
  * the build.
  *
  * English only: the chatbot answers in the visitor's language.
@@ -129,7 +129,9 @@ function project(entry: ProjectEntry): string {
         `Status: ${status}${links ? `. ${links}` : ''}`,
         `Built with: ${data.languages.join(', ')}`,
         `Tools: ${data.tools.join(', ')}`,
-        `Repository${data.repo.label ? ` (${data.repo.label})` : ''}: ${activity(data.repo.key)}`,
+        ...(data.repo
+          ? [`Repository${data.repo.label ? ` (${data.repo.label})` : ''}: ${activity(data.repo.key)}`]
+          : []),
       ]),
     ].join('\n'),
     data.about,

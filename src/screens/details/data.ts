@@ -84,37 +84,6 @@ export function scan2talkCheckIn(t: Translate): { title: string; steps: IndexIte
   return { title: t('scan2talk.flowTitle'), steps: indexItems(t, 'scan2talk', 'flowStep', ['1', '2', '3']) }
 }
 
-export function stableManager(t: Translate): ProjectData {
-  return {
-    id: 'stable-manager',
-    name: t('stableManager.title'),
-    file: 'stable-manager-project.md',
-    status: { kind: 'private', label: t('project.live'), note: t('stableManager.privateNote'), lock: true },
-    links: [],
-    about: t('stableManager.aboutText'),
-    tags: ['Next.js 16', 'React 19', 'TypeScript', 'Prisma 7', 'PostgreSQL', 'PWA'],
-    languages: ['TypeScript', 'Next.js 16', 'React 19', 'Tailwind CSS 4', 'Prisma 7', 'PostgreSQL 16'],
-    tools: ['Better Auth', 'shadcn/ui', 'Recharts', 'date-fns', 'Vitest', 'Docker', 'Vercel'],
-    url: 'Stable Manager',
-    desktop: {
-      src: '/stable-manager-home.jpg',
-      width: 1600,
-      height: 1000,
-      alt: t('stableManager.alt'),
-      caption: `Stable Manager — ${t('projects.shotDesktop')}`,
-    },
-    phone: {
-      src: '/stable-manager-mobile.jpg',
-      width: 470,
-      height: 800,
-      alt: t('stableManager.alt'),
-      caption: `Stable Manager — ${t('projects.shotMobile')}`,
-    },
-    features: indexItems(t, 'stableManager', 'feature', ['Split', 'Quick', 'Offline', 'Insights', 'Auth', 'Quality']),
-    repo: { key: 'stableManager' },
-  }
-}
-
 export function vhs(t: Translate): ProjectData {
   return {
     id: 'vhs',
@@ -194,11 +163,65 @@ export function dustboard(t: Translate): ProjectData {
   }
 }
 
+/**
+ * Tally Stal: a private, self-hosted stable cost tracker. Its captures are real, of a second
+ * instance with invented demo data (AGENTS.md). No repository block: its repository isn't shown.
+ */
+export function tallyStal(t: Translate): ProjectData {
+  const phone = (src: string, key: string): ProjectShotData => ({
+    src,
+    width: 738,
+    height: 1600,
+    alt: t(`tallyStal.alt${key}`),
+    caption: `Tally Stal — ${t(`tallyStal.shot${key}`)}`,
+  })
+  return {
+    id: 'tally-stal',
+    name: t('tallyStal.title'),
+    file: 'tally-stal-project.md',
+    status: { kind: 'private', label: t('project.live'), note: t('tallyStal.privateNote'), lock: true },
+    links: [],
+    about: t('tallyStal.aboutText'),
+    tags: ['FastAPI', 'SQLite', 'React 18', 'TypeScript', 'PWA', 'Docker'],
+    languages: ['Python 3.13', 'FastAPI', 'SQLAlchemy 2', 'SQLite', 'TypeScript', 'React 18', 'TanStack Query 5', 'ECharts 5'],
+    tools: ['Vite 6', 'Alembic', 'pytest', 'Vitest', 'Docker', 'Cloudflare Tunnel', 'Cloudflare Access', 'age', 'GitHub Actions'],
+    url: 'Tally Stal',
+    desktop: {
+      src: '/tally-stal-home.jpg',
+      width: 1600,
+      height: 1000,
+      alt: t('tallyStal.alt'),
+      caption: `Tally Stal — ${t('projects.shotDashboard')}`,
+    },
+    phone: {
+      src: '/tally-stal-mobile.jpg',
+      width: 738,
+      height: 1600,
+      alt: t('tallyStal.altMobile'),
+      caption: `Tally Stal — ${t('projects.shotMobile')}`,
+    },
+    more: [
+      {
+        src: '/tally-stal-costs-home.jpg',
+        width: 1600,
+        height: 1000,
+        alt: t('tallyStal.altCosts'),
+        caption: `Tally Stal — ${t('tallyStal.shotCosts')}`,
+      },
+      phone('/tally-stal-history-mobile.jpg', 'History'),
+      phone('/tally-stal-stock-mobile.jpg', 'Stock'),
+      phone('/tally-stal-insights-mobile.jpg', 'Insights'),
+      phone('/tally-stal-add-mobile.jpg', 'Add'),
+    ],
+    features: indexItems(t, 'tallyStal', 'feature', ['Split', 'Stock', 'Insights', 'Offline', 'Access', 'Hosting']),
+  }
+}
+
 /** Every project page's data, by its id in src/projects.ts. */
 export const PROJECT_DATA: Record<ProjectEntry['id'], (t: Translate) => ProjectData> = {
   exulta,
   scan2talk,
-  'stable-manager': stableManager,
   vhs,
   dustboard,
+  'tally-stal': tallyStal,
 }

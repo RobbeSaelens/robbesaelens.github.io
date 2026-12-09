@@ -9,16 +9,16 @@
   },
   "home": {
     "role": "Next Web Developer",
-    "bio": "Full-stack webdeveloper uit {place}. Ik werk graag aan projecten die net een stapje verder gaan en ben altijd aan het experimenteren met nieuwe tech.",
+    "bio": "Full-stack webontwikkelaar uit {place}. Ik werk graag aan projecten die net een stapje verder gaan en experimenteer graag met nieuwe technologie.",
     "map": {
       "alt": "Kaart van Geluwe en omgeving, vlak bij Menen",
       "caption": "Geluwe, West-Vlaanderen"
     },
-    "dynamateRole": "als backend developer voor Drupal-projecten.",
+    "dynamateRole": "als backendontwikkelaar voor Drupal-projecten.",
     "educationLabel": "Bachelordiploma in",
     "sayHello": "Zeg hallo",
     "goToProjects": "Bekijk mijn projecten",
-    "photoTooltip": "full-stack developer gedetecteerd",
+    "photoTooltip": "full-stack ontwikkelaar gedetecteerd",
     "social": {
       "instagram": "Volg me op Instagram",
       "facebook": "Vind me op Facebook",
@@ -39,10 +39,10 @@
     "experienceText1": "In februari 2023 begon ik als stagiair bij {link1}. Na mijn stage mocht ik er blijven als {role}.",
     "experienceText2": "Vandaag werk ik bij {link2} als {role}, en ik zet die ervaring graag in voor nieuwe projecten. {drupal}",
     "phpMagentoDev": "PHP- en Magento-ontwikkelaar",
-    "backendDev": "backend developer",
+    "backendDev": "backendontwikkelaar",
     "drupalLink": "Mijn Drupal-bijdragen",
     "competing": "Paardrijden",
-    "competingText": "Naast mijn job rijd ik op competitief niveau. Ik neem deel aan regionale wedstrijden en reed ook nationale wedstrijden met ons eigen paard. Mijn grote passie is jumping, met alles wat daarbij komt kijken.",
+    "competingText": "Naast mijn werk rijd ik op competitief niveau. Ik neem deel aan regionale wedstrijden en reed ook nationale wedstrijden met ons eigen paard. Mijn grote passie is jumping, met alles wat daarbij komt kijken.",
     "phoneLabel": "Telefoon:",
     "emailLabel": "E-mail:"
   },
@@ -60,14 +60,14 @@
       "vhs": {
         "tagline": "Website voor een aannemer van paardenpistes"
       },
-      "stable-manager": {
-        "tagline": "Kostenbeheer voor paardeneigenaars"
-      },
       "coming-soon": {
         "tagline": "Er is iets nieuws in de maak"
       },
       "dustboard": {
         "tagline": "Een zelf gehost dashboard voor iRobot-stofzuigers"
+      },
+      "tally-stal": {
+        "tagline": "Stalkosten per paard, vanaf je gsm"
       }
     },
     "private": "live · privé",
@@ -101,21 +101,21 @@
     "featureCatalog": "Productcatalogus",
     "featureCatalogText": "Tenten per categorie met detailpagina's, afbeeldingen via Spatie Media Library, en realisaties die echte evenementen tonen.",
     "featureCalculator": "Tentcalculator",
-    "featureCalculatorText": "Een interactieve tool waarin bezoekers het aantal gasten en de opstelling kiezen, en meteen de juiste tent terugkrijgen met capaciteit, diameter en vanafprijs.",
+    "featureCalculatorText": "Een rekenhulp waarin bezoekers het aantal gasten en de opstelling kiezen. Ze krijgen meteen de juiste tent, met capaciteit, diameter en vanafprijs.",
     "tryCalculator": "Probeer de calculator op exulta.be",
     "featureAdmin": "Zelfstandig beheer",
-    "featureAdminText": "Een Filament 5-paneel met Shield-rollen, quick create, Apex-grafieken, impersonatie en een logviewer, zodat de klant zelf content beheert, zonder mij.",
+    "featureAdminText": "Een Filament 5-paneel met Shield-rollen, quick create, Apex-grafieken, impersonatie en een logviewer, zodat de klant de inhoud zelf beheert, zonder mij.",
     "featureContent": "Content & vertalingen",
     "featureContentText": "Blog, FAQ, partners, levering en juridische pagina's: allemaal vertaalbaar en in het Nederlands.",
     "featureSeo": "SEO & AI-vindbaarheid",
-    "featureSeoText": "Server-side rendering, een gegenereerde sitemap en robots.txt, gestructureerde SEO-metadata, plus een llms.txt en een AI-productfeed zodat assistenten de catalogus kunnen lezen.",
+    "featureSeoText": "Server-side rendering, een gegenereerde sitemap en robots.txt, en gestructureerde SEO-metadata. Een llms.txt en een AI-productfeed laten assistenten de catalogus lezen.",
     "featurePerf": "Gemeten prestaties",
     "featurePerfText": "Response caching en Lighthouse-rapporten per pagina, bewaard in de repo, zodat elke achteruitgang als diff zichtbaar wordt."
   },
   "vhs": {
     "title": "VHS Service",
     "alt": "Website van VHS Service voor de aanleg van paardenpistes",
-    "aboutText": "VHS Service legt paardenpistes aan en renoveert ze, in Geluwe (West-Vlaanderen), samen met de bijhorende nivelleer- en omgevingswerken. Ik bouwde hun nieuwe site van nul op Next.js 16: een redactioneel design rond grote foto's en scroll-gestuurde animatie, in het Nederlands, Frans en Engels, en afgestemd op lokale zoekresultaten.",
+    "aboutText": "VHS Service legt paardenpistes aan en renoveert ze, in Geluwe (West-Vlaanderen), samen met de bijhorende nivelleer- en omgevingswerken. Ik bouwde hun nieuwe site van nul op Next.js 16: een redactioneel design rond grote foto's en scroll-gestuurde animatie. De site staat in het Nederlands, Frans en Engels, en is afgestemd op lokale zoekresultaten.",
     "featureMotion": "Design in beweging",
     "featureMotionText": "GSAP en Motion sturen de scroll-animaties, Lenis zorgt voor vloeiend scrollen, en een fotoslider over het volledige scherm opent de homepage.",
     "featureI18n": "Drie talen",
@@ -127,27 +127,38 @@
     "featureForms": "Contact & toestemming",
     "featureFormsText": "Een offerteformulier via Resend, plus cookietoestemming: statistieken laden pas als de bezoeker akkoord gaat.",
     "featureGallery": "Realisatiegalerij",
-    "featureGalleryText": "Een galerij met afgewerkte pistes, met een coverflow-showcase, een carrousel en een lightbox die je met het toetsenbord bedient.",
+    "featureGalleryText": "Een galerij met afgewerkte pistes, met een coverflow, een carrousel en een lightbox die je met het toetsenbord bedient.",
     "rebrandingBadge": "Rebranding",
     "notLiveYet": "Nog niet live"
   },
-  "stableManager": {
-    "title": "Stable Manager",
-    "alt": "Dashboard van Stable Manager met de kosten van de paarden",
+  "tallyStal": {
+    "title": "Tally Stal",
+    "alt": "Maandoverzicht van Tally Stal op de desktop: de stalkosten in totaal en per paard, en een staafgrafiek per maand (demogegevens)",
+    "altMobile": "Tally Stal op een gsm: de kosten van deze maand, producten om met één tik toe te voegen en de laatste kosten (demogegevens)",
     "privateNote": "Privé-app, enkel met login",
-    "aboutText": "Stable Manager houdt bij wat twee paarden kosten: een eigen paard en een pensionpaard. Elke kost wordt geboekt met datum, categorie en hoeveelheid, en procentueel verdeeld over de paarden. Er is een desktopdashboard met maandgrafieken en overzichten, en een mobiele app om kosten meteen in de stal in te geven, ook zonder verbinding. Het is een privé-app: registreren kan niet, accounts worden via de command line aangemaakt.",
-    "featureSplit": "Kosten verdelen",
-    "featureSplitText": "Elke kost gaat naar één paard of wordt procentueel over beide verdeeld, zodat de totalen per paard kloppen, ook voor gedeeld hooi of de hoefsmid.",
-    "featureQuick": "Snel toevoegen uit voorraad",
-    "featureQuickText": "Voorraaditems hebben een standaardprijs en eenheid, zodat je de gewone kosten (hooi, voer, strooisel) met één tik op je gsm ingeeft.",
+    "aboutText": "Tally Stal houdt bij wat onze twee paarden kosten. Een kost geef je in de stal in op je gsm, in een paar tikken en ook zonder verbinding. Je kiest één paard, 50/50 voor beide of volledig voor elk. Hooi, strooisel en voer staan klaar met hun prijs, zodat een baal één tik is. Een desktopdashboard toont de kosten, de voorraad en de totalen per maand en per paard. Het vervangt mijn eerdere Stable Manager en draait op mijn eigen server, achter een login.",
+    "featureSplit": "Verdeeld per paard",
+    "featureSplitText": "Elke kost gaat naar één paard, wordt 50/50 over beide verdeeld of volledig aan elk paard aangerekend. De afrondingscent gaat naar één paard, zodat de delen altijd optellen tot het totaal.",
+    "featureStock": "Voorraad en snel toevoegen",
+    "featureStockText": "Producten zoals hooi, houtkrullen en krachtvoer bewaren hun prijs en eenheid. Snel toevoegen boekt er een met één tik: vandaag, 1 stuk, 50/50. Een nieuwe prijs geldt enkel voor nieuwe kosten.",
+    "featureInsights": "Maanden en inzichten",
+    "featureInsightsText": "Deze maand tot nu toe naast dezelfde dagen van vorige maand, en het verbruik per product. Op de desktop komen de totalen per paard en per categorie erbij, en een ECharts-grafiek per maand.",
     "featureOffline": "Werkt offline",
-    "featureOfflineText": "De mobiele app bewaart de laatste gegevens en zet kosten die zonder verbinding worden toegevoegd in een wachtrij, die vertrekt zodra er weer verbinding is. Een icoon toont de verbindingsstatus.",
-    "featureInsights": "Dashboard & inzichten",
-    "featureInsightsText": "Maandtotalen en kosten per paard en per maand in Recharts-grafieken, plus een vergelijking met de vorige maand op mobiel.",
-    "featureAuth": "Privé als uitgangspunt",
-    "featureAuthText": "Better Auth met gebruikersnaam en wachtwoord, registreren uitgeschakeld, en sessies die een maand geldig blijven op de gsm. Elke pagina en server action controleert de sessie.",
-    "featureQuality": "Getest & gemonitord",
-    "featureQualityText": "Vitest-unittests plus databasetests tegen een echte Postgres, en een publiek health-endpoint voor uptimecontroles."
+    "featureOfflineText": "Een installeerbare PWA, in het Nederlands en het Engels. Kosten zonder bereik wachten op de gsm tot er weer verbinding is. Elke kost heeft een eigen id, zodat een nieuwe poging nooit dubbel wordt bewaard.",
+    "featureAccess": "Privé als uitgangspunt",
+    "featureAccessText": "Geen open poorten: een Cloudflare Tunnel verbindt van binnenuit en Cloudflare Access vraagt de login. De app controleert zelf bij elk verzoek de ondertekende login-token.",
+    "featureHosting": "Zelf gehost en getest",
+    "featureHostingText": "FastAPI en SQLite in één Docker-image, elke nacht een versleutelde back-up, tests bij elke push. De server neemt alleen een geteste release, na een back-up, met een automatische rollback.",
+    "shotCosts": "kosten",
+    "altCosts": "Kostenlijst van Tally Stal op de desktop, per maand, met per kost de categorie, de prijs per eenheid en het paard (demogegevens)",
+    "shotHistory": "historiek",
+    "altHistory": "Historiek van Tally Stal op een gsm: de kosten van een maand per dag, met zoeken en een filter per paard (demogegevens)",
+    "shotStock": "voorraad",
+    "altStock": "Voorraad van Tally Stal op een gsm: vijf producten met hun prijs en eenheid, waarvan vier om met één tik toe te voegen (demogegevens)",
+    "shotInsights": "inzichten",
+    "altInsights": "Inzichten van Tally Stal op een gsm: deze maand tegenover vorige maand, en het verbruik per product (demogegevens)",
+    "shotAdd": "kost toevoegen",
+    "altAdd": "Een kost toevoegen in Tally Stal op een gsm: een product met zijn prijs, de verdeling over de paarden en de datum (demogegevens)"
   },
   "scan2talk": {
     "title": "Scan2Talk",
@@ -158,11 +169,11 @@
     "flowStep1": "Scan de QR-code",
     "flowStep1Text": "Zoek een Scan2Talk-poster op school en scan hem met je telefoon. De ondertekende link is de enige toegang tot de check-in.",
     "flowStep2": "Deel hoe je je voelt",
-    "flowStep2Text": "Schuif de emoji-barometer van 'Slecht' naar 'Super', kies een thema en duid de gevoelens aan die passen. Minder dan een minuut, zonder typen.",
+    "flowStep2Text": "Schuif de emoji-barometer van Slecht naar Super, kies een thema en duid de gevoelens aan die passen. Minder dan een minuut, zonder typen.",
     "flowStep3": "Hulp krijgen",
     "flowStep3Text": "Als de leerling dat wil, neemt iemand contact op — op de manier en het moment die de leerling kiest.",
     "videoHeading": "Scan2Talk in één minuut",
-    "videoTitle": "Scan2Talk aan het werk: een leerling scant de poster, deelt in zes stappen hoe ze zich voelt, vraagt meteen hulp, en een opvoeder ziet de check-in op het dashboard en antwoordt in de live chat",
+    "videoTitle": "Scan2Talk aan het werk: een leerling scant de poster, deelt in zes stappen hoe ze zich voelt en vraagt meteen hulp. Een opvoeder ziet de check-in op het dashboard en antwoordt in de livechat",
     "videoCaption": "Een minuut, van de poster tot het antwoord van de opvoeder.",
     "featureQr": "Ondertekende QR-posters",
     "featureQrText": "Geprinte posters bevatten een ondertekende URL die nooit vervalt. Zonder scan kom je niet in de check-in, dus links kunnen niet gedeeld of geraden worden.",
@@ -196,32 +207,26 @@
     "placeholder": "Stel me een vraag...",
     "welcome": "Hoi! Ik ben de virtuele assistent van Robbe. Vraag me naar zijn vaardigheden, projecten, ervaring of hoe je hem kan bereiken!",
     "greeting": "Hallo! Hoe kan ik je helpen? Je kan me vragen stellen over projecten, vaardigheden, ervaring of contactgegevens.",
-    "skills": "Robbe is een full-stack webdeveloper die werkt met Vue.js, TypeScript, React, Laravel, Next.js, Drupal, PHP, NestJS, GraphQL, Inertia.js, Prisma, PostgreSQL, MongoDB, MySQL, Tailwind CSS, Node.js en meer. Hij heeft ook ervaring met Adobe XD, After Effects en LottieFiles voor design en prototyping. Momenteel focust hij op backendontwikkeling in Drupal bij Dynamate.",
-    "projects": "Robbe bouwde onder meer deze 5 projecten:\n\n• Exulta — website voor stretchtentverhuur, live op exulta.be (Laravel 13 + React 19 + Inertia.js + Filament 5)\n• Scan2Talk — check-ins over het welbevinden van leerlingen via QR-code, live op scan2talk.be (Laravel + Vue.js + Inertia.js + PWA)\n• Stable Manager — privé-app om de kosten van paarden bij te houden, werkt offline (Next.js 16 + Prisma + PostgreSQL)\n• VHS Service — drietalige site voor een aannemer van paardenpistes, in rebranding (Next.js 16 + React 19 + GSAP + Motion)\n• Dustboard — open-source dashboard voor iRobot Roomba-robots op de nieuwere iRobot-cloud, op GitHub en PyPI (Python + gewone JavaScript)\n\nBekijk ze op de pagina Projecten!",
-    "project-exulta": "Exulta is de tweede versie van de website van Exulta, dat stretchtenten verhuurt, live op exulta.be. Gebouwd met Laravel 13 en React 19 via Inertia, met een Filament 5-adminpaneel, een productcatalogus, een interactieve tentcalculator, realisaties en een blog. Geautomatiseerde CI/CD via GitHub Actions met databaseback-ups en een rollback bij fouten, plus Playwright- en Lighthouse-checks.",
+    "skills": "Robbe is een full-stack webdeveloper die werkt met Vue.js, TypeScript, React, Laravel, Next.js, Drupal, PHP, NestJS, GraphQL, Inertia.js, Prisma, PostgreSQL, MongoDB, MySQL, Tailwind CSS, Node.js en meer. Hij heeft ook ervaring met Adobe XD, After Effects en LottieFiles voor ontwerp en prototypes. Momenteel focust hij op backendontwikkeling in Drupal bij Dynamate.",
+    "projects": "Robbe bouwde onder meer deze vijf projecten:\n\n• Exulta — website voor stretchtentverhuur, live op exulta.be (Laravel 13 + React 19 + Inertia.js + Filament 5)\n• Scan2Talk — check-ins over het welbevinden van leerlingen via QR-code, live op scan2talk.be (Laravel + Vue.js + Inertia.js + PWA)\n• VHS Service — drietalige site voor een aannemer van paardenpistes, in rebranding (Next.js 16 + React 19 + GSAP + Motion)\n• Dustboard — open-source dashboard voor iRobot Roomba-robots op de nieuwere iRobot-cloud, op GitHub en PyPI (Python + gewone JavaScript)\n• Tally Stal — privé-app voor de stalkosten per paard, werkt offline (FastAPI + SQLite + React)\n\nBekijk ze op de pagina Projecten!",
+    "project-exulta": "Exulta is de tweede versie van de website van Exulta, dat stretchtenten verhuurt, live op exulta.be. Gebouwd met Laravel 13 en React 19 via Inertia, met een Filament 5-adminpaneel, een productcatalogus, een interactieve tentcalculator, realisaties en een blog. Geautomatiseerde CI/CD via GitHub Actions met databaseback-ups en een rollback bij fouten, plus Playwright- en Lighthouse-controles.",
     "project-scan2talk": "Scan2Talk is een PWA voor scholen: leerlingen scannen een QR-code en doorlopen een korte, begeleide check-in over hoe ze zich voelen (thermometer → thema → gevoelens → hulpvraag). Leerkrachten krijgen een overzichtsdashboard met Chart.js-grafieken. Gebouwd met Laravel 13, Vue.js 3, Inertia.js, PostgreSQL, Spatie Permissions en Simple QR Code.",
-    "project-stablemanager": "Stable Manager is een privé-app die ik bouwde om bij te houden wat onze twee paarden kosten: elke kost procentueel verdeeld per paard, een desktopdashboard met grafieken, en een mobiele app die offline werkt in de stal. Next.js 16, React 19, Prisma 7, PostgreSQL en Better Auth, met Vitest- en databasetests.",
-    "project-vhs": "VHS Service legt paardenpistes aan en renoveert ze in Geluwe, West-Vlaanderen. Ik bouwde hun nieuwe site op Next.js 16 en React 19: een redactioneel design rond grote foto's, met scroll-animaties in GSAP en Motion en vloeiend scrollen met Lenis, in het Nederlands, Frans en Engels. Offerteformulieren lopen via Resend en de site is afgestemd op lokale SEO. De site krijgt een rebranding en is nog niet publiek.",
-    "drupal": "Robbe werkt bij Dynamate als backend developer voor Drupal-projecten en draagt ook bij op drupal.org: hij meldt de bugs die hij tegenkomt in Drupal core en contributed modules, helpt mee in issues van anderen en stuurt fixes in als merge requests. De maintainers van Queue UI, Teamleader Integration en Resend registration / welcome email gaven hem credit voor ondersteuning van OOP-hooks. Je vindt alles op de pagina Drupal-bijdragen: robbesaelens.github.io/nl/drupal",
-    "tools": "Robbe onderhoudt zijn projecten met twee macOS-tools die hij zelf bouwde. Project Updater controleert elk project op beveiligingsadviezen en verouderde npm- en Composer-packages, en laat AI de updates uitvoeren op een branch, met de eigen checks van het project ervoor en erna, zodat hij alles nakijkt voor er iets gepusht wordt. Sift is zijn eigen lichte Git-client: hij gebruikte PhpStorm voor diffs en commits en Sublime Merge voor branches en geschiedenis, en sinds hij in de terminal werkt met AI-agents, voegde hij die twee samen in één tool. Sift laat AI ook zijn commitberichten schrijven, en koppelt commits aan Teamwork-taken, waarop het zijn uren in één klik logt. Beide zijn voorlopig privé.",
+    "project-tallystal": "Tally Stal is een privé-app die ik bouwde om bij te houden wat onze twee paarden kosten. Elke kost gaat naar één paard, 50/50 naar beide of volledig naar elk. Er is voorraad met snel toevoegen in één tik, en maandtotalen per paard. De gsm-app werkt offline in de stal en synchroniseert veilig zodra er weer verbinding is. FastAPI, SQLite en React, zelf gehost in Docker achter Cloudflare Access. Het vervangt mijn eerdere Stable Manager.",
+    "project-vhs": "VHS Service legt paardenpistes aan en renoveert ze in Geluwe, West-Vlaanderen. Ik bouwde hun nieuwe site op Next.js 16 en React 19: een redactioneel design rond grote foto's, met scroll-animaties in GSAP en Motion en vloeiend scrollen met Lenis. De site staat in het Nederlands, Frans en Engels. Offerteformulieren lopen via Resend en de site is afgestemd op lokale SEO. De site krijgt een rebranding en is nog niet publiek.",
+    "drupal": "Robbe werkt bij Dynamate als backendontwikkelaar voor Drupal-projecten en draagt ook bij op drupal.org. Hij meldt de bugs die hij tegenkomt in Drupal core en in contrib-modules. Hij helpt mee in issues van anderen en stuurt oplossingen in als merge request. De maintainers van Queue UI, Teamleader Integration en Resend registration / welcome email gaven hem credit voor ondersteuning van OOP-hooks. Je vindt alles op de pagina Drupal-bijdragen: robbesaelens.github.io/nl/drupal",
+    "tools": "Robbe onderhoudt zijn projecten met twee macOS-tools die hij zelf bouwde. Project Updater controleert elk project op beveiligingsadviezen en verouderde npm- en Composer-pakketten. AI voert de updates uit op een branch, met de eigen controles van het project ervoor en erna, zodat hij alles nakijkt voor er iets gepusht wordt. Sift is zijn eigen lichte Git-client: hij gebruikte PhpStorm voor diffs en commits en Sublime Merge voor branches en geschiedenis, en sinds hij in de terminal werkt met AI-agents, voegde hij die twee samen in één tool. Sift laat AI ook zijn commitberichten schrijven, en koppelt commits aan Teamwork-taken, waarop het zijn uren in één klik logt. Beide zijn voorlopig privé.",
     "contact": "Je kan Robbe bereiken via e-mail op robbe.saelens{'@'}telenet.be of telefonisch op 0471 95 81 95. Hij is ook te vinden op LinkedIn (linkedin.com/in/robbe-saelens-1a14511b8), GitHub (github.com/RobbeSaelens), Instagram ({'@'}robbe.saelens) en Facebook. Het portfolio staat op robbesaelens.github.io.",
-    "experience": "Robbe werkt momenteel bij Dynamate als backend developer voor Drupal-projecten. Daarvoor werkte hij bij Your Mind Our Work (2023) als PHP- en Magento-developer: hij begon er als stagiair en werd daarna voltijds aangenomen. Sinds 2017 is hij ook instructeur in de paardensport, dus zijn loopbaan combineert technisch werk met de mensenkennis die hij opdeed als lesgever.",
+    "experience": "Robbe werkt momenteel bij Dynamate als backendontwikkelaar voor Drupal-projecten. Daarvoor werkte hij bij Your Mind Our Work (2023) als PHP- en Magento-ontwikkelaar: hij begon er als stagiair en werd daarna voltijds aangenomen. Sinds 2017 is hij ook instructeur in de paardensport, dus zijn loopbaan combineert technisch werk met de mensenkennis die hij opdeed als lesgever.",
     "education": "Robbe heeft een bachelordiploma in Multimedia en Creatieve Technologie (traject Next Web Developer) van Howest. Daarvoor volgde hij vanaf 2018 de graduaatsopleiding Multimedia & Informatietechnologieën, waar hij de basis van programmeren en webontwikkeling leerde. Hij woont in Geluwe, België.",
-    "about": "Robbe Saelens is een full-stack webdeveloper uit Geluwe, België. Hij bouwt graag coole dingen en ontdekt graag nieuwe technologie. Momenteel werkt hij bij Dynamate als backend developer voor Drupal-projecten, met eerdere ervaring in PHP en Magento, en sinds 2017 is hij ook instructeur in de paardensport. Hij is gepassioneerd door moderne webtechnologie, van Laravel en Next.js tot Vue, React en TypeScript.",
-    "location": "Robbe woont in Geluwe (in de volksmond 'Gilwe'), België, en werkt bij Dynamate.",
+    "about": "Robbe Saelens is een full-stack webdeveloper uit Geluwe, België. Hij bouwt graag dingen die net iets verder gaan en ontdekt graag nieuwe technologie. Momenteel werkt hij bij Dynamate als backendontwikkelaar voor Drupal-projecten, met eerdere ervaring in PHP en Magento, en sinds 2017 is hij ook instructeur in de paardensport. Hij is gepassioneerd door moderne webtechnologie, van Laravel en Next.js tot Vue, React en TypeScript.",
+    "location": "Robbe woont in Geluwe (in de volksmond ‘Gilwe’), België, en werkt bij Dynamate.",
     "hobbies": "Naast programmeren is Robbe sinds 2017 instructeur in de paardensport en rijdt hij jumpingwedstrijden. Hij brengt mensen graag iets bij en werkt graag met paarden — zo ontwikkelde hij zijn sociale vaardigheden, naast zijn technische loopbaan.",
     "thanks": "Graag gedaan! Laat gerust weten als je nog vragen hebt.",
     "bye": "Tot ziens! Neem gerust contact op wanneer je wil. Nog een fijne dag!",
-    "help": "Beschikbare onderwerpen: vaardigheden, projecten, tools, ervaring, Drupal-bijdragen, opleiding, contact, over, locatie, hobby's. Je kan ook vragen naar specifieke projecten: Exulta, Scan2Talk, Stable Manager, VHS Service, Dustboard, of naar de tools die hij bouwde: Project Updater en Sift. Typ gewoon wat je wil weten!",
+    "help": "Beschikbare onderwerpen: vaardigheden, projecten, tools, ervaring, Drupal-bijdragen, opleiding, contact, over, locatie, hobby's. Je kan ook vragen naar specifieke projecten: Exulta, Scan2Talk, VHS Service, Dustboard, Tally Stal, of naar de tools die hij bouwde: Project Updater en Sift. Typ gewoon wat je wil weten!",
     "fallback": "Daar weet ik niet veel over. Vraag me eens naar vaardigheden, projecten, ervaring, opleiding of contactgegevens! Typ 'help' voor een lijst met onderwerpen.",
     "reset": "Sessie beëindigd. Alle systemen staan terug op standaard.\n\nTyp 'help' als je hulp nodig hebt.",
-    "quickReplies": [
-      "Vaardigheden",
-      "Projecten",
-      "Ervaring",
-      "Contact",
-      "Opleiding"
-    ],
+    "quickReplies": ["Vaardigheden", "Projecten", "Ervaring", "Contact", "Opleiding"],
     "easter": {
       "trigger": "🔐 Je hebt een verborgen pad gevonden. Drie raadsels bewaken wat erachter ligt. Klaar?\n\nRaadsel 1/3: Waar staat HTML voor?",
       "riddle1": "🔐 Je hebt een verborgen pad gevonden. Drie raadsels bewaken wat erachter ligt. Klaar?\n\nRaadsel 1/3: Waar staat HTML voor?",
@@ -257,7 +262,7 @@
     },
     "thinking": "Nadenken",
     "answered": "Beantwoord in",
-    "project-dustboard": "Dustboard is een open-source, zelf gehost dashboard voor iRobot Roomba-robots op de nieuwere iRobot-cloud (de Prime / V4-generatie), die de officiële app niet meer volledig ondersteunt. Het is onofficieel. Het toont de robot live met een kaart en pad-weergave, poetst kamer per kamer of non-stop over verdiepingen en heeft een weekkalender met schema's, presets, onderhoud van onderdelen, geschiedenis en statistieken, meldingen, webhooks en een MQTT-brug voor Home Assistant. Python (aiohttp) met een app in gewone JavaScript, zonder framework of build-stap, te installeren met Docker, pipx of een Raspberry Pi-installer. MIT-licentie, geen telemetrie en een onafhankelijke securityaudit. Te vinden op GitHub (RobbeSaelens/Dustboard) en PyPI."
+    "project-dustboard": "Dustboard is een open-source, zelf gehost dashboard voor iRobot Roomba-robots op de nieuwere iRobot-cloud (de Prime / V4-generatie), die de officiële app niet meer volledig ondersteunt. Het is onofficieel. Het toont de robot live met een kaart en pad-weergave, en poetst kamer per kamer of non-stop over verdiepingen. Een weekkalender toont de schema's, met presets, onderhoud van onderdelen, geschiedenis en statistieken, meldingen, webhooks en een MQTT-brug voor Home Assistant. Python (aiohttp) met een app in gewone JavaScript, zonder framework of bouwstap, te installeren met Docker, pipx of een installatiescript voor de Raspberry Pi. MIT-licentie, geen telemetrie en een onafhankelijke securityaudit. Te vinden op GitHub (RobbeSaelens/Dustboard) en PyPI."
   },
   "aria": {
     "switchToDutch": "Schakel naar Nederlands",
@@ -276,10 +281,10 @@
     "subtitle": "Je hebt de verborgen terminal gevonden. Niet veel mensen komen zo ver.",
     "message": "Je hebt je dev-credentials bewezen. De console verwelkomt je.",
     "fact1": "De eerste computerbug was een echte mot gevonden in een relais in 1947.",
-    "fact2": "De term 'cookie' komt van 'magic cookie' — een datapakket dat een programma ontvangt en ongewijzigd terugstuurt.",
-    "fact3": "Er zijn meer dan 700 programmeertalen. Robbe werkt met ongeveer 12 ervan.",
+    "fact2": "De term ‘cookie’ komt van ‘magic cookie’ — een datapakket dat een programma ontvangt en ongewijzigd terugstuurt.",
+    "fact3": "Er zijn meer dan 700 programmeertalen. Robbe werkt met ongeveer twaalf ervan.",
     "fact4": "De allereerste website staat nog steeds online op info.cern.ch.",
-    "fact5": "Stack Overflow werd opgericht in 2008. Sindsdien copy-pasten developers erop los.",
+    "fact5": "Stack Overflow werd opgericht in 2008. Sindsdien kopiëren ontwikkelaars er vrolijk op los.",
     "close": "dev mode afsluiten",
     "hint": "Tip: vraag me naar 'sudo' of 'geheim' om opnieuw te beginnen"
   },
@@ -301,15 +306,15 @@
       },
       {
         "title": "Statistieken (Cloudflare Web Analytics)",
-        "text": "Om te zien hoeveel mensen de site bezoeken en welke pagina's ze lezen, gebruikt de site Cloudflare Web Analytics. Het plaatst geen cookies, bewaart niets in je browser en volgt je niet over sites of bezoeken heen. Per paginaweergave ontvangt het de pagina, de verwijzende site, je browser- en toesteltype en je land, en telt die zonder je IP-adres te bewaren. Cloudflare, Inc. verwerkt dit voor mij; gegevens kunnen naar de Verenigde Staten gaan onder het EU-VS Data Privacy Framework. Ik steun op mijn gerechtvaardigd belang om te weten hoe de site gebruikt wordt; je kan bezwaar maken door me te mailen of door static.cloudflareinsights.com te blokkeren."
+        "text": "Om te zien hoeveel mensen de site bezoeken en welke pagina's ze lezen, gebruikt de site Cloudflare Web Analytics. Het plaatst geen cookies, bewaart niets in je browser en volgt je niet over sites of bezoeken heen. Per paginaweergave ontvangt het de pagina, de verwijzende site, je browser- en toesteltype en je land. Het telt die zonder je IP-adres te bewaren. Cloudflare, Inc. verwerkt dit voor mij. Gegevens kunnen naar de Verenigde Staten gaan onder het EU-VS Data Privacy Framework. Ik steun op mijn gerechtvaardigd belang om te weten hoe de site gebruikt wordt. Je kan bezwaar maken door me te mailen of door static.cloudflareinsights.com te blokkeren."
       },
       {
         "title": "Foutmeldingen (Sentry)",
-        "text": "Als er iets misgaat op deze site of in de chatbot, gaat er een technische foutmelding naar Sentry zodat ik het kan oplossen: de foutmelding en waar in de code het gebeurde, de pagina, je browser, besturingssysteem en tijdzone, en de laatste stappen voor de fout (zoals welke pagina je opende of op welke knop je klikte, nooit wat je typte). Als er niets misgaat, wordt er niets verstuurd. Meldingen bevatten geen IP-adres, cookies of chatberichten, en je bezoek wordt niet opgenomen; Sentry leidt je locatie bij benadering (land en stad) af uit je IP-adres en gooit het adres daarna weg. Functional Software, Inc. (Sentry) verwerkt de meldingen voor mij en bewaart ze in de EU (Frankfurt), hoogstens 90 dagen. Ik steun op mijn gerechtvaardigd belang bij een site die werkt."
+        "text": "Als er iets misgaat op deze site of in de chatbot, gaat er een technische foutmelding naar Sentry, zodat ik het kan oplossen. Die bevat de fout en waar in de code ze gebeurde, de pagina, je browser, besturingssysteem en tijdzone. Ook de laatste stappen voor de fout gaan mee: welke pagina je opende of op welke knop je klikte, nooit wat je typte. Als er niets misgaat, wordt er niets verstuurd. Meldingen bevatten geen IP-adres, cookies of chatberichten, en je bezoek wordt niet opgenomen. Sentry leidt je locatie bij benadering (land en stad) af uit je IP-adres en gooit het adres daarna weg. Functional Software, Inc. (Sentry) verwerkt de meldingen voor mij en bewaart ze in de EU (Frankfurt), hoogstens 90 dagen. Ik steun op mijn gerechtvaardigd belang bij een site die werkt."
       },
       {
         "title": "Chatbot",
-        "text": "De chatbot antwoordt met AI. Wat je typt, gaat naar mijn worker bij Cloudflare (Cloudflare Workers AI), die het antwoord schrijft op basis van de openbare informatie op deze site. Gesprekken worden niet bewaard: ze verdwijnen wanneer je de pagina herlaadt. Cloudflare gebruikt je IP-adres om het aantal berichten per bezoeker te beperken en verwerkt de berichten voor mij. Deel geen persoonlijke gegevens in de chat. Antwoorden worden gegenereerd door AI en kunnen fout zijn."
+        "text": "De chatbot antwoordt met AI. Wat je typt, gaat naar mijn worker bij Cloudflare (Cloudflare Workers AI). Die schrijft het antwoord op basis van de openbare informatie op deze site. Gesprekken worden niet bewaard: ze verdwijnen wanneer je de pagina herlaadt. Cloudflare gebruikt je IP-adres om het aantal berichten per bezoeker te beperken en verwerkt de berichten voor mij. Deel geen persoonlijke gegevens in de chat. Antwoorden worden gegenereerd door AI en kunnen fout zijn."
       },
       {
         "title": "Opgeslagen in je browser",
@@ -339,7 +344,7 @@
   },
   "drupal": {
     "title": "Drupal-bijdragen",
-    "intro": "Als backend developer bij {dynamate} werk ik elke dag met Drupal en ik draag er met passie aan bij.",
+    "intro": "Als backendontwikkelaar bij {dynamate} werk ik elke dag met Drupal en ik draag er met passie aan bij.",
     "profile": "Profiel op drupal.org",
     "gitlab": "git.drupalcode.org",
     "projectsTitle": "Projecten waaraan ik bijdroeg",
@@ -412,12 +417,12 @@
     "last30": "in de laatste 30 dagen",
     "since": "actief sinds",
     "lastCommit": "laatste commit",
-    "weekly": "Commits per week, laatste 6 maanden",
-    "weeklySummary": "Staafdiagram: {total} commits in de laatste 6 maanden, hoogstens {max} in één week",
+    "weekly": "Commits per week, laatste zes maanden",
+    "weeklySummary": "Staafdiagram: {total} commits in de laatste zes maanden, hoogstens {max} in één week",
     "weekBar": "geen commits | 1 commit | {n} commits",
     "private": "Privérepository: cijfers van {date}",
     "public": "Publieke repository op {link}: cijfers van {date}",
-    "dependencies": "Dependencies {ago} bijgewerkt",
+    "dependencies": "Afhankelijkheden {ago} bijgewerkt",
     "alerts": "Geen open beveiligingsmeldingen | 1 open beveiligingsmelding | {n} open beveiligingsmeldingen",
     "severity": {
       "critical": "{n} kritiek",
@@ -509,8 +514,8 @@
   "share": {
     "photo": "Met een foto van Robbe Saelens.",
     "photos": "Met twee foto's van Robbe: lesgeven in de paardensport, en springen op een wedstrijd.",
-    "project": "Met screenshots van {name} in een browser en op een gsm.",
-    "projects": "Met screenshots van zijn projecten.",
+    "project": "Met schermafbeeldingen van {name} in een browser en op een gsm.",
+    "projects": "Met schermafbeeldingen van zijn projecten.",
     "tools": "Met schermafbeeldingen van Project Updater en Sift, de twee Mac-apps die hij bouwde."
   },
   "dustboard": {
@@ -520,7 +525,7 @@
     "pypi": "Dustboard op PyPI",
     "docs": "Lees de handleiding",
     "note": "Onofficieel · MIT-licentie",
-    "aboutText": "Dustboard is een open-source dashboard voor iRobot Roomba-robots op de nieuwere iRobot-cloud (de Prime / V4-generatie), die de officiële app niet meer volledig ondersteunt. Het draait op je eigen computer of een Raspberry Pi en toont de robot live, met een kaart, een schema en de geschiedenis. Het is onofficieel en niet verbonden aan iRobot. Ik schreef het in Python, met een single-page-app in gewone JavaScript: geen framework en geen build-stap.",
+    "aboutText": "Dustboard is een open-source dashboard voor iRobot Roomba-robots op de nieuwere iRobot-cloud (de Prime / V4-generatie), die de officiële app niet meer volledig ondersteunt. Het draait op je eigen computer of een Raspberry Pi en toont de robot live, met een kaart, een schema en de geschiedenis. Het is onofficieel en niet verbonden aan iRobot. Ik schreef het in Python, met een single-page-app in gewone JavaScript: geen framework en geen bouwstap.",
     "featureLive": "Live status en kaart",
     "featureLiveText": "Batterij, status en de gegevens van de robot terwijl ze gebeuren, een kaart met kamervormen en het pad van een afgewerkte poetsbeurt opnieuw afspelen.",
     "featureClean": "Poetsen en schema's",
@@ -532,7 +537,7 @@
     "featureSecure": "Privé en veilig",
     "featureSecureText": "Een toegangscode (scrypt) met een ondertekende sessiecookie, een setupcode en limieten op pogingen. Geen telemetrie, er wordt niets naar mij gestuurd en de updatecontrole staat standaard uit.",
     "featureInstall": "Eenvoudig te installeren",
-    "featureInstallText": "Docker, pipx of een installer van één regel voor de Raspberry Pi, als launchd- of systemd-service, plus een macOS-menubalkhulp (Keychain). Een installeerbare PWA, in het Engels en Nederlands.",
+    "featureInstallText": "Docker, pipx of een installatiescript van één regel voor de Raspberry Pi, als launchd- of systemd-service, plus een macOS-menubalkhulp (Keychain). Een installeerbare PWA, in het Engels en Nederlands.",
     "shotMap": "kaart",
     "altMap": "Kaartweergave van Dustboard met de kamers van een demowoning als gekleurde vormen, en knoppen voor pad en herhaling",
     "shotSchedule": "schema",

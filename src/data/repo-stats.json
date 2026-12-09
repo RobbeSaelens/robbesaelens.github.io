@@ -85,48 +85,6 @@
         "low": 0
       }
     },
-    "stableManager": {
-      "commits": 112,
-      "commitsLast30Days": 5,
-      "firstCommit": "2026-06-22T19:15:17Z",
-      "lastCommit": "2026-12-01T15:07:42Z",
-      "commitsPerWeek": [
-        0,
-        22,
-        54,
-        0,
-        0,
-        0,
-        0,
-        0,
-        3,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        15,
-        0,
-        0,
-        0,
-        7,
-        6,
-        0,
-        3,
-        0,
-        2
-      ],
-      "dependenciesUpdated": "2026-12-01T14:21:25Z",
-      "openAlerts": 0,
-      "openAlertsBySeverity": {
-        "critical": 0,
-        "high": 0,
-        "medium": 0,
-        "low": 0
-      }
-    },
     "vhs": {
       "commits": 189,
       "commitsLast30Days": 50,

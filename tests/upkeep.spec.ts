@@ -13,7 +13,8 @@ import { nl } from './routes'
  * moves with reduced motion; nothing scrolls sideways.
  */
 
-const read = (file: string) => JSON.parse(readFileSync(new URL(`../src/data/${file}`, import.meta.url), 'utf8'))
+const read = (file: string) =>
+  JSON.parse(readFileSync(new URL(`../src/data/${file}`, import.meta.url), 'utf8'))
 const stats = read('repo-stats.json')
 const speed = read('pagespeed.json')
 const en = read('../locales/en.json')
@@ -26,11 +27,14 @@ const DAY = 24 * 60 * 60 * 1000
 const PAGES = [
   { route: '/exultadetail', key: 'exulta' },
   { route: '/scan2talkdetail', key: 'scan2talk' },
-  { route: '/stablemanagerdetail', key: 'stableManager' },
   { route: '/vhsdetail', key: 'vhs' },
   { route: '/dustboarddetail', key: 'dustboard' },
 ] as const
-const LIVE = PROJECTS.filter((p) => p.liveUrl).map((p) => ({ key: p.stats, url: p.liveUrl!, route: p.path }))
+const LIVE = PROJECTS.filter((p) => p.liveUrl).map((p) => ({
+  key: p.stats,
+  url: p.liveUrl!,
+  route: p.path,
+}))
 
 /** Third-party requests blocked; every same-origin error collected. */
 async function guard(page: Page) {
@@ -63,13 +67,25 @@ function severities(lang: 'en' | 'nl', counts: Record<string, number>) {
 test.describe('the data', () => {
   test('each project has when its dependencies were updated and its open alerts, or null', () => {
     for (const [key, project] of Object.entries<Record<string, unknown>>(stats.projects)) {
-      const { dependenciesUpdated: deps, openAlerts: alerts, openAlertsBySeverity: bySeverity } = project
-      expect(deps === null || (typeof deps === 'string' && !Number.isNaN(Date.parse(deps))), key).toBe(true)
+      const {
+        dependenciesUpdated: deps,
+        openAlerts: alerts,
+        openAlertsBySeverity: bySeverity,
+      } = project
+      expect(
+        deps === null || (typeof deps === 'string' && !Number.isNaN(Date.parse(deps))),
+        key,
+      ).toBe(true)
       if (alerts === null) {
         expect(bySeverity, key).toBeNull()
       } else {
         expect(Number.isInteger(alerts) && (alerts as number) >= 0, key).toBe(true)
-        expect(Object.keys(bySeverity as object).sort(), key).toEqual(['critical', 'high', 'low', 'medium'])
+        expect(Object.keys(bySeverity as object).sort(), key).toEqual([
+          'critical',
+          'high',
+          'low',
+          'medium',
+        ])
         const sum = Object.values(bySeverity as Record<string, number>).reduce((a, b) => a + b, 0)
         expect(sum, key).toBe(alerts)
       }
@@ -87,18 +103,31 @@ test.describe('the data', () => {
     expect(activity.days.length).toBeLessThanOrEqual(53 * 7)
     for (const n of activity.days) expect(Number.isInteger(n) && n >= 0).toBe(true)
     const last = new Date(from + (activity.days.length - 1) * DAY).toISOString().slice(0, 10)
-    const generated = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' }).format(new Date(stats.generatedAt))
+    const generated = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' }).format(
+      new Date(stats.generatedAt),
+    )
     expect(last).toBe(generated)
   })
 
   test('the Lighthouse scores: four 0–100 scores and a date per live site and strategy, nothing else', () => {
     expect(Object.keys(speed)).toEqual(['sites'])
     expect(Object.keys(speed.sites).length).toBeGreaterThan(0)
-    for (const [key, site] of Object.entries<Record<string, Record<string, unknown>>>(speed.sites)) {
-      expect(LIVE.map((l) => l.key), `${key} is a live site in src/seo/projects.ts`).toContain(key)
+    for (const [key, site] of Object.entries<Record<string, Record<string, unknown>>>(
+      speed.sites,
+    )) {
+      expect(
+        LIVE.map((l) => l.key),
+        `${key} is a live site in src/seo/projects.ts`,
+      ).toContain(key)
       for (const [strategy, run] of Object.entries(site)) {
         expect(['mobile', 'desktop']).toContain(strategy)
-        expect(Object.keys(run).sort()).toEqual(['accessibility', 'bestPractices', 'measuredAt', 'performance', 'seo'])
+        expect(Object.keys(run).sort()).toEqual([
+          'accessibility',
+          'bestPractices',
+          'measuredAt',
+          'performance',
+          'seo',
+        ])
         for (const name of ['performance', 'accessibility', 'bestPractices', 'seo']) {
           const score = run[name] as number
           expect(Number.isInteger(score) && score >= 0 && score <= 100, `${key} ${name}`).toBe(true)
@@ -113,15 +142,21 @@ test.describe('dependencies and security alerts', () => {
   for (const { route, key } of PAGES) {
     for (const lang of ['en', 'nl'] as const) {
       const url = lang === 'nl' ? nl(route) : route
-      test(`${url} says when the dependencies were updated, and the open alerts`, async ({ page, request }) => {
+      test(`${url} says when the dependencies were updated, and the open alerts`, async ({
+        page,
+        request,
+      }) => {
         const project = stats.projects[key]
         const alerts =
           project.openAlerts === null
             ? null
-            : (lang === 'en' ? en : nlText).repo.alerts.split(' | ')[Math.min(project.openAlerts, 2)].replace('{n}', String(project.openAlerts))
+            : (lang === 'en' ? en : nlText).repo.alerts
+                .split(' | ')
+                [Math.min(project.openAlerts, 2)].replace('{n}', String(project.openAlerts))
         // In the prerendered HTML: the exact moment in a <time>
         const html = await (await request.get(url)).text()
-        if (project.dependenciesUpdated) expect(html).toContain(`<time datetime="${project.dependenciesUpdated}"`)
+        if (project.dependenciesUpdated)
+          expect(html).toContain(`<time datetime="${project.dependenciesUpdated}"`)
         if (alerts) expect(html).toContain(alerts)
 
         const errors = await guard(page)
@@ -135,19 +170,28 @@ test.describe('dependencies and security alerts', () => {
         else {
           await expect(time).toHaveAttribute('datetime', project.dependenciesUpdated)
           await expect(time).toHaveAttribute('title', /\d{4}/)
-          await expect(upkeep).toContainText(lang === 'en' ? 'Dependencies updated' : 'Dependencies')
+          await expect(upkeep).toContainText(
+            lang === 'en' ? 'Dependencies updated' : 'Afhankelijkheden',
+          )
           // Intl's relative time: "3 days ago", but also "last week" / "vorige week"
-          await expect(time).toHaveText(lang === 'en' ? /ago|yesterday|today|last (week|month|year)/ : /geleden|gisteren|vandaag|vorige (week|maand)|vorig jaar/)
+          await expect(time).toHaveText(
+            lang === 'en'
+              ? /ago|yesterday|today|last (week|month|year)/
+              : /geleden|gisteren|vandaag|vorige (week|maand)|vorig jaar/,
+          )
         }
         if (alerts) {
-          const detail = project.openAlerts ? ` (${severities(lang, project.openAlertsBySeverity)})` : ''
-          await expect(upkeep.locator('li').nth(project.dependenciesUpdated ? 1 : 0)).toHaveText(`${alerts}${detail}`)
+          const detail = project.openAlerts
+            ? ` (${severities(lang, project.openAlertsBySeverity)})`
+            : ''
+          await expect(upkeep.locator('li').nth(project.dependenciesUpdated ? 1 : 0)).toHaveText(
+            `${alerts}${detail}`,
+          )
         }
         expect(errors).toEqual([])
       })
     }
   }
-
 })
 
 test.describe('Lighthouse scores', () => {
@@ -160,7 +204,10 @@ test.describe('Lighthouse scores', () => {
   for (const { key, url: live, route } of LIVE) {
     for (const lang of ['en', 'nl'] as const) {
       const url = lang === 'nl' ? nl(route) : route
-      test(`${url} shows ${new URL(live).host}'s scores as rings, read out in words`, async ({ page, request }) => {
+      test(`${url} shows ${new URL(live).host}'s scores as rings, read out in words`, async ({
+        page,
+        request,
+      }) => {
         const run = speed.sites[key].mobile
         const of = (n: number) => (lang === 'en' ? `${n} of 100` : `${n} van 100`)
         // The final values are in the prerendered HTML
@@ -170,7 +217,9 @@ test.describe('Lighthouse scores', () => {
         const errors = await guard(page)
         await open(page, url)
         const host = new URL(live).host
-        const region = page.getByRole('region', { name: `${lang === 'en' ? 'Lighthouse scores' : 'Lighthouse-scores'}: ${host}` })
+        const region = page.getByRole('region', {
+          name: `${lang === 'en' ? 'Lighthouse scores' : 'Lighthouse-scores'}: ${host}`,
+        })
         await region.scrollIntoViewIfNeeded()
         const items = region.getByRole('listitem')
         await expect(items).toHaveCount(4)
@@ -181,15 +230,35 @@ test.describe('Lighthouse scores', () => {
           const band = run[k] >= 90 ? 'good' : run[k] >= 50 ? 'average' : 'poor'
           await expect(items.nth(i)).toHaveClass(new RegExp(`is-${band}`))
           // Counted up to the score, the arc full to it
-          await expect(items.nth(i).locator('.speed-n')).toHaveText(String(run[k]), { timeout: 5_000 })
+          await expect(items.nth(i).locator('.speed-n')).toHaveText(String(run[k]), {
+            timeout: 5_000,
+          })
           await expect
-            .poll(() => items.nth(i).locator('.speed-arc').evaluate((c) => parseFloat(getComputedStyle(c).strokeDashoffset.replace(/[^\d.-]/g, ''))))
+            .poll(() =>
+              items
+                .nth(i)
+                .locator('.speed-arc')
+                .evaluate((c) =>
+                  parseFloat(getComputedStyle(c).strokeDashoffset.replace(/[^\d.-]/g, '')),
+                ),
+            )
             .toBeCloseTo(100 - run[k], 0)
         }
-        const date = new Date(run.measuredAt).toLocaleDateString(LOCALE[lang], { day: 'numeric', month: 'long', year: 'numeric' })
-        await expect(region.locator('.speed-note')).toContainText(lang === 'en' ? `Measured on mobile, ${date}` : `Gemeten op mobiel, ${date}`)
-        const link = region.getByRole('link', { name: lang === 'en' ? 'PageSpeed report' : 'PageSpeed-rapport' })
-        await expect(link).toHaveAttribute('href', `https://pagespeed.web.dev/report?url=${encodeURIComponent(new URL(live).href)}&form_factor=mobile`)
+        const date = new Date(run.measuredAt).toLocaleDateString(LOCALE[lang], {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+        })
+        await expect(region.locator('.speed-note')).toContainText(
+          lang === 'en' ? `Measured on mobile, ${date}` : `Gemeten op mobiel, ${date}`,
+        )
+        const link = region.getByRole('link', {
+          name: lang === 'en' ? 'PageSpeed report' : 'PageSpeed-rapport',
+        })
+        await expect(link).toHaveAttribute(
+          'href',
+          `https://pagespeed.web.dev/report?url=${encodeURIComponent(new URL(live).href)}&form_factor=mobile`,
+        )
         await expect(link).toHaveAttribute('target', '_blank')
         await expect(link).toHaveAttribute('rel', 'noopener noreferrer')
         expect(errors).toEqual([])
@@ -202,22 +271,33 @@ test.describe('Lighthouse scores', () => {
     await open(page, '/exultadetail')
     const first = page.locator('.speed-score').first()
     await expect(first.locator('.speed-ring')).toHaveClass(/is-armed/)
-    expect(await first.locator('.speed-arc').evaluate((c) => parseFloat(getComputedStyle(c).strokeDashoffset.replace(/[^\d.-]/g, '')))).toBe(100)
+    expect(
+      await first
+        .locator('.speed-arc')
+        .evaluate((c) => parseFloat(getComputedStyle(c).strokeDashoffset.replace(/[^\d.-]/g, ''))),
+    ).toBe(100)
     await expect(first.locator('.speed-n [aria-hidden="true"]')).toHaveText('0')
     await first.scrollIntoViewIfNeeded()
     await expect(first.locator('.speed-ring')).toHaveClass(/is-drawn/)
-    await expect(first.locator('.speed-n')).toHaveText(String(speed.sites.exulta.mobile.performance), { timeout: 5_000 })
+    await expect(first.locator('.speed-n')).toHaveText(
+      String(speed.sites.exulta.mobile.performance),
+      { timeout: 5_000 },
+    )
   })
 
   test('pages without a public live site have none', async ({ page }) => {
-    for (const route of ['/stablemanagerdetail', '/vhsdetail', '/dustboarddetail']) {
+    for (const route of ['/tallystaldetail', '/vhsdetail', '/dustboarddetail']) {
       await open(page, route)
       await expect(page.locator('.speed')).toHaveCount(0)
     }
   })
 
   test('stay inside the page column on a small phone, two by two', async ({ browser }) => {
-    const context = await browser.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true })
+    const context = await browser.newContext({
+      viewport: { width: 360, height: 740 },
+      isMobile: true,
+      hasTouch: true,
+    })
     const page = await context.newPage()
     await open(page, '/nl/scan2talkdetail')
     const scores = page.locator('.speed-scores')
@@ -225,13 +305,20 @@ test.describe('Lighthouse scores', () => {
     const box = (await scores.boundingBox())!
     expect(box.x).toBeGreaterThanOrEqual(0)
     expect(box.x + box.width).toBeLessThanOrEqual(360)
-    const tops = await page.locator('.speed-score').evaluateAll((els) => new Set(els.map((e) => Math.round(e.getBoundingClientRect().top))).size)
+    const tops = await page
+      .locator('.speed-score')
+      .evaluateAll((els) => new Set(els.map((e) => Math.round(e.getBoundingClientRect().top))).size)
     expect(tops).toBe(2)
     // No label wider than its column ("Toegankelijkheid")
-    const overflow = await page.locator('.speed-label').evaluateAll((els) => els.filter((e) => e.scrollWidth > e.clientWidth + 1).length)
+    const overflow = await page
+      .locator('.speed-label')
+      .evaluateAll((els) => els.filter((e) => e.scrollWidth > e.clientWidth + 1).length)
     expect(overflow).toBe(0)
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1)
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      ),
+    ).toBeLessThanOrEqual(1)
     await context.close()
   })
 })
-
