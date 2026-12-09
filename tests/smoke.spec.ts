@@ -16,7 +16,7 @@ import { measureCurrentSlide, SLIDES } from './slides'
 // as "scan2talk.be" and "drupal.org" and file names like "privacy.md" look
 // similar, so those endings are excluded.
 const RAW_I18N_KEY =
-  /\b(?:nav|home|about|projects?|exulta|vhs|scan2talk|stableManager|aria|chat|error|footer|privacy|repo|speed|activity|drupal|tools)\.(?!(?:be|com|dev|app|io|md|org)\b)[a-z][A-Za-z]+\b/
+  /\b(?:nav|home|about|projects?|exulta|vhs|scan2talk|tallyStal|aria|chat|error|footer|privacy|repo|speed|activity|drupal|tools)\.(?!(?:be|com|dev|app|io|md|org)\b)[a-z][A-Za-z]+\b/
 
 /** Pages without images. */
 const TEXT_ONLY = ['/privacy', '/drupal']
@@ -367,9 +367,9 @@ test.describe('llms.txt', () => {
     for (const [ns, path] of [
       ['exulta', '/exultadetail'],
       ['scan2talk', '/scan2talkdetail'],
-      ['stableManager', '/stablemanagerdetail'],
       ['vhs', '/vhsdetail'],
       ['dustboard', '/dustboarddetail'],
+      ['tallyStal', '/tallystaldetail'],
     ]) {
       expect(text).toContain(`### ${en[ns].title}\n`)
       expect(text).toContain(`https://robbesaelens.github.io${path}`)
@@ -399,7 +399,7 @@ test.describe('llms.txt', () => {
       if (tagline !== en.projects.items['coming-soon'].tagline) expect(text).toContain(tagline)
     }
     expect(text).toContain('Built with: PHP 8.4, Laravel 13, React 19')
-    expect(text).toContain('Tools: Better Auth, shadcn/ui')
+    expect(text).toContain('Tools: Vite 6, Alembic, pytest')
     for (const [key, repo] of Object.entries(stats.projects) as [
       string,
       { commits: number; commitsLast30Days: number },
@@ -559,9 +559,9 @@ test('projects page links to each project', async ({ page }) => {
   for (const [name, path] of [
     ['Exulta', '/exultadetail'],
     ['Scan2Talk', '/scan2talkdetail'],
-    ['Stable Manager', '/stablemanagerdetail'],
     ['VHS Service', '/vhsdetail'],
     ['Dustboard', '/dustboarddetail'],
+    ['Tally Stal', '/tallystaldetail'],
   ]) {
     await open(page, '/projects')
     // Bring the slide to the middle with its page dot, then follow its (real, crawlable) link.
@@ -587,14 +587,8 @@ test.describe('project page template', () => {
     {
       route: '/scan2talkdetail',
       name: 'Scan2Talk',
-      next: ['Stable Manager', '/stablemanagerdetail'],
-      own: 'Scan2Talk in one minute',
-    },
-    {
-      route: '/stablemanagerdetail',
-      name: 'Stable Manager',
       next: ['VHS Service', '/vhsdetail'],
-      own: null,
+      own: 'Scan2Talk in one minute',
     },
     {
       route: '/vhsdetail',
@@ -602,10 +596,13 @@ test.describe('project page template', () => {
       next: ['Dustboard', '/dustboarddetail'],
       own: null,
     },
+    { route: '/dustboarddetail', name: 'Dustboard', next: ['Tally Stal', '/tallystaldetail'], own: null },
     // The last one wraps around to the first
-    { route: '/dustboarddetail', name: 'Dustboard', next: ['Exulta', '/exultadetail'], own: null },
+    { route: '/tallystaldetail', name: 'Tally Stal', next: ['Exulta', '/exultadetail'], own: null },
   ] as const
   const OWN = ['Scan2Talk in one minute']
+  /** Its repository isn't shown: what it's built with takes the whole band */
+  const NO_REPO: string[] = ['/tallystaldetail']
 
   for (const { route, name, next, own } of PAGES) {
     test(`${route} has the template's sections in order, and its own block`, async ({ page }) => {
@@ -626,10 +623,10 @@ test.describe('project page template', () => {
       for (const text of await features.locator('.index-text').all())
         await expect(text).not.toBeEmpty()
 
-      // Built with, beside the repository's activity
+      // Built with, beside the repository's activity (if it shows one)
       const built = page.getByRole('region', { name: 'Built with' })
       expect(await built.locator('.tag-pill').count()).toBeGreaterThan(5)
-      await expect(page.locator('.repo')).toHaveCount(1)
+      await expect(page.locator('.repo')).toHaveCount(NO_REPO.includes(route) ? 0 : 1)
 
       // Its own block, if it has one, in its place: Scan2Talk's film after the first screen
       for (const block of OWN) {
@@ -656,7 +653,7 @@ test.describe('project page template', () => {
         'href',
         '/projects',
       )
-      expect(await top(end)).toBeGreaterThan(await top(page.locator('.repo').last()))
+      expect(await top(end)).toBeGreaterThan(await top(page.locator('.project-evidence, .repo').last()))
       expect(errors).toEqual([])
     })
   }
@@ -666,8 +663,8 @@ test.describe('project page template', () => {
   }) => {
     const errors = await guard(page)
     for (const [from, to, label, title] of [
-      ['/dustboarddetail', '/exultadetail', 'Next project', 'Exulta'],
-      ['/nl/dustboarddetail', '/nl/exultadetail', 'Volgend project', 'Exulta'],
+      ['/tallystaldetail', '/exultadetail', 'Next project', 'Exulta'],
+      ['/nl/tallystaldetail', '/nl/exultadetail', 'Volgend project', 'Exulta'],
     ]) {
       await open(page, from)
       const link = page
@@ -790,7 +787,7 @@ test.describe('old URLs', () => {
       await expect(page).toHaveURL(new RegExp(`${to}\\?ref=old#drupal-title$`))
       await expect(page.locator('#main-content')).toBeVisible()
       await expect(page.locator('html')).toHaveAttribute('lang', lang)
-      await expect(page.locator('h1')).toContainText('Stable Manager')
+      await expect(page.locator('h1')).toContainText('Tally Stal')
       expect(errors).toEqual([])
     })
 
@@ -808,7 +805,7 @@ test.describe('old URLs', () => {
           `<link rel="canonical" href="https://robbesaelens.github.io${to}" />`,
         )
         expect(html, url).toContain('<meta name="robots" content="noindex, follow" />')
-        expect(html, url).toContain(`<a href="${to}">Stable Manager`)
+        expect(html, url).toContain(`<a href="${to}">Tally Stal`)
       }
     })
   }
@@ -823,7 +820,7 @@ test.describe('old URLs', () => {
         dispatchEvent(new PopStateEvent('popstate'))
       }, from)
       await expect(page).toHaveURL(new RegExp(`${to}$`))
-      await expect(page.locator('h1')).toContainText('Stable Manager')
+      await expect(page.locator('h1')).toContainText('Tally Stal')
     }
     expect(errors).toEqual([])
   })
@@ -924,7 +921,7 @@ test.describe('project slides', () => {
       await page.mouse.click((left + right) / 2, box.y + box.height * 0.4)
     }
 
-    for (const name of ['Stable Manager', 'Scan2Talk', 'Exulta']) {
+    for (const name of ['VHS Service', 'Scan2Talk', 'Exulta']) {
       await clickVisible(name)
       await expect(current).toContainText(name)
       await expect(page).toHaveURL(/\/projects$/)
@@ -982,8 +979,8 @@ test.describe('project slides', () => {
   }) => {
     await open(page, '/projects')
     const car = page.locator('.car')
-    await car.getByRole('button', { name: 'Stable Manager', exact: true }).click()
-    await expect(car.locator('.car-slide.is-current')).toContainText('Stable Manager')
+    await car.getByRole('button', { name: 'VHS Service', exact: true }).click()
+    await expect(car.locator('.car-slide.is-current')).toContainText('VHS Service')
     const p = await poses(page)
     // Nothing lies back any more, in any slide
     expect(p.map((x) => x.tip)).toEqual(p.map(() => 0))
@@ -993,8 +990,8 @@ test.describe('project slides', () => {
     expect(p[3].ry).toBeLessThan(0)
     expect(p[4].ry).toBeLessThan(0)
     // Every other current screen is seen from the other side
-    await car.getByRole('button', { name: 'VHS Service', exact: true }).click()
-    await expect(car.locator('.car-slide.is-current')).toContainText('VHS Service')
+    await car.getByRole('button', { name: 'Dustboard', exact: true }).click()
+    await expect(car.locator('.car-slide.is-current')).toContainText('Dustboard')
     expect(Math.sign((await poses(page))[3].ry)).toBe(-Math.sign(p[2].ry))
   })
 
@@ -1071,9 +1068,9 @@ test.describe('project page animations', () => {
   const DETAILS = [
     '/exultadetail',
     '/scan2talkdetail',
-    '/stablemanagerdetail',
     '/vhsdetail',
     '/dustboarddetail',
+    '/tallystaldetail',
   ]
 
   for (const route of DETAILS) {
@@ -1150,9 +1147,9 @@ test.describe('project page screenshots', () => {
   for (const route of [
     '/exultadetail',
     '/scan2talkdetail',
-    '/stablemanagerdetail',
     '/vhsdetail',
     '/dustboarddetail',
+    '/tallystaldetail',
   ]) {
     test(`${route} loads its hero screenshots first, and the rest lazily`, async ({ request }) => {
       const html = await (await request.get(route)).text()
@@ -1172,9 +1169,9 @@ test.describe('project page screenshots', () => {
   for (const route of [
     '/exultadetail',
     '/scan2talkdetail',
-    '/stablemanagerdetail',
     '/vhsdetail',
     '/dustboarddetail',
+    '/tallystaldetail',
     '/projects',
   ]) {
     test(`${route} shows its screenshots as AVIF or WebP, at their JPG's real size`, async ({
@@ -1239,11 +1236,10 @@ test.describe('project structured data', () => {
       live: 'https://scan2talk.be',
     },
     {
-      route: '/stablemanagerdetail',
+      route: '/tallystaldetail',
       type: 'WebApplication',
-      name: 'Stable Manager',
-      stats: 'stableManager',
-      shot: 'stable-manager',
+      name: 'Tally Stal',
+      shot: 'tally-stal',
     },
     { route: '/vhsdetail', type: 'WebSite', name: 'VHS Service', stats: 'vhs', shot: 'vhs' },
     {
@@ -1277,7 +1273,8 @@ test.describe('project structured data', () => {
           `https://robbesaelens.github.io/og${url}.png`,
         )
         expect(project.sameAs).toBe(live)
-        expect(project.dateCreated).toBe(stats.projects[key].firstCommit.slice(0, 10))
+        // From its repository's first commit; none for a project without repository numbers
+        expect(project.dateCreated).toBe(key ? stats.projects[key].firstCommit.slice(0, 10) : undefined)
         expect(project.keywords).toMatch(/\w+, \w+/)
         expect(project.hasPart[0]['@type']).toBe('SoftwareSourceCode')
         expect(project.hasPart[0].programmingLanguage.length).toBeGreaterThan(0)
@@ -1341,7 +1338,6 @@ test.describe('repository activity', () => {
   const PAGES = [
     ['/exultadetail', 'exulta'],
     ['/scan2talkdetail', 'scan2talk'],
-    ['/stablemanagerdetail', 'stableManager'],
     ['/vhsdetail', 'vhs'],
     ['/dustboarddetail', 'dustboard'],
   ] as const
@@ -1391,7 +1387,7 @@ test.describe('repository activity', () => {
       [390, 844, false],
     ] as const) {
       await page.setViewportSize({ width, height })
-      await open(page, '/stablemanagerdetail')
+      await open(page, '/vhsdetail')
       await expect(page.getByRole('complementary')).toHaveCount(0)
       for (const name of ['Repository activity']) {
         const repo = page.getByRole('region', { name })
@@ -1406,6 +1402,21 @@ test.describe('repository activity', () => {
         expect(await repo.evaluate((e) => getComputedStyle(e).position)).toBe('static')
       }
     }
+  })
+
+  // Tally Stal's repository isn't shown: no numbers, and what it's built with across the band
+  test('is not on Tally Stal, whose stack takes the whole band', async ({ page }) => {
+    const errors = await guard(page)
+    expect(data.projects).not.toHaveProperty('tallyStal')
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await open(page, '/tallystaldetail')
+    await expect(page.locator('.repo')).toHaveCount(0)
+    const built = page.getByRole('region', { name: 'Built with' })
+    await built.scrollIntoViewIfNeeded()
+    const box = (await built.boundingBox())!
+    const column = (await page.locator('.detail-page > .project-page').boundingBox())!
+    expect(box.width).toBeGreaterThan(column.width * 0.8)
+    expect(errors).toEqual([])
   })
 
   test('in Dutch on /nl', async ({ page }) => {

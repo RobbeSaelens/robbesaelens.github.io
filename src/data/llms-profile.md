@@ -86,5 +86,4 @@ sends fixes as merge requests on git.drupalcode.org. The maintainers of Queue UI
 Teamleader Integration and Resend registration / welcome email credited him for
 adding support for OOP hooks, each through a merged merge request. The current
 list, with numbers and statuses, is on https://robbesaelens.github.io/drupal. His
-own Drupal module, Shared Costs, is on GitHub rather than drupal.org (see Stable
-Manager above).
+own Drupal module, Shared Costs, is on GitHub rather than drupal.org.

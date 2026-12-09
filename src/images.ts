@@ -22,7 +22,7 @@ export const FORMATS: { format: ImageFormat; type: string }[] = [
  * its padding (100vw - 3rem below that); from 1024px the screenshots take the right 7/12.
  * - desktop: the capture at the top, 84% of its stage (the phone overlaps the rest)
  * - phone: the phone capture over it, about a quarter of the stage, inside its frame
- * - wide: a capture as wide as its half of a split (Stable Manager's Drupal version)
+ * - wide: a capture as wide as its half of a split (no page uses one at the moment)
  * - next: the next project's capture in the band at the end, cropped to its half
  * - deck: the front card of a tool's captures on the tools page (ToolShots.vue): its 7/12,
  *   less the room the cards behind it take on the right

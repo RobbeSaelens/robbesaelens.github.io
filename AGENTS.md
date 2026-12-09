@@ -266,7 +266,8 @@ deployed (a plain `POST /chat`, see the `status-worker` README) to check the ans
   locale keys, links, screenshots, stack, repository) and, in a slot, a block
   of its own: Scan2Talk's film and the steps beside it (`after-hero`). The `after-evidence`
   slot is free (Stable Manager's Drupal version was removed on 27 November 2026, with its
-  strings, its screenshot, the `sharedCosts` numbers and its line in `/llms.txt`). The layout:
+  strings, its screenshot, the `sharedCosts` numbers and its line in `/llms.txt`; Stable
+  Manager's page became Tally Stal's on 9 December 2026). The layout:
   - The first screen is the whole pitch: title, `$ cat` line, tagline
     (`projects.items.<id>.tagline`), status and links, the overview and a few tags on the
     left, in line with the logo; the two screenshots as one picture on the right (5 : 7
@@ -302,6 +303,20 @@ deployed (a plain `POST /chat`, see the `status-worker` README) to check the ans
   statistics: `public/dustboard-*-home.jpg`, real captures of the app with demo data) are in
   `more`, so the lightbox pages through five. Its repository has no lockfile, so the block
   shows no "Dependencies updated" line. It has no live site, so no Lighthouse scores.
+  Tally Stal (`/tallystaldetail`; the old `/stablemanagerdetail` and `/stalmanagerdetail`
+  redirect to it) is a private, self-hosted stable cost tracker. Only its phone app (`/stal`)
+  and its Kosten, Voorraad and Per maand pages are shown or described: never other pages,
+  tabs or cards of the app, its domain or its hosting provider. It has no `repo` in its
+  data: no repository block (what it's built with takes the whole band), no key in
+  `repo-stats.json` or `scripts/repo-stats.mjs`, no `stats` in `src/seo/projects.ts` (so no
+  `dateCreated`), and no links. Its captures (`public/tally-stal-*-home.jpg` and
+  `-mobile.jpg`, the extra ones in `more`) come from a second instance with an empty data
+  directory of its own, filled through its API with invented data (two made-up horses, five
+  products, a year of costs, so the month chart shows twelve full months), never from the
+  real one: the phone app at 390 × 844 (2x, scaled to 738 × 1600), and the desktop pages
+  clipped to `.page` (no sidebar, no top bar), with every tab and card besides those hidden
+  in that instance before capturing. It is the last project, in `src/projects.ts` and
+  everywhere the projects are listed.
   A new project page: an entry in `src/projects.ts` (and `src/seo/projects.ts`), a
   tagline under `projects.items`, its data in `src/screens/details/data.ts`
   (`PROJECT_DATA`), and a page beside it with its route.

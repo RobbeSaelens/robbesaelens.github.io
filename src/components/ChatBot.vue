@@ -186,23 +186,23 @@ const KEYWORDS: { keys: string[]; responseKey: string; whole?: boolean }[] = [
     keys: ['dustboard', 'roomba', 'irobot', 'robot vacuum', 'vacuum', 'robotstofzuiger', 'stofzuiger', 'home assistant'],
     responseKey: 'chat.project-dustboard',
   },
-  // Shared Costs is the Drupal version of Stable Manager: its answer covers both
+  // Tally Stal; its earlier names (Stable Manager, Stal Manager) still find it
   {
     keys: [
+      'tally',
       'stable manager',
       'stablemanager',
       'stable',
-      // Its old name, Stal Manager, still finds it ("stal" is also Dutch for stable)
       'stal manager',
       'stalmanager',
+      // "stal" is also Dutch for stable
       'stal',
       'paardenkosten',
       'horse costs',
-      'gedeelde kosten',
     ],
-    responseKey: 'chat.project-stablemanager',
+    responseKey: 'chat.project-tallystal',
   },
-  // Work on drupal.org; "drupal module" is answered above, with Shared Costs
+  // Work on drupal.org
   {
     keys: ['drupal.org', 'contribut', 'bijdrage', 'credit', 'merge request', 'drupal'],
     responseKey: 'chat.drupal',
@@ -313,7 +313,7 @@ const NEXT: Record<string, string[]> = {
   'chat.project-scan2talk': PROJECT_NEXT,
   'chat.project-vhs': PROJECT_NEXT,
   'chat.project-dustboard': PROJECT_NEXT,
-  'chat.project-stablemanager': ['projects', 'drupal', 'contact'],
+  'chat.project-tallystal': PROJECT_NEXT,
   'chat.drupal': ['experience', 'projects', 'contact'],
   'chat.projects': ['tools', 'skills', 'contact'],
   'chat.contact': ['about', 'projects'],
