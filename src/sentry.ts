@@ -11,7 +11,7 @@ import type { App } from 'vue'
  * local build, to check that reports arrive.
  */
 const DSN = 'https://72d14c33210b9e6a144bd0a99d307b2c@o4512140490506240.ingest.de.sentry.io/4512366847787088'
-const LIVE_HOST = 'robbesaelens.github.io'
+const LIVE_HOST = 'robbesaelens.be'
 
 export function initSentry(app: App): void {
   const environment = import.meta.env.VITE_SENTRY_ENVIRONMENT

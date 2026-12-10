@@ -450,8 +450,8 @@ for (const path of ['/', '/nl']) {
 }
 
 for (const [path, question, url] of [
-  ['/', 'Does he contribute to drupal.org?', 'robbesaelens.github.io/drupal'],
-  ['/nl', 'Drupal-bijdragen?', 'robbesaelens.github.io/nl/drupal'],
+  ['/', 'Does he contribute to drupal.org?', 'robbesaelens.be/drupal'],
+  ['/nl', 'Drupal-bijdragen?', 'robbesaelens.be/nl/drupal'],
 ]) {
   test(`without the AI, Drupal contributions get their own answer, pointing at the page (${path})`, async ({
     page,

@@ -1,7 +1,7 @@
-# robbesaelens.github.io
+# robbesaelens.be
 
 Personal portfolio of Robbe Saelens. Vue 3 + TypeScript + Vite, deployed to GitHub Pages
-at <https://robbesaelens.github.io>.
+at <https://robbesaelens.be>.
 
 ## Scripts
 
@@ -72,7 +72,7 @@ lists what and where.
   there are no `/nl/` URLs and no `hreflang` alternates. Proper multilingual SEO would
   need localized routes.
 - **`_redirects` and `public/_headers` are Netlify-only.** GitHub Pages ignores both, so
-  the security headers in `_headers` are not applied on `robbesaelens.github.io`.
+  the security headers in `_headers` are not applied on GitHub Pages.
 
 ## Deployment
 

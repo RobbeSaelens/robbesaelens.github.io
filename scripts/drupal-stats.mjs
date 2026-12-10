@@ -33,7 +33,7 @@ const DRUPAL = 'https://www.drupal.org'
 const GITLAB = 'https://git.drupalcode.org'
 const CREDITS = `https://new.drupal.org/contribution-records-by-user?username=${USERNAME}`
 
-const USER_AGENT = 'robbesaelens-portfolio (+https://robbesaelens.github.io)'
+const USER_AGENT = 'robbesaelens-portfolio (+https://robbesaelens.be)'
 const TIMEOUT_MS = 20_000
 /** Pause between two requests: one at a time, and not in a hurry. */
 const PAUSE_MS = 300
