@@ -32,7 +32,7 @@ export interface ShareCard {
   lang: Locale
   /** The PNG, relative to dist/: 'og/nl/tools.png' */
   file: string
-  /** The page's address, beside the logo: 'robbesaelens.github.io/nl/tools' */
+  /** The page's address, beside the logo: 'robbesaelens.be/nl/tools' */
   address: string
   /** The terminal title, as the page's header shows it ("> projects") */
   title: string

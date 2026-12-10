@@ -20,7 +20,7 @@
 > Nuxt, TypeScript, React, Next.js, Laravel, NestJS and Drupal. This site is his
 > personal portfolio.
 
-Canonical site: https://robbesaelens.github.io/
+Canonical site: https://robbesaelens.be/
 
 ## Identity
 
@@ -85,5 +85,5 @@ drupal.org: he reports bugs he runs into in Drupal core and contributed modules
 sends fixes as merge requests on git.drupalcode.org. The maintainers of Queue UI,
 Teamleader Integration and Resend registration / welcome email credited him for
 adding support for OOP hooks, each through a merged merge request. The current
-list, with numbers and statuses, is on https://robbesaelens.github.io/drupal. His
+list, with numbers and statuses, is on https://robbesaelens.be/drupal. His
 own Drupal module, Shared Costs, is on GitHub rather than drupal.org.

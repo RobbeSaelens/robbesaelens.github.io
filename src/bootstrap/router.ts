@@ -62,11 +62,11 @@ const pages: RouteRecordRaw[] = [
     meta: {
       title: 'Privacy',
       description:
-        'How robbesaelens.github.io handles personal data: hosting, cookieless statistics, the AI chatbot, and your rights under the GDPR. No cookies, no tracking.',
+        'How robbesaelens.be handles personal data: hosting, cookieless statistics, the AI chatbot, and your rights under the GDPR. No cookies, no tracking.',
       nl: {
         title: 'Privacy',
         description:
-          'Hoe robbesaelens.github.io met persoonsgegevens omgaat: hosting, statistieken zonder cookies, de AI-chatbot en je rechten onder de AVG. Geen tracking.',
+          'Hoe robbesaelens.be met persoonsgegevens omgaat: hosting, statistieken zonder cookies, de AI-chatbot en je rechten onder de AVG. Geen tracking.',
       },
     },
   },

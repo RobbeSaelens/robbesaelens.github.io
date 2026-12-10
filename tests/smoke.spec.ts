@@ -167,7 +167,7 @@ for (const route of ROUTES) {
         const meta = (key: string) =>
           html.match(new RegExp(`<meta (?:property|name)="${key}" content="([^"]*)"`))?.[1]
         const image = meta('og:image')!
-        expect(image, url).toMatch(/^https:\/\/robbesaelens\.github\.io\/og\/[\w/-]+\.png$/)
+        expect(image, url).toMatch(/^https:\/\/robbesaelens\.be\/og\/[\w/-]+\.png$/)
         expect(meta('twitter:image'), url).toBe(image)
         expect(meta('og:image:type'), url).toBe('image/png')
         expect([meta('og:image:width'), meta('og:image:height')], url).toEqual(['1200', '630'])
@@ -197,7 +197,7 @@ for (const route of ROUTES) {
         expect(html, url).toMatch(/<title>[^<]*Robbe Saelens<\/title>/)
         expect(html, url).toMatch(/<meta name="description" content="[^"]{50,160}"/)
         expect(html, url).toMatch(
-          /<link rel="canonical" href="https:\/\/robbesaelens\.github\.io\//,
+          /<link rel="canonical" href="https:\/\/robbesaelens\.be\//,
         )
         expect(html, url).toContain('application/ld+json')
         expect(html.match(/<h1[\s>]/g) ?? [], url).toHaveLength(1)
@@ -250,7 +250,7 @@ test('every translation compiles', () => {
 
 test('sitemap lists exactly the tested routes', async ({ request }) => {
   const xml = await (await request.get('/sitemap.xml')).text()
-  const paths = [...xml.matchAll(/<loc>https:\/\/robbesaelens\.github\.io(\/[^<]*)<\/loc>/g)].map(
+  const paths = [...xml.matchAll(/<loc>https:\/\/robbesaelens\.be(\/[^<]*)<\/loc>/g)].map(
     (m) => m[1],
   )
   expect(paths.sort()).toEqual([...ROUTES, ...ROUTES.map(nl)].sort())
@@ -274,7 +274,7 @@ test.describe('share images', () => {
     for (const card of all) {
       const html = await (await request.get(card.path)).text()
       expect(html, card.path).toContain(
-        `<meta property="og:image" content="https://robbesaelens.github.io/${card.file}">`,
+        `<meta property="og:image" content="https://robbesaelens.be/${card.file}">`,
       )
     }
   })
@@ -372,7 +372,7 @@ test.describe('llms.txt', () => {
       ['tallyStal', '/tallystaldetail'],
     ]) {
       expect(text).toContain(`### ${en[ns].title}\n`)
-      expect(text).toContain(`https://robbesaelens.github.io${path}`)
+      expect(text).toContain(`https://robbesaelens.be${path}`)
       expect(text).toContain(en[ns].aboutText)
       // Every item of its numbered lists, title and text as on the page: the features,
       // Scan2Talk's steps
@@ -409,7 +409,7 @@ test.describe('llms.txt', () => {
       )
     }
     for (const page of ['/contact', '/drupal', '/privacy', '/projects']) {
-      expect(text).toContain(`](https://robbesaelens.github.io${page})`)
+      expect(text).toContain(`](https://robbesaelens.be${page})`)
     }
   })
 
@@ -435,7 +435,7 @@ test.describe('llms.txt', () => {
     // What doesn't fit is on the Drupal page; issues are only left out once the next one
     // (a line of a few hundred characters) would go over the budget
     const rest = Number(
-      text.match(/^- (\d+) older ones: https:\/\/robbesaelens\.github\.io\/drupal$/m)?.[1] ?? 0,
+      text.match(/^- (\d+) older ones: https:\/\/robbesaelens\.be\/drupal$/m)?.[1] ?? 0,
     )
     expect(listed.length + rest).toBe(urls.size)
     expect(listed.length).toBeGreaterThan(0)
@@ -450,9 +450,9 @@ test('Dutch pages have their own URL, title, lang and alternates', async ({ requ
   const html = await (await request.get('/nl/contact')).text()
   expect(html).toContain('<html lang="nl"')
   expect(html).toMatch(/<title>Over mij \| Robbe Saelens<\/title>/)
-  expect(html).toContain('<link rel="canonical" href="https://robbesaelens.github.io/nl/contact">')
-  expect(html).toContain('hreflang="en" href="https://robbesaelens.github.io/contact"')
-  expect(html).toContain('hreflang="x-default" href="https://robbesaelens.github.io/contact"')
+  expect(html).toContain('<link rel="canonical" href="https://robbesaelens.be/nl/contact">')
+  expect(html).toContain('hreflang="en" href="https://robbesaelens.be/contact"')
+  expect(html).toContain('hreflang="x-default" href="https://robbesaelens.be/contact"')
   expect(html).toContain('href="/nl/projects"') // links stay in Dutch
 })
 
@@ -802,7 +802,7 @@ test.describe('old URLs', () => {
         expect(html, url).toContain(`<html lang="${lang}">`)
         expect(html, url).toContain(`<meta http-equiv="refresh" content="0; url=${to}" />`)
         expect(html, url).toContain(
-          `<link rel="canonical" href="https://robbesaelens.github.io${to}" />`,
+          `<link rel="canonical" href="https://robbesaelens.be${to}" />`,
         )
         expect(html, url).toContain('<meta name="robots" content="noindex, follow" />')
         expect(html, url).toContain(`<a href="${to}">Tally Stal`)
@@ -1268,9 +1268,9 @@ test.describe('project structured data', () => {
         expect(project.description).toBe(attr(html, /<meta name="description" content="([^"]+)"/))
         expect(project.headline).toBe(attr(html, /<title>([^<]+) \| Robbe Saelens<\/title>/))
         expect(project.url).toBe(canonical)
-        expect(project.image).toBe(`https://robbesaelens.github.io/${shot}-home.jpg`)
+        expect(project.image).toBe(`https://robbesaelens.be/${shot}-home.jpg`)
         expect(attr(html, /<meta property="og:image" content="([^"]+)"/)).toBe(
-          `https://robbesaelens.github.io/og${url}.png`,
+          `https://robbesaelens.be/og${url}.png`,
         )
         expect(project.sameAs).toBe(live)
         // From its repository's first commit; none for a project without repository numbers
@@ -1789,7 +1789,7 @@ test.describe('analytics', () => {
     expect(google).toEqual([])
   })
 
-  // Sentry only reports from robbesaelens.github.io (src/sentry.ts).
+  // Sentry only reports from robbesaelens.be (src/sentry.ts).
   test('error reporting stays off outside the live site', async ({ page }) => {
     await guard(page)
     const sentry: string[] = []

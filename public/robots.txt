@@ -1,4 +1,4 @@
-# https://robbesaelens.github.io/robots.txt
+# https://robbesaelens.be/robots.txt
 
 # Default: everything is crawlable.
 User-agent: *
@@ -83,4 +83,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://robbesaelens.github.io/sitemap.xml
+Sitemap: https://robbesaelens.be/sitemap.xml

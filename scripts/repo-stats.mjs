@@ -51,7 +51,7 @@ const TOOLS = {
 }
 
 /** This site's own repository (public): counted in the activity grid on /tools, with the above. */
-const SITE = 'robbesaelens.github.io'
+const SITE = 'robbesaelens.be'
 
 /** The files that change when dependencies do: the newest commit touching one is "dependencies updated". */
 const LOCKFILES = ['package-lock.json', 'composer.lock', 'pnpm-lock.yaml', 'yarn.lock']
