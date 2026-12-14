@@ -1638,6 +1638,33 @@ test('hovering Geluwe shows a map, Escape hides it', async ({ page }) => {
   expect(errors).toEqual([])
 })
 
+// The map is a lazy chunk; when it doesn't load (offline, or gone after a deploy:
+// Safari's "Importing a module script failed.") the card opens without it, no
+// unhandled error, and the next open tries again.
+test('a map that fails to load leaves the card without it, and loads on the next open', async ({
+  page,
+}) => {
+  const errors = await guard(page)
+  await open(page, '/')
+  let missing = true
+  await page.route(/\/assets\/geluwe-map-[\w-]+\.js$/, (route) =>
+    missing ? route.fulfill({ status: 404, body: '' }) : route.continue(),
+  )
+  const place = page.getByRole('button', { name: 'Geluwe' })
+  const card = page.getByRole('tooltip')
+  await place.focus()
+  await expect(card).toBeVisible()
+  await page.waitForLoadState('networkidle')
+  await expect(card.locator('.place-svg svg')).toHaveCount(0)
+  await page.keyboard.press('Escape')
+  missing = false
+  await place.blur()
+  await place.focus()
+  await expect(card.locator('svg .m-label-main')).toHaveText('Geluwe')
+  // Only the 404 itself, not an error from the app
+  expect(errors.filter((e) => !/^(HTTP 404|console: Failed to load resource)/.test(e))).toEqual([])
+})
+
 // The map has its own dark palette. No filters anywhere: a stray one once
 // inverted the whole page.
 test('dark mode uses the dark map palette and no filters', async ({ page }) => {

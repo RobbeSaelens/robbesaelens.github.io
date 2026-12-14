@@ -43,9 +43,14 @@ const open = ref(false)
 /** The map, fetched the first time the card opens (~28 KB gzipped). */
 const svg = ref('')
 
+/** A map that doesn't load (offline, or its chunk gone after a deploy) leaves the card
+ *  without it; svg stays empty, so the next open tries again. */
 function loadMap() {
   if (svg.value) return
-  import('../assets/geluwe-map.svg?raw').then((m) => (svg.value = m.default))
+  import('../assets/geluwe-map.svg?raw').then(
+    (m) => (svg.value = m.default),
+    () => {},
+  )
 }
 /** Horizontal nudge that keeps the card inside the viewport. */
 const shift = ref(0)
