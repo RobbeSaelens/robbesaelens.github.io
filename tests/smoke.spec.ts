@@ -850,6 +850,26 @@ test('a route chunk that fails to load opens the page in full instead', async ({
   expect(errors.filter((e) => !/Contact-|404/.test(e))).toEqual([])
 })
 
+// The same on the first page of a visit: the layout's and the page's CSS chunks are
+// gone ("Unable to preload CSS for …"). The page loads anew, without an unhandled error.
+test('route CSS that fails to load on the first page loads the page anew, without an error', async ({
+  page,
+}) => {
+  const errors = await guard(page)
+  let loads = 0
+  page.on('request', (req) => {
+    if (req.isNavigationRequest()) loads++
+  })
+  await page.route(/\/assets\/(AppHolder|Projects)-[\w-]+\.css$/, (route) =>
+    loads < 2 ? route.fulfill({ status: 404, body: '' }) : route.continue(),
+  )
+  await page.goto('/projects')
+  await expect.poll(() => loads).toBe(2)
+  await expect(page.locator('#main-content')).toBeVisible()
+  await page.waitForLoadState('networkidle')
+  expect(errors.filter((e) => !/^(HTTP 404|console: Failed to load resource)/.test(e))).toEqual([])
+})
+
 test.describe('project slides', () => {
   /** The pose a slide gives its screen (custom properties read by ScreenSlab3D.vue) */
   const poses = (page: Page) =>

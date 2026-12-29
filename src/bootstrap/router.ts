@@ -3,6 +3,20 @@ import { applyLocale, preferredLocale } from '../i18n'
 import { localeOfPath, localizedPath, type Locale } from '../localePath'
 
 /**
+ * A route's lazy component. The router starts loading every component of a route at
+ * once but only handles each when its turn comes; when an earlier one fails, the rest
+ * are never handled, and their failures would surface as unhandled rejections. The
+ * router still gets the failure (router.onError below), this just marks it as seen.
+ */
+function lazy<T>(load: () => Promise<T>): () => Promise<T> {
+  return () => {
+    const loading = load()
+    loading.catch(() => {})
+    return loading
+  }
+}
+
+/**
  * Every page, once. Each is served in English at its path and in Dutch under
  * /nl (see localized() below); meta.nl holds the Dutch title and description.
  * A project page's meta.image is its real screenshot, which its JSON-LD names; what
@@ -12,7 +26,7 @@ const pages: RouteRecordRaw[] = [
   {
     path: '',
     name: 'Home',
-    component: () => import('../screens/Index.vue'),
+    component: lazy(() => import('../screens/Index.vue')),
     meta: {
       title: 'Full-Stack Web Developer',
       description:
@@ -27,7 +41,7 @@ const pages: RouteRecordRaw[] = [
   {
     path: 'contact',
     name: 'Contact',
-    component: () => import('../screens/Contact.vue'),
+    component: lazy(() => import('../screens/Contact.vue')),
     meta: {
       title: 'About me',
       description:
@@ -43,7 +57,7 @@ const pages: RouteRecordRaw[] = [
   {
     path: 'drupal',
     name: 'Drupal',
-    component: () => import('../screens/Drupal.vue'),
+    component: lazy(() => import('../screens/Drupal.vue')),
     meta: {
       title: 'Drupal contributions',
       description:
@@ -58,7 +72,7 @@ const pages: RouteRecordRaw[] = [
   {
     path: 'privacy',
     name: 'Privacy',
-    component: () => import('../screens/Privacy.vue'),
+    component: lazy(() => import('../screens/Privacy.vue')),
     meta: {
       title: 'Privacy',
       description:
@@ -73,7 +87,7 @@ const pages: RouteRecordRaw[] = [
   {
     path: 'projects',
     name: 'Projects',
-    component: () => import('../screens/Projects.vue'),
+    component: lazy(() => import('../screens/Projects.vue')),
     meta: {
       title: 'Projects',
       description:
@@ -89,7 +103,7 @@ const pages: RouteRecordRaw[] = [
   {
     path: 'exultadetail',
     name: 'ExultaDetail',
-    component: () => import('../screens/details/Exulta.vue'),
+    component: lazy(() => import('../screens/details/Exulta.vue')),
     meta: {
       title: 'Exulta - Stretch tent rental website',
       description:
@@ -105,7 +119,7 @@ const pages: RouteRecordRaw[] = [
   {
     path: 'vhsdetail',
     name: 'VHSDetail',
-    component: () => import('../screens/details/VHS.vue'),
+    component: lazy(() => import('../screens/details/VHS.vue')),
     meta: {
       title: 'VHS Service - Equestrian arena website',
       description:
@@ -121,7 +135,7 @@ const pages: RouteRecordRaw[] = [
   {
     path: 'dustboarddetail',
     name: 'DustboardDetail',
-    component: () => import('../screens/details/Dustboard.vue'),
+    component: lazy(() => import('../screens/details/Dustboard.vue')),
     meta: {
       title: 'Dustboard - Dashboard for iRobot Roomba robots',
       description:
@@ -137,7 +151,7 @@ const pages: RouteRecordRaw[] = [
   {
     path: 'scan2talkdetail',
     name: 'Scan2TalkDetail',
-    component: () => import('../screens/details/Scan2Talk.vue'),
+    component: lazy(() => import('../screens/details/Scan2Talk.vue')),
     meta: {
       title: 'Scan2Talk - Student wellbeing check-in PWA',
       description:
@@ -153,7 +167,7 @@ const pages: RouteRecordRaw[] = [
   {
     path: 'tallystaldetail',
     name: 'TallyStalDetail',
-    component: () => import('../screens/details/TallyStal.vue'),
+    component: lazy(() => import('../screens/details/TallyStal.vue')),
     meta: {
       title: 'Tally Stal - Stable cost tracker',
       description:
@@ -208,7 +222,7 @@ export const routes: RouteRecordRaw[] = [
   {
     // One layout for both languages, so switching language doesn't remount it.
     path: '/',
-    component: () => import('../components/holders/AppHolder.vue'),
+    component: lazy(() => import('../components/holders/AppHolder.vue')),
     children: [
       ...localized('en'),
       ...localized('nl'),
@@ -216,7 +230,7 @@ export const routes: RouteRecordRaw[] = [
       {
         path: ':pathMatch(.*)*',
         name: 'ClientError',
-        component: () => import('../screens/generic/ClientError.vue'),
+        component: lazy(() => import('../screens/generic/ClientError.vue')),
         meta: {
           title: 'Page Not Found',
           description: 'The page you are looking for does not exist.',
@@ -233,6 +247,10 @@ export const routes: RouteRecordRaw[] = [
 /** A dynamic import that failed, as Chrome, Safari and Firefox word it, or a chunk's CSS Vite couldn't preload. */
 const CHUNK_FAILED =
   /Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module|Unable to preload CSS/i
+
+/** Set once router.onError below is loading a page in full, so its failed navigation needs no report. */
+let reloading = false
+export const isReloading = (): boolean => reloading
 
 /** Room above a part of a page that a link scrolls to: the sticky header (AppHeader.vue) and some air. */
 const HEADER_ROOM = 96
@@ -291,6 +309,7 @@ export function createAppRouter(history: RouterHistory): Router {
     const key = `chunk-reload:${to.fullPath}`
     if (sessionStorage.getItem(key)) return
     sessionStorage.setItem(key, '1')
+    reloading = true
     location.assign(to.fullPath)
   })
   return router
